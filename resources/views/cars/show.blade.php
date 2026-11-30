@@ -10,21 +10,25 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-2.5">
-            <a href="{{ route('inspections.create', ['car_id' => $car->id]) }}"
-               class="px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs sm:text-sm font-bold shadow-xs transition">
-                + Mulai Sesi Inspeksi Baru
-            </a>
-            <a href="{{ route('cars.edit', $car) }}"
-               class="px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-bold transition">
-                Edit Profil Mobil
-            </a>
-            <form action="{{ route('cars.destroy', $car) }}" method="POST" onsubmit="return confirm('Hapus kendaraan ini beserta seluruh riwayat inspeksinya?');">
-                @csrf
-                @method('DELETE')
-                <button type="submit" class="px-3.5 py-2.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs sm:text-sm font-bold transition cursor-pointer">
-                    Hapus
-                </button>
-            </form>
+            @if (auth()->user()?->isInspector())
+                <a href="{{ route('inspections.create', ['car_id' => $car->id]) }}"
+                   class="px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs sm:text-sm font-bold shadow-xs transition">
+                    + Mulai Sesi Inspeksi Baru
+                </a>
+            @endif
+            @if (auth()->user()?->canManageCar($car))
+                <a href="{{ route('cars.edit', $car) }}"
+                   class="px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-bold transition">
+                    Edit Profil Mobil
+                </a>
+                <form action="{{ route('cars.destroy', $car) }}" method="POST" onsubmit="return confirm('Hapus kendaraan ini beserta seluruh riwayat inspeksinya?');">
+                    @csrf
+                    @method('DELETE')
+                    <button type="submit" class="px-3.5 py-2.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs sm:text-sm font-bold transition cursor-pointer">
+                        Hapus
+                    </button>
+                </form>
+            @endif
         </div>
     </div>
 
@@ -150,7 +154,7 @@
                             <a href="{{ route('inspections.show', $inspection) }}" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-red-600 text-white text-xs font-bold transition">
                                 Buka Laporan
                             </a>
-                            @if (auth()->check() && auth()->user()->role === 'Inspektur Independen')
+                            @if (auth()->user()?->canManageInspection($inspection))
                                 <a href="{{ route('inspections.edit', $inspection) }}" class="px-3 py-2 rounded-xl border border-slate-200 hover:bg-slate-100 text-slate-700 text-xs font-bold transition">
                                     Revisi
                                 </a>

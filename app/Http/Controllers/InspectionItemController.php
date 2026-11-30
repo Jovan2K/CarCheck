@@ -8,6 +8,7 @@ use App\Models\InspectionItem;
 use App\Services\InspectionRiskCalculator;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Auth;
 
 class InspectionItemController extends Controller
 {
@@ -16,6 +17,7 @@ class InspectionItemController extends Controller
      */
     public function store(StoreInspectionItemRequest $request, Inspection $inspection, InspectionRiskCalculator $calculator): RedirectResponse
     {
+        $this->ensureInspectionOwner($inspection);
         $validated = $request->validated();
         $condition = $validated['condition'];
         $photoUrl = null;
@@ -45,6 +47,7 @@ class InspectionItemController extends Controller
      */
     public function update(StoreInspectionItemRequest $request, Inspection $inspection, InspectionItem $item, InspectionRiskCalculator $calculator): RedirectResponse
     {
+        $this->ensureInspectionOwner($inspection);
         abort_unless($item->inspection_id === $inspection->id, 404);
 
         $validated = $request->validated();
@@ -78,6 +81,7 @@ class InspectionItemController extends Controller
      */
     public function destroy(Inspection $inspection, InspectionItem $item, InspectionRiskCalculator $calculator): RedirectResponse
     {
+        $this->ensureInspectionOwner($inspection);
         abort_unless($item->inspection_id === $inspection->id, 404);
 
         $name = $item->item_name;
@@ -91,4 +95,17 @@ class InspectionItemController extends Controller
         return redirect()->route('inspections.show', $inspection)
             ->with('success', 'Item temuan "'.$name.'" telah dihapus dan kalkulasi diperbarui.');
     }
+
+    /**
+     * Tolak akses (403) jika inspektur yang login bukan pembuat inspeksi ini.
+     */
+    private function ensureInspectionOwner(Inspection $inspection): void
+    {
+        abort_unless(
+            Auth::user()?->canManageInspection($inspection),
+            403,
+            'Anda hanya dapat mengubah temuan pada inspeksi yang Anda buat sendiri.'
+        );
+    }
+
 }

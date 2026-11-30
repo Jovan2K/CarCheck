@@ -27,6 +27,11 @@ return [
     */
 
     'env' => env('APP_ENV', 'production'),
+    
+    /*
+    | Token rahasia untuk route /app-migrate. Kosongkan untuk menonaktifkan route tersebut.
+    */
+    'migrate_token' => env('APP_MIGRATE_TOKEN'),
 
     /*
     |--------------------------------------------------------------------------

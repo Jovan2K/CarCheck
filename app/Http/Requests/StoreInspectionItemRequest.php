@@ -9,11 +9,11 @@ use Illuminate\Validation\Rule;
 class StoreInspectionItemRequest extends FormRequest
 {
     /**
-     * Determine if the user is authorized to make this request.
+     * Hanya inspektur pembuat inspeksi yang boleh menambah / mengubah item temuannya.
      */
     public function authorize(): bool
     {
-        return true;
+        return (bool) $this->user()?->canManageInspection($this->route('inspection'));
     }
 
     /**

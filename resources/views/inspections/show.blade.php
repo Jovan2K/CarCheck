@@ -25,7 +25,7 @@
                 <span>Cetak / Ekspor PDF Resmi</span>
             </a>
 
-            @if (auth()->check() && auth()->user()->role === 'Inspektur Independen')
+            @if (auth()->user()?->canManageInspection($inspection))
                 <a href="{{ route('inspections.edit', $inspection) }}"
                    class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-slate-800 text-xs sm:text-sm font-bold transition">
                     <span>Revisi Data Temuan</span>
@@ -457,7 +457,7 @@
 
                             <div class="px-4 py-2.5 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-xs no-print">
                                 <span class="font-extrabold text-red-600">Biaya: Rp {{ number_format((float) $defect->estimated_cost, 0, ',', '.') }}</span>
-                                @if (auth()->check() && auth()->user()->role === 'Inspektur Independen')
+                               @if (auth()->user()?->canManageInspection($inspection))
                                     <form action="{{ route('inspections.items.destroy', [$inspection, $defect]) }}" method="POST" onsubmit="return confirm('Hapus item temuan ini?');">
                                         @csrf
                                         @method('DELETE')
@@ -472,7 +472,7 @@
         </div>
     </div>
 
-    @if (auth()->check() && auth()->user()->role === 'Inspektur Independen')
+    @if (auth()->user()?->canManageInspection($inspection))
     <!-- Add Additional Component Finding Form (Granular CRUD InspectionItem + Photo Upload) -->
     <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-2xs no-print">
         <h3 class="text-base font-extrabold text-slate-900 mb-1">Tambah Temuan Komponen / Unggah Bukti Foto Tambahan</h3>

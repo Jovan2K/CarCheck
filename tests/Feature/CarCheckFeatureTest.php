@@ -36,10 +36,10 @@ class CarCheckFeatureTest extends TestCase
     public function test_user_can_register_login_and_logout(): void
     {
         $registerResponse = $this->post(route('register.submit'), [
-            'name' => 'Inspektur Uji',
+            'name' => 'Pembeli Uji',
             'email' => 'uji@carcheck.id',
             'phone' => '081299998888',
-            'role' => 'Inspektur Independen',
+            'role' => 'Calon Pembeli',
             'password' => 'rahasia123',
             'password_confirmation' => 'rahasia123',
         ]);
@@ -468,5 +468,105 @@ class CarCheckFeatureTest extends TestCase
             ->get(route('inspections.create'))
             ->assertOk()
             ->assertSee('Formulir Checklist 6 Area Komponen');
+    }
+
+    
+    /**
+     * Skenario 17: Peran Inspektur Independen tidak bisa dipilih sendiri saat registrasi.
+     */
+    public function test_inspector_role_cannot_be_self_registered(): void
+    {
+        $this->from(route('register'))->post(route('register.submit'), [
+            'name' => 'Inspektur Palsu',
+            'email' => 'palsu@carcheck.id',
+            'role' => 'Inspektur Independen',
+            'password' => 'rahasia123',
+            'password_confirmation' => 'rahasia123',
+        ])->assertRedirect(route('register'))
+            ->assertSessionHasErrors('role');
+
+        $this->assertGuest();
+        $this->assertDatabaseMissing('users', ['email' => 'palsu@carcheck.id']);
+    }
+
+    /**
+     * Skenario 18: Guest tidak bisa menambah, mengubah, atau menghapus data mobil.
+     */
+    public function test_guest_cannot_create_update_or_delete_car(): void
+    {
+        $car = Car::factory()->create();
+
+        $this->get(route('cars.create'))->assertRedirect(route('login'));
+        $this->post(route('cars.store'), [])->assertRedirect(route('login'));
+        $this->get(route('cars.edit', $car))->assertRedirect(route('login'));
+        $this->put(route('cars.update', $car), [])->assertRedirect(route('login'));
+        $this->delete(route('cars.destroy', $car))->assertRedirect(route('login'));
+
+        $this->assertDatabaseHas('cars', ['id' => $car->id]);
+
+        // Halaman daftar & detail tetap publik
+        $this->get(route('cars.index'))->assertOk();
+        $this->get(route('cars.show', $car))->assertOk();
+    }
+
+    /**
+     * Skenario 19: User tidak bisa mengedit atau menghapus mobil milik user lain.
+     */
+    public function test_user_cannot_update_or_delete_another_users_car(): void
+    {
+        $owner = User::factory()->dealer()->create();
+        $otherUser = User::factory()->dealer()->create();
+        $car = Car::factory()->create(['user_id' => $owner->id, 'mileage' => 10000]);
+
+        $this->actingAs($otherUser)->get(route('cars.edit', $car))->assertForbidden();
+
+        $this->actingAs($otherUser)->put(route('cars.update', $car), [
+            'brand' => 'Toyota',
+            'model' => 'Avanza',
+            'year' => 2020,
+            'license_plate' => 'B 1234 XYZ',
+            'transmission' => 'Manual',
+            'mileage' => 99999,
+            'listing_price' => 150000000,
+        ])->assertForbidden();
+
+        $this->actingAs($otherUser)->delete(route('cars.destroy', $car))->assertForbidden();
+
+        $this->assertDatabaseHas('cars', ['id' => $car->id, 'mileage' => 10000]);
+    }
+
+    /**
+     * Skenario 20: Inspektur tidak bisa merevisi atau menghapus inspeksi milik inspektur lain.
+     */
+    public function test_inspector_cannot_manage_another_inspectors_inspection(): void
+    {
+        $author = User::factory()->inspector()->create();
+        $otherInspector = User::factory()->inspector()->create();
+        $inspection = Inspection::factory()->create(['inspector_id' => $author->id]);
+
+        $this->actingAs($otherInspector)->get(route('inspections.edit', $inspection))->assertForbidden();
+        $this->actingAs($otherInspector)->delete(route('inspections.destroy', $inspection))->assertForbidden();
+        $this->actingAs($otherInspector)->post(route('inspections.items.store', $inspection), [
+            'category' => 'Mesin',
+            'item_name' => 'Temuan Palsu',
+            'condition' => 'Critical',
+            'estimated_cost' => 99000000,
+        ])->assertForbidden();
+
+        $this->assertDatabaseHas('inspections', ['id' => $inspection->id]);
+        $this->assertDatabaseMissing('inspection_items', ['item_name' => 'Temuan Palsu']);
+    }
+
+    /**
+     * Skenario 21: Route /app-migrate nonaktif tanpa token, dan menolak token yang salah.
+     */
+    public function test_app_migrate_route_requires_valid_token(): void
+    {
+        config(['app.migrate_token' => null]);
+        $this->get(route('app.migrate'))->assertNotFound();
+
+        config(['app.migrate_token' => 'token-rahasia-uji']);
+        $this->get(route('app.migrate'))->assertForbidden();
+        $this->get(route('app.migrate', ['token' => 'salah']))->assertForbidden();
     }
 }

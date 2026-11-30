@@ -73,4 +73,20 @@ class User extends Authenticatable
     {
         return $this->role === 'Showroom / Dealer';
     }
+
+        /**
+     * Hanya pemilik (yang mendaftarkan) mobil yang boleh mengedit / menghapus mobil tersebut.
+     */
+    public function canManageCar(Car $car): bool
+    {
+        return $this->id === $car->user_id;
+    }
+
+    /**
+     * Hanya inspektur yang membuat inspeksi yang boleh merevisi / menghapus inspeksi tersebut.
+     */
+    public function canManageInspection(Inspection $inspection): bool
+    {
+        return $this->isInspector() && $this->id === $inspection->inspector_id;
+    }
 }

@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreCarRequest;
 use App\Http\Requests\UpdateCarRequest;
 use App\Models\Car;
-use App\Models\User;
 use App\Services\InspectionRiskCalculator;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -62,7 +61,7 @@ class CarController extends Controller
     public function store(StoreCarRequest $request): RedirectResponse
     {
         $data = $request->safe()->except(['photo']);
-        $data['user_id'] = Auth::id() ?? User::first()?->id ?? User::factory()->create()->id;
+        $data['user_id'] = Auth::id();
 
         if ($request->hasFile('photo')) {
             $data['photo_url'] = $request->file('photo')->store('cars', 'public');
@@ -96,6 +95,7 @@ class CarController extends Controller
      */
     public function edit(Car $car): View
     {
+        $this->ensureCarOwner($car);
         return view('cars.edit', [
             'car' => $car,
         ]);
@@ -106,6 +106,7 @@ class CarController extends Controller
      */
     public function update(UpdateCarRequest $request, Car $car): RedirectResponse
     {
+        $this->ensureCarOwner($car);
         $data = $request->safe()->except(['photo']);
 
         if ($request->hasFile('photo')) {
@@ -132,6 +133,7 @@ class CarController extends Controller
      */
     public function destroy(Car $car): RedirectResponse
     {
+        $this->ensureCarOwner($car);
         $title = $car->fullName();
         if ($car->photo_url) {
             Storage::disk('public')->delete($car->photo_url);
@@ -161,5 +163,16 @@ class CarController extends Controller
             'breakdown' => $calculator->categoryBreakdown($inspection),
             'advisor' => $calculator->generateAdvisorInsights($inspection),
         ]);
+    }
+    /**
+     * Tolak akses (403) jika user yang login bukan pemilik mobil.
+     */
+    private function ensureCarOwner(Car $car): void
+    {
+        abort_unless(
+            Auth::user()?->canManageCar($car),
+            403,
+            'Anda hanya dapat mengubah atau menghapus data mobil yang Anda daftarkan sendiri.'
+        );
     }
 }
