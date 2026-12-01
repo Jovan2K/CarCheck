@@ -240,6 +240,11 @@
             @php $latest = $car->latestInspection; @endphp
             <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs hover:shadow-md transition flex flex-col justify-between">
                 <div>
+                                    <!-- Foto / Ilustrasi Mobil -->
+                    <a href="{{ route('cars.show', $car) }}" class="block relative aspect-video -mx-5 -mt-5 mb-4 rounded-t-2xl overflow-hidden bg-slate-900">
+                        <x-car-image :car="$car" class="absolute inset-0 w-full h-full" />
+                    </a>
+                    
                     <div class="flex items-start justify-between gap-2 mb-3">
                         <div>
                             <span class="inline-block px-2.5 py-0.5 rounded-md bg-slate-900 text-white font-mono text-xs font-bold mb-1.5">

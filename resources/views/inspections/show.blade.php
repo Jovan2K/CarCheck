@@ -157,8 +157,8 @@
         <div class="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center border-b border-slate-200">
             <!-- Left: Vehicle Card / Photo -->
             <div class="lg:col-span-5 rounded-2xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white p-6 relative overflow-hidden min-h-64 flex flex-col justify-between shadow-md">
-                @if ($car?->photo_url)
-                    <img src="{{ asset('storage/' . $car->photo_url) }}" alt="{{ $car->fullName() }}" class="absolute inset-0 w-full h-full object-cover opacity-65">
+                @if ($car)
+                    <x-car-image :car="$car" :label="false" class="absolute inset-0 w-full h-full {{ $car->photo_url ? 'opacity-65' : 'opacity-60' }}" />
                 @endif
                 <div class="relative z-10 flex items-center justify-between">
                     <span class="px-3 py-1 rounded-lg bg-red-600 text-white font-mono text-xs font-extrabold tracking-wider">
@@ -168,17 +168,6 @@
                         Kelayakan: {{ $inspection->healthScore() }}%
                     </span>
                 </div>
-
-                <!-- Decorative Car Silhouette SVG when no custom photo -->
-                @if (! $car?->photo_url)
-                    <div class="relative z-10 my-4 flex justify-center text-slate-400/40">
-                        <svg class="w-40 h-24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 13l2.3-5.2A2 2 0 017.1 6.5h9.8a2 2 0 011.8 1.3L21 13v5a1 1 0 01-1 1h-1a1 1 0 01-1-1v-1H6v1a1 1 0 01-1 1H4a1 1 0 01-1-1v-5z" />
-                            <circle cx="7.5" cy="14.5" r="1.5" />
-                            <circle cx="16.5" cy="14.5" r="1.5" />
-                        </svg>
-                    </div>
-                @endif
 
                 <div class="relative z-10">
                     <p class="text-xs uppercase tracking-widest text-slate-300 font-bold">{{ $car?->brand }} &bull; {{ $car?->year }}</p>

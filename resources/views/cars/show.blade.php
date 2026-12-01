@@ -37,9 +37,7 @@
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-center">
             <!-- Photo / Visual Placeholder -->
             <div class="rounded-2xl bg-slate-900 text-white p-6 flex flex-col justify-between min-h-52 relative overflow-hidden">
-                @if ($car->photo_url)
-                    <img src="{{ asset('storage/' . $car->photo_url) }}" alt="{{ $car->fullName() }}" class="absolute inset-0 w-full h-full object-cover opacity-55">
-                @endif
+                <x-car-image :car="$car" :label="false" class="absolute inset-0 w-full h-full {{ $car->photo_url ? 'opacity-55' : 'opacity-70' }}" />
                 <div class="relative z-10 flex items-center justify-between">
                     <span class="px-3 py-1 rounded-lg bg-white text-slate-900 font-mono font-extrabold text-sm shadow">
                         {{ $car->license_plate }}

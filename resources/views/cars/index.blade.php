@@ -49,6 +49,11 @@
                         </span>
                         <span class="text-xs font-semibold text-slate-300">{{ $car->year }} &bull; {{ $car->transmission }}</span>
                     </div>
+                    
+                    <!-- Foto / Ilustrasi Mobil -->
+                    <a href="{{ route('cars.show', $car) }}" class="block relative aspect-video bg-slate-900">
+                        <x-car-image :car="$car" class="absolute inset-0 w-full h-full" />
+                    </a>
 
                     <div class="p-5">
                         <div class="flex items-start justify-between gap-3 mb-3">
