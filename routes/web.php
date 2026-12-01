@@ -8,6 +8,7 @@ use App\Http\Controllers\InspectionController;
 use App\Http\Controllers\InspectionItemController;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Http\Request;
 
 // Interactive Dashboard & Landing
 Route::get('/', [DashboardController::class, 'index'])->name('home');
@@ -22,7 +23,11 @@ Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
 // CRUD Data Kendaraan & Dynamic Slug Report URI (PRD Section 2.2.A & 2.2.E)
 Route::get('/cars/{slug}/report', [CarController::class, 'reportBySlug'])->name('cars.report');
-Route::resource('cars', CarController::class);
+// Tambah, edit & hapus mobil wajib login (didaftarkan sebelum cars/{car} agar /cars/create tidak bentrok)
+Route::middleware('auth')->group(function (): void {
+    Route::resource('cars', CarController::class)->except(['index', 'show']);
+});
+Route::resource('cars', CarController::class)->only(['index', 'show']);
 
 // CRUD Sesi Inspeksi, Dynamic Report URI & Print/Export PDF (PRD Section 2.2.A, 2.2.B, 2.2.E & 2.3)
 Route::get('/inspections', [InspectionController::class, 'index'])->name('inspections.index');
@@ -48,24 +53,38 @@ Route::get('/inspections/{inspection}', [InspectionController::class, 'show'])->
 Route::get('/compare', [CompareController::class, 'index'])->name('compare.index');
 
 // Optional cloud deployment helper to run migrations & seeds via browser if needed
-Route::get('/app-migrate', function () {
+// Helper migrasi untuk hosting tanpa terminal.
+// Nonaktif (404) jika APP_MIGRATE_TOKEN di .env kosong, dan wajib menyertakan ?token=... yang benar.
+// Contoh: /app-migrate?token=TOKEN_KAMU  atau  /app-migrate?token=TOKEN_KAMU&seed=1
+Route::get('/app-migrate', function (Request $request) {
+    $token = (string) config('app.migrate_token');
+
+    abort_if($token === '', 404);
+    abort_unless(hash_equals($token, (string) $request->query('token')), 403, 'Token migrasi tidak valid.');
+
     try {
         Artisan::call('migrate', ['--force' => true]);
         $migrateOutput = Artisan::output();
 
-        Artisan::call('db:seed', ['--force' => true]);
-        $seedOutput = Artisan::output();
+        // Seeder hanya dijalankan jika diminta dengan &seed=1
+        $seedOutput = null;
+        if ($request->boolean('seed')) {
+            Artisan::call('db:seed', ['--force' => true]);
+            $seedOutput = Artisan::output();
+        }
 
         return response()->json([
             'status' => 'success',
-            'message' => 'Migration & Seeding berhasil dijalankan!',
+            'message' => 'Migrasi berhasil dijalankan.',
             'migrate' => $migrateOutput,
             'seed' => $seedOutput,
         ]);
     } catch (Throwable $e) {
+        report($e);
+
         return response()->json([
             'status' => 'error',
-            'message' => $e->getMessage(),
+            'message' => 'Migrasi gagal. Periksa storage/logs/laravel.log.',
         ], 500);
     }
 })->name('app.migrate');

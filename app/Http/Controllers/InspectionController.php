@@ -136,6 +136,7 @@ class InspectionController extends Controller
      */
     public function edit(Inspection $inspection): View
     {
+        $this->ensureInspectionOwner($inspection);
         $inspection->load(['car', 'items']);
         $cars = Car::orderBy('brand')->orderBy('model')->get();
         $checklist = InspectionRiskCalculator::defaultChecklist();
@@ -152,6 +153,7 @@ class InspectionController extends Controller
      */
     public function update(UpdateInspectionRequest $request, Inspection $inspection, InspectionRiskCalculator $calculator): RedirectResponse
     {
+        $this->ensureInspectionOwner($inspection);
         $validated = $request->validated();
 
         $existingPhotos = $inspection->items->pluck('photo_url', 'item_name')->all();
@@ -198,6 +200,7 @@ class InspectionController extends Controller
      */
     public function destroy(Inspection $inspection): RedirectResponse
     {
+        $this->ensureInspectionOwner($inspection);
         $ref = $inspection->reference_number;
         $inspection->delete();
 
@@ -218,4 +221,17 @@ class InspectionController extends Controller
             'advisor' => $calculator->generateAdvisorInsights($inspection),
         ]);
     }
+
+    /**
+     * Tolak akses (403) jika inspektur yang login bukan pembuat inspeksi ini.
+     */
+    private function ensureInspectionOwner(Inspection $inspection): void
+    {
+        abort_unless(
+            Auth::user()?->canManageInspection($inspection),
+            403,
+            'Anda hanya dapat merevisi atau menghapus inspeksi yang Anda buat sendiri.'
+        );
+    }
+
 }

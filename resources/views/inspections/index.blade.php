@@ -96,7 +96,7 @@
                                class="px-3 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs font-bold transition">
                                 Cetak PDF
                             </a>
-                            @if (auth()->check() && auth()->user()->role === 'Inspektur Independen')
+                                @if (auth()->user()?->canManageInspection($inspection))
                                 <a href="{{ route('inspections.edit', $inspection) }}"
                                    class="px-3 py-2 rounded-xl border border-slate-200 hover:bg-slate-100 text-slate-700 text-xs font-bold transition">
                                     Revisi

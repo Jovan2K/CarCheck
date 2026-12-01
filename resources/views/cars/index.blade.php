@@ -103,9 +103,11 @@
                         <a href="{{ route('cars.show', $car) }}" class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-bold text-slate-700 hover:bg-slate-100 transition">
                             Detail
                         </a>
+                        @if (auth()->user()?->canManageCar($car))
                         <a href="{{ route('cars.edit', $car) }}" class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-bold text-slate-700 hover:bg-slate-100 transition">
                             Edit
                         </a>
+                        @endif
                     </div>
                     @if (auth()->check() && auth()->user()->role === 'Inspektur Independen')
                         <a href="{{ route('inspections.create', ['car_id' => $car->id]) }}"
