@@ -569,4 +569,23 @@ class CarCheckFeatureTest extends TestCase
         $this->get(route('app.migrate'))->assertForbidden();
         $this->get(route('app.migrate', ['token' => 'salah']))->assertForbidden();
     }
+
+    /**
+     * Skenario 22: Mobil tanpa foto menampilkan ilustrasi, mobil dengan foto menampilkan fotonya.
+     */
+    public function test_car_list_shows_illustration_or_uploaded_photo(): void
+    {
+        $carWithoutPhoto = Car::factory()->create(['body_type' => 'SUV', 'photo_url' => null]);
+        $carWithPhoto = Car::factory()->create(['photo_url' => 'cars/contoh-foto.jpg']);
+
+        $this->get(route('cars.index'))
+            ->assertOk()
+            ->assertSee('Ilustrasi SUV '.$carWithoutPhoto->fullName())
+            ->assertSee('storage/cars/contoh-foto.jpg');
+
+        $this->get(route('cars.show', $carWithPhoto))
+            ->assertOk()
+            ->assertSee('storage/cars/contoh-foto.jpg');
+    }
+
 }
