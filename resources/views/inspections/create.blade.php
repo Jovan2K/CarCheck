@@ -1,7 +1,7 @@
 <x-layout title="Formulir Inspeksi Multi-Komponen (6 Area)">
     <div class="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-red-600">Langkah 3 & 4 Alur Sistem CarCheck</span>
+            <span class="text-xs font-bold uppercase tracking-wider text-brand-600">Langkah 3 & 4 Alur Sistem CarCheck</span>
             <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Formulir Inspeksi Multi-Komponen (6 Area)</h1>
             <p class="text-xs text-slate-500 mt-1">
                 Pilih kondisi tiap komponen (<strong>Good</strong>, <strong>Warning</strong>, atau <strong>Critical</strong>). Jika bermasalah, input estimasi biaya perbaikan & catatan teknis akan aktif otomatis.
@@ -14,7 +14,7 @@
         <div class="bg-amber-50 border border-amber-200 rounded-2xl p-6 text-center">
             <h2 class="text-lg font-extrabold text-amber-900">Belum Ada Kendaraan Terdaftar</h2>
             <p class="text-xs text-amber-800 mt-1 mb-4">Silakan daftarkan profil mobil terlebih dahulu sebelum memulai sesi inspeksi.</p>
-            <a href="{{ route('cars.create') }}" class="inline-flex px-4 py-2.5 rounded-xl bg-red-600 text-white text-sm font-bold">
+            <a href="{{ route('cars.create') }}" class="inline-flex px-4 py-2.5 rounded-xl bg-brand-600 text-white text-sm font-bold">
                 + Tambah Profil Mobil Baru
             </a>
         </div>
@@ -37,7 +37,7 @@
                     <div class="md:col-span-2">
                         <label for="car_id" class="block text-xs font-bold text-slate-700 mb-1">Pilih Unit Kendaraan yang Diinspeksi *</label>
                         <select id="car_id" name="car_id" required
-                                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold text-slate-900 focus:border-red-600 outline-none">
+                                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold text-slate-900 focus:border-brand-600 outline-none">
                             @foreach ($cars as $car)
                                 <option value="{{ $car->id }}"
                                         data-price="{{ (float) $car->listing_price }}"
@@ -47,14 +47,14 @@
                             @endforeach
                         </select>
                         <p class="text-[11px] text-slate-500 mt-1">
-                            Mobil belum ada di daftar? <a href="{{ route('cars.create') }}" class="text-red-600 font-bold underline">+ Daftarkan Mobil Baru</a>
+                            Mobil belum ada di daftar? <a href="{{ route('cars.create') }}" class="text-brand-600 font-bold underline">+ Daftarkan Mobil Baru</a>
                         </p>
                     </div>
 
                     <div>
                         <label for="inspection_date" class="block text-xs font-bold text-slate-700 mb-1">Tanggal Pelaksanaan Inspeksi *</label>
                         <input type="date" id="inspection_date" name="inspection_date" value="{{ old('inspection_date', now()->toDateString()) }}" required
-                               class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-red-600 outline-none">
+                               class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-brand-600 outline-none">
                     </div>
                 </div>
             </div>
@@ -84,7 +84,7 @@
                         Set Semua "Baik (Good)"
                     </button>
                     <button type="submit"
-                            class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs sm:text-sm font-extrabold shadow-sm transition cursor-pointer">
+                            class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-xs sm:text-sm font-extrabold shadow-sm transition cursor-pointer">
                         Simpan & Evaluasi Sekarang &rarr;
                     </button>
                 </div>
@@ -126,7 +126,7 @@
                                         <div class="flex items-center gap-2">
                                             <span class="font-bold text-slate-900 text-sm">{{ $preset['name'] }}</span>
                                             @if ($categoryKey === 'Struktur Bodi' || $categoryKey === 'Mesin')
-                                                <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-red-50 text-red-700 border border-red-200">
+                                                <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-brand-50 text-brand-700 border border-brand-200">
                                                     Area Kritis Risk Index
                                                 </span>
                                             @endif
@@ -157,8 +157,8 @@
                                         <label class="cursor-pointer">
                                             <input type="radio" name="items[{{ $itemIndex }}][condition]" value="Critical"
                                                    class="peer sr-only condition-radio" @checked($oldCondition === 'Critical')>
-                                            <span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-600 peer-checked:bg-red-600 peer-checked:text-white peer-checked:border-red-600 transition">
-                                                <span class="w-2 h-2 rounded-full bg-red-500 peer-checked:bg-white"></span>
+                                            <span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-600 peer-checked:bg-brand-600 peer-checked:text-white peer-checked:border-brand-600 transition">
+                                                <span class="w-2 h-2 rounded-full bg-brand-500 peer-checked:bg-white"></span>
                                                 Rusak Parah (Critical)
                                             </span>
                                         </label>
@@ -176,7 +176,7 @@
                                                value="{{ $oldCost }}"
                                                min="0"
                                                step="50000"
-                                               class="cost-input w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-bold text-red-600 focus:border-red-600 outline-none">
+                                               class="cost-input w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-bold text-red-600 focus:border-brand-600 outline-none">
                                         <span class="text-[10px] text-slate-500">Saran taksiran pasar: Rp {{ number_format($preset['default_warning_cost'], 0, ',', '.') }}</span>
                                     </div>
 
@@ -188,7 +188,7 @@
                                                name="items[{{ $itemIndex }}][defect_description]"
                                                value="{{ $oldDesc }}"
                                                placeholder="Contoh: Rembesan oli pada seal, perlu penggantian segera..."
-                                               class="desc-input w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm focus:border-red-600 outline-none">
+                                               class="desc-input w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm focus:border-brand-600 outline-none">
                                     </div>
 
                                     <div class="md:col-span-3">
@@ -215,13 +215,13 @@
                 </label>
                 <textarea id="general_notes" name="general_notes" rows="3"
                           placeholder="Contoh: Kondisi mobil secara umum baik, tidak ditemukan indikasi tabrakan besar maupun terendam banjir. Beberapa komponen aus wajar perlu diservis..."
-                          class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:border-red-600 outline-none">{{ old('general_notes', 'Kondisi mobil telah diperiksa menyeluruh pada 6 area utama. Lihat rincian komponen di bawah untuk daftar perbaikan yang direkomendasikan.') }}</textarea>
+                          class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:border-brand-600 outline-none">{{ old('general_notes', 'Kondisi mobil telah diperiksa menyeluruh pada 6 area utama. Lihat rincian komponen di bawah untuk daftar perbaikan yang direkomendasikan.') }}</textarea>
 
                 <div class="mt-5 flex flex-wrap items-center justify-end gap-3">
                     <a href="{{ route('inspections.index') }}" class="px-5 py-3 rounded-xl border border-slate-300 text-slate-700 text-sm font-bold hover:bg-slate-50">
                         Batal
                     </a>
-                    <button type="submit" class="px-6 py-3 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-extrabold shadow-md shadow-red-600/20 transition cursor-pointer">
+                    <button type="submit" class="px-6 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-extrabold shadow-md shadow-brand-600/20 transition cursor-pointer">
                         Simpan & Jalankan Kalkulasi Skor Risiko &rarr;
                     </button>
                 </div>
@@ -273,7 +273,7 @@
 
                     if (hasCriticalBodyOrEngine || ratio > 15) {
                         liveRiskBadge.textContent = 'High Risk (Risiko Tinggi)';
-                        liveRiskBadge.className = 'inline-block mt-0.5 px-3 py-0.5 rounded-full text-xs font-extrabold bg-red-500/20 text-red-300 border border-red-400/40';
+                        liveRiskBadge.className = 'inline-block mt-0.5 px-3 py-0.5 rounded-full text-xs font-extrabold bg-brand-500/20 text-brand-300 border border-brand-400/40';
                     } else if (ratio >= 5 || hasAnyCritical) {
                         liveRiskBadge.textContent = 'Moderate Risk (Risiko Sedang)';
                         liveRiskBadge.className = 'inline-block mt-0.5 px-3 py-0.5 rounded-full text-xs font-extrabold bg-amber-500/20 text-amber-300 border border-amber-400/40';

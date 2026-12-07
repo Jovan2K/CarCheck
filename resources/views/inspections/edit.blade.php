@@ -1,7 +1,7 @@
 <x-layout :title="'Revisi Data Temuan Inspeksi #' . $inspection->reference_number">
     <div class="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-red-600">Langkah 6 (Koreksi) — Revisi Data Temuan</span>
+            <span class="text-xs font-bold uppercase tracking-wider text-brand-600">Langkah 6 (Koreksi) — Revisi Data Temuan</span>
             <h1 class="text-2xl font-extrabold text-slate-900">
                 Revisi Lembar Inspeksi #{{ $inspection->reference_number }}
             </h1>
@@ -19,7 +19,7 @@
                 <div class="md:col-span-2">
                     <label for="car_id" class="block text-xs font-bold text-slate-700 mb-1">Unit Kendaraan *</label>
                     <select id="car_id" name="car_id" required
-                            class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold text-slate-900 focus:border-red-600 outline-none">
+                            class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold text-slate-900 focus:border-brand-600 outline-none">
                         @foreach ($cars as $car)
                             <option value="{{ $car->id }}" @selected(old('car_id', $inspection->car_id) == $car->id)>
                                 {{ $car->fullName() }} — [{{ $car->license_plate }}] — Rp {{ number_format((float) $car->listing_price, 0, ',', '.') }}
@@ -32,7 +32,7 @@
                     <label for="inspection_date" class="block text-xs font-bold text-slate-700 mb-1">Tanggal Inspeksi *</label>
                     <input type="date" id="inspection_date" name="inspection_date"
                            value="{{ old('inspection_date', $inspection->inspection_date->format('Y-m-d')) }}" required
-                           class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-red-600 outline-none">
+                           class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-brand-600 outline-none">
                 </div>
             </div>
         </div>
@@ -75,7 +75,7 @@
                                             <input type="radio" name="items[{{ $itemIndex }}][condition]" value="{{ $val }}"
                                                    class="peer sr-only edit-condition-radio" @checked($cond === $val)>
                                             <span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-600
-                                                {{ $val === 'Good' ? 'peer-checked:bg-emerald-600 peer-checked:border-emerald-600' : ($val === 'Warning' ? 'peer-checked:bg-amber-500 peer-checked:border-amber-500' : 'peer-checked:bg-red-600 peer-checked:border-red-600') }}
+                                                {{ $val === 'Good' ? 'peer-checked:bg-emerald-600 peer-checked:border-emerald-600' : ($val === 'Warning' ? 'peer-checked:bg-amber-500 peer-checked:border-amber-500' : 'peer-checked:bg-brand-600 peer-checked:border-brand-600') }}
                                                 peer-checked:text-white transition">
                                                 {{ $label }}
                                             </span>
@@ -113,13 +113,13 @@
                 Catatan Kesimpulan Umum Inspector
             </label>
             <textarea id="general_notes" name="general_notes" rows="3"
-                      class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:border-red-600 outline-none">{{ old('general_notes', $inspection->general_notes) }}</textarea>
+                      class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:border-brand-600 outline-none">{{ old('general_notes', $inspection->general_notes) }}</textarea>
 
             <div class="mt-5 flex items-center justify-end gap-3">
                 <a href="{{ route('inspections.show', $inspection) }}" class="px-5 py-2.5 rounded-xl border border-slate-300 text-slate-700 text-sm font-bold">
                     Batal
                 </a>
-                <button type="submit" class="px-6 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-extrabold cursor-pointer">
+                <button type="submit" class="px-6 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-extrabold cursor-pointer">
                     Simpan Revisi & Kalkulasi Ulang
                 </button>
             </div>

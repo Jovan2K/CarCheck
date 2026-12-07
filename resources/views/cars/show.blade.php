@@ -2,7 +2,7 @@
     <div class="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
             <div class="flex items-center gap-2 text-xs text-slate-500 mb-1">
-                <a href="{{ route('cars.index') }}" class="hover:text-red-600 font-semibold">Data Mobil</a>
+                <a href="{{ route('cars.index') }}" class="hover:text-brand-600 font-semibold">Data Mobil</a>
                 <span>/</span>
                 <span>{{ $car->license_plate }}</span>
             </div>
@@ -12,7 +12,7 @@
         <div class="flex flex-wrap items-center gap-2.5">
             @if (auth()->user()?->isInspector())
                 <a href="{{ route('inspections.create', ['car_id' => $car->id]) }}"
-                   class="px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs sm:text-sm font-bold shadow-xs transition">
+                   class="px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-bold shadow-xs transition">
                     + Mulai Sesi Inspeksi Baru
                 </a>
             @endif
@@ -24,7 +24,7 @@
                 <form action="{{ route('cars.destroy', $car) }}" method="POST" onsubmit="return confirm('Hapus kendaraan ini beserta seluruh riwayat inspeksinya?');">
                     @csrf
                     @method('DELETE')
-                    <button type="submit" class="px-3.5 py-2.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs sm:text-sm font-bold transition cursor-pointer">
+                    <button type="submit" class="px-3.5 py-2.5 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-700 border border-brand-200 text-xs sm:text-sm font-bold transition cursor-pointer">
                         Hapus
                     </button>
                 </form>
@@ -42,7 +42,7 @@
                     <span class="px-3 py-1 rounded-lg bg-white text-slate-900 font-mono font-extrabold text-sm shadow">
                         {{ $car->license_plate }}
                     </span>
-                    <span class="px-2.5 py-1 rounded-md bg-red-600 text-white text-xs font-bold">
+                    <span class="px-2.5 py-1 rounded-md bg-brand-600 text-white text-xs font-bold">
                         {{ $car->year }}
                     </span>
                 </div>
@@ -113,7 +113,7 @@
                 <p class="text-xs text-slate-500">Relasi 1:N — Satu mobil dapat memiliki satu atau lebih riwayat inspeksi berkala</p>
             </div>
             @if ($car->latestInspection)
-                <a href="{{ route('cars.report', $car->slug) }}" class="text-xs font-bold text-red-600 hover:underline">
+                <a href="{{ route('cars.report', $car->slug) }}" class="text-xs font-bold text-brand-600 hover:underline">
                     Buka URI Dinamis: /cars/{{ $car->slug }}/report &rarr;
                 </a>
             @endif
@@ -126,7 +126,7 @@
                         <x-grade-circle :grade="$inspection->overall_grade" size="md" />
                         <div>
                             <div class="flex flex-wrap items-center gap-2">
-                                <a href="{{ route('inspections.show', $inspection) }}" class="font-mono font-extrabold text-red-600 hover:underline">
+                                <a href="{{ route('inspections.show', $inspection) }}" class="font-mono font-extrabold text-brand-600 hover:underline">
                                     Laporan #{{ $inspection->reference_number }}
                                 </a>
                                 <x-risk-badge :level="$inspection->overall_risk_level" size="sm" />
@@ -149,7 +149,7 @@
                             <span class="block text-[11px] text-slate-500">Rasio: {{ $inspection->repairRatioPercentage() }}% dari harga jual</span>
                         </div>
                         <div class="flex items-center gap-2">
-                            <a href="{{ route('inspections.show', $inspection) }}" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-red-600 text-white text-xs font-bold transition">
+                            <a href="{{ route('inspections.show', $inspection) }}" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-brand-600 text-white text-xs font-bold transition">
                                 Buka Laporan
                             </a>
                             @if (auth()->user()?->canManageInspection($inspection))
@@ -164,7 +164,7 @@
                 <div class="p-10 text-center text-slate-500">
                     Belum ada riwayat inspeksi untuk mobil ini.
                     @if (auth()->check() && auth()->user()->role === 'Inspektur Independen')
-                        <a href="{{ route('inspections.create', ['car_id' => $car->id]) }}" class="text-red-600 font-bold underline ml-1">Mulai Inspeksi Pertama</a>
+                        <a href="{{ route('inspections.create', ['car_id' => $car->id]) }}" class="text-brand-600 font-bold underline ml-1">Mulai Inspeksi Pertama</a>
                     @endif
                 </div>
             @endforelse

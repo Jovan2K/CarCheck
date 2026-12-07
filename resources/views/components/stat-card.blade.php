@@ -4,7 +4,7 @@
     $borderAccent = match ($accent) {
         'emerald' => 'border-l-4 border-l-emerald-500',
         'amber' => 'border-l-4 border-l-amber-500',
-        'red' => 'border-l-4 border-l-red-600',
+        'red' => 'border-l-4 border-l-brand-600',
         'blue' => 'border-l-4 border-l-blue-600',
         default => 'border-l-4 border-l-slate-800',
     };

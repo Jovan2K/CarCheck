@@ -28,7 +28,7 @@
         str_contains($colorName, 'oranye') || str_contains($colorName, 'orange') => '#ea580c',
         str_contains($colorName, 'coklat') || str_contains($colorName, 'cokelat') || str_contains($colorName, 'bronze') => '#78350f',
         str_contains($colorName, 'ungu') => '#7c3aed',
-        default => '#dc2626',
+        default => '#2e62d6',
     };
 
     // Path siluet samping (menghadap kanan) untuk tiap tipe bodi, viewBox 400 x 225
@@ -73,8 +73,8 @@
              aria-label="Ilustrasi {{ $shapeLabel }} {{ $car->fullName() }}">
             <defs>
                 <linearGradient id="{{ $uid }}-bg" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0" stop-color="#1e293b" />
-                    <stop offset="1" stop-color="#0f172a" />
+                    <stop offset="0" stop-color="#cfe0fb" />
+                    <stop offset="1" stop-color="#eef4fd" />
                 </linearGradient>
                 <linearGradient id="{{ $uid }}-shade" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="0" stop-color="#ffffff" stop-opacity="0.28" />
@@ -82,9 +82,9 @@
                     <stop offset="1" stop-color="#000000" stop-opacity="0.35" />
                 </linearGradient>
                 <linearGradient id="{{ $uid }}-glass" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0" stop-color="#334155" />
-                    <stop offset="0.5" stop-color="#0f172a" />
-                    <stop offset="1" stop-color="#1e293b" />
+                    <stop offset="0" stop-color="#7f9cc9" />
+                    <stop offset="0.5" stop-color="#2a3f6e" />
+                    <stop offset="1" stop-color="#3b5588" />
                 </linearGradient>
                 <clipPath id="{{ $uid }}-win">
                     <path d="{{ $s['window'] }}" />
@@ -93,15 +93,15 @@
 
             {{-- Latar & jalan --}}
             <rect width="400" height="225" fill="url(#{{ $uid }}-bg)" />
-            <circle cx="330" cy="42" r="60" fill="#dc2626" opacity="0.10" />
-            <rect y="192" width="400" height="33" fill="#0b1220" />
-            <g stroke="#334155" stroke-width="3" stroke-linecap="round">
+            <circle cx="330" cy="42" r="60" fill="#ffffff" opacity="0.55" />
+            <rect y="192" width="400" height="33" fill="#dbe6f7" />
+            <g stroke="#ffffff" stroke-width="3" stroke-linecap="round">
                 <line x1="20" y1="208" x2="70" y2="208" />
                 <line x1="120" y1="208" x2="170" y2="208" />
                 <line x1="220" y1="208" x2="270" y2="208" />
                 <line x1="320" y1="208" x2="370" y2="208" />
             </g>
-            <ellipse cx="210" cy="192" rx="170" ry="9" fill="#000000" opacity="0.45" />
+            <ellipse cx="210" cy="192" rx="170" ry="9" fill="#15244d" opacity="0.22" />
 
             {{-- Bodi mobil --}}
             <path d="{{ $s['body'] }}" fill="{{ $bodyColor }}" />
@@ -132,8 +132,8 @@
 
             @if ($label)
                 <g>
-                    <rect x="266" y="10" width="124" height="22" rx="6" fill="#000000" opacity="0.45" />
-                    <text x="328" y="25" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="700" fill="#e2e8f0">Ilustrasi &bull; {{ $shapeLabel }}</text>
+                    <rect x="266" y="10" width="124" height="22" rx="11" fill="#ffffff" opacity="0.8" />
+                    <text x="328" y="25" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="700" fill="#15244d">Ilustrasi &bull; {{ $shapeLabel }}</text>
                 </g>
             @endif
         </svg>
