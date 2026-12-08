@@ -29,7 +29,7 @@
                 @endforeach
             </div>
             <div class="flex justify-end">
-                <button type="submit" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-brand-600 text-white text-xs sm:text-sm font-bold transition cursor-pointer">
+                <button type="submit" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-brand-600 text-white text-xs sm:text-sm font-bold transition cursor-pointer">
                     Bandingkan Unit Terpilih &rarr;
                 </button>
             </div>
@@ -58,20 +58,24 @@
                         </p>
                     </div>
                 </div>
-                <a href="{{ route('inspections.show', $bestInspection) }}" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs shrink-0 transition">
+                <a href="{{ route('inspections.show', $bestInspection) }}" class="w-full sm:w-auto text-center px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs shrink-0 transition">
                     Lihat Laporan Lengkap &rarr;
                 </a>
             </div>
         @endif
 
+        <p class="lg:hidden text-[11px] font-semibold text-slate-500 mb-2">
+            Geser tabel ke samping untuk melihat perbandingan lengkap &rarr;
+        </p>
+
         <!-- Side-by-Side Comparison Table -->
         <div class="bg-white rounded-2xl border border-slate-200 shadow-2xs overflow-x-auto">
-            <table class="w-full text-left border-collapse min-w-[720px]">
+            <table class="w-full text-left border-collapse min-w-[640px]">
                 <thead>
                     <tr class="border-b border-slate-200 bg-slate-900 text-white">
-                        <th class="p-4 w-56 text-xs font-extrabold uppercase tracking-wider text-slate-300">Parameter Perbandingan</th>
+                        <th class="p-3 sm:p-4 w-40 sm:w-56 text-xs font-extrabold uppercase tracking-wider text-slate-300">Parameter Perbandingan</th>
                         @foreach ($comparedInspections as $insp)
-                            <th class="p-4 border-l border-slate-800 align-top">
+                            <th class="p-3 sm:p-4 border-l border-slate-800 align-top">
                                 @if ($bestInspection && $bestInspection->id === $insp->id && $comparedInspections->count() >= 2)
                                     <span class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-500 text-slate-950 text-[10px] font-black uppercase mb-1.5">
                                         ★ Pilihan Terbaik

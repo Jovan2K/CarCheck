@@ -16,16 +16,18 @@ Route::get('/', [DashboardController::class, 'index'])->name('home');
 Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
 // Session Authentication (PRD Section 2.2.A)
-Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
-Route::post('/login', [AuthController::class, 'login'])->name('login.submit');
-Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
-Route::post('/register', [AuthController::class, 'register'])->name('register.submit');
-Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+Route::middleware('guest')->group(function (): void {
+    Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+    Route::post('/login', [AuthController::class, 'login'])->name('login.submit');
+    Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
+    Route::post('/register', [AuthController::class, 'register'])->name('register.submit');
+});
+Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
 
 // CRUD Data Kendaraan & Dynamic Slug Report URI (PRD Section 2.2.A & 2.2.E)
 Route::get('/cars/{slug}/report', [CarController::class, 'reportBySlug'])->name('cars.report');
-// Tambah, edit & hapus mobil wajib login (didaftarkan sebelum cars/{car} agar /cars/create tidak bentrok)
-Route::middleware('auth')->group(function (): void {
+// Tambah, edit & hapus mobil khusus Showroom / Dealer (didaftarkan sebelum cars/{car} agar /cars/create tidak bentrok)
+Route::middleware('dealer')->group(function (): void {
     Route::resource('cars', CarController::class)->except(['index', 'show']);
 });
 Route::resource('cars', CarController::class)->only(['index', 'show']);

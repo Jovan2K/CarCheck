@@ -9,9 +9,10 @@ Dokumen ini memuat daftar akun bawaan sistem CarCheck berdasarkan peran (*role*)
 Semua akun menggunakan kata sandi default: **`password`**
 
 > **Aturan Otorisasi & Hak Akses (Role-Based Access Control):**
-> 1. **Khusus Inspektur Independen**: Fitur formulir inspeksi 6 area (`/inspections/create`), pengisian checklist teknis, revisi temuan (`/inspections/{id}/edit`), dan hapus inspeksi hanya dapat diakses oleh akun **Inspektur Independen**.
-> 2. **Pengguna Belum Login (*Guest*)**: Jika mencoba mengakses halaman inspeksi, sistem otomatis mengarahkan ke halaman login dengan notifikasi peringatan.
-> 3. **Calon Pembeli (*End-Buyer*)**: Memiliki akses penuh melihat dashboard, membaca laporan evaluasi detail (A–E), mengunduh/mencetak PDF resmi, dan komparasi mobil, namun tidak memiliki wewenang membuat atau merevisi data inspeksi teknis.
+> 1. **Pengunjung Belum Login (*Guest*)**: Berada dalam mode **hanya-lihat (*view-only*)** — hanya dapat melihat Beranda, Katalog Mobil, Daftar & Detail Laporan, Cetak PDF, dan Komparator Unit; tidak dapat menambah/mengubah mobil, mengajukan permintaan inspeksi, maupun memulai inspeksi.
+> 2. **Showroom / Dealer**: Dapat menambah, mengubah, dan menghapus profil kendaraan milik sendiri serta mengajukan permintaan inspeksi — tidak dapat mengisi checklist inspeksi teknis.
+> 3. **Calon Pembeli (*End-Buyer*)**: Dapat mengajukan permintaan inspeksi (memperoleh kode akses 6 digit), melihat laporan evaluasi detail (A–E), mengunduh/mencetak PDF resmi, dan membandingkan unit (*side-by-side*) — tidak dapat menambah mobil atau mengisi checklist inspeksi teknis.
+> 4. **Inspektur Independen**: Dapat menerima tugas inspeksi di kota kerjanya, memverifikasi kode akses customer, mengisi checklist 6 area (`/inspections/create`), serta merevisi/menghapus laporan miliknya sendiri — tidak dapat menambah mobil atau mengajukan permintaan inspeksi.
 
 | Peran (*Role*) | Nama Pengguna | Alamat Email | Kata Sandi | Deskripsi & Akses Utama |
 | :--- | :--- | :--- | :--- | :--- |

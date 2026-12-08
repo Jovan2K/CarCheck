@@ -14,8 +14,8 @@
         <div class="bg-amber-50 border border-amber-200 rounded-2xl p-6 text-center">
             <h2 class="text-lg font-extrabold text-amber-900">Belum Ada Kendaraan Terdaftar</h2>
             <p class="text-xs text-amber-800 mt-1 mb-4">Silakan daftarkan profil mobil terlebih dahulu sebelum memulai sesi inspeksi.</p>
-            <a href="{{ route('cars.create') }}" class="inline-flex px-4 py-2.5 rounded-xl bg-brand-600 text-white text-sm font-bold">
-                + Tambah Profil Mobil Baru
+            <a href="{{ route('inspection-requests.index') }}" class="inline-flex px-4 py-2.5 rounded-xl bg-brand-600 text-white text-sm font-bold">
+                Kembali ke Tugas Inspeksi
             </a>
         </div>
     @else
@@ -24,12 +24,12 @@
             <input type="hidden" name="inspection_request_id" value="{{ $assignment->id }}">
 
             <!-- Step 3: Session Header & Vehicle Selector -->
-            <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-2xs">
-                <div class="flex items-center justify-between border-b border-slate-200 pb-3 mb-4">
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-2xs">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-slate-200 pb-3 mb-4">
                     <h2 class="text-sm font-extrabold uppercase tracking-wider text-slate-900">
                         Inisiasi Sesi Inspeksi & Identitas Unit
                     </h2>
-                    <span class="px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200 text-xs font-bold">
+                    <span class="inline-flex self-start sm:self-auto px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200 text-xs font-bold">
                         Status Sesi: In Progress &rarr; Auto-Evaluate
                     </span>
                 </div>
@@ -62,17 +62,17 @@
             </div>
 
             <!-- Live Real-Time Risk & Cost Calculator Bar -->
-            <div class="sticky top-16 z-30 bg-slate-900 text-white rounded-2xl p-4 shadow-lg border border-slate-700 flex flex-wrap items-center justify-between gap-4">
-                <div class="flex flex-wrap items-center gap-6">
+            <div class="md:sticky md:top-16 z-30 bg-slate-900 text-white rounded-2xl p-4 shadow-lg border border-slate-700 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+                <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-3 sm:gap-6 w-full lg:w-auto">
                     <div>
                         <span class="block text-[10px] uppercase tracking-wider text-slate-400 font-bold">Total Estimasi Perbaikan (Real-Time)</span>
-                        <span id="live-total-cost" class="text-xl font-extrabold text-amber-400">Rp 0</span>
+                        <span id="live-total-cost" class="text-lg sm:text-xl font-extrabold text-amber-400">Rp 0</span>
                     </div>
-                    <div class="border-l border-slate-700 pl-5">
+                    <div class="sm:border-l sm:border-slate-700 sm:pl-5">
                         <span class="block text-[10px] uppercase tracking-wider text-slate-400 font-bold">Rasio thd Harga Jual</span>
-                        <span id="live-ratio" class="text-lg font-extrabold text-white">0.00%</span>
+                        <span id="live-ratio" class="text-base sm:text-lg font-extrabold text-white">0.00%</span>
                     </div>
-                    <div class="border-l border-slate-700 pl-5">
+                    <div class="col-span-2 sm:col-span-1 sm:border-l sm:border-slate-700 sm:pl-5">
                         <span class="block text-[10px] uppercase tracking-wider text-slate-400 font-bold">Prediksi Risk Index</span>
                         <span id="live-risk-badge" class="inline-block mt-0.5 px-3 py-0.5 rounded-full text-xs font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
                             Low Risk (&lt; 5%)
@@ -80,13 +80,13 @@
                     </div>
                 </div>
 
-                <div class="flex items-center gap-2">
+                <div class="flex flex-wrap items-center gap-2 w-full lg:w-auto">
                     <button type="button" id="btn-mark-all-good"
-                            class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-slate-700 transition cursor-pointer">
+                            class="flex-1 sm:flex-none text-center px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-slate-700 transition cursor-pointer">
                         Set Semua "Baik (Good)"
                     </button>
                     <button type="submit"
-                            class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-xs sm:text-sm font-extrabold shadow-sm transition cursor-pointer">
+                            class="flex-1 sm:flex-none text-center px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-xs sm:text-sm font-extrabold shadow-sm transition cursor-pointer">
                         Simpan & Evaluasi Sekarang &rarr;
                     </button>
                 </div>
@@ -96,12 +96,12 @@
             @php $itemIndex = 0; @endphp
             @foreach ($checklist as $categoryKey => $area)
                 <div class="bg-white rounded-2xl border border-slate-200 shadow-2xs overflow-hidden">
-                    <div class="bg-slate-900 text-white px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                    <div class="bg-slate-900 text-white px-4 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
                         <div>
                             <h3 class="text-base font-extrabold tracking-tight">{{ $area['title'] }}</h3>
                             <p class="text-xs text-slate-300">{{ $area['subtitle'] }}</p>
                         </div>
-                        <span class="px-3 py-1 rounded-full bg-white/10 text-xs font-semibold text-slate-200 shrink-0">
+                        <span class="inline-flex self-start sm:self-auto px-3 py-1 rounded-full bg-white/10 text-xs font-semibold text-slate-200 shrink-0">
                             {{ count($area['items']) }} Titik Pemeriksaan
                         </span>
                     </div>
@@ -114,7 +114,7 @@
                                 $oldDesc = old("items.{$itemIndex}.defect_description", '');
                                 $isCriticalArea = in_array($categoryKey, ['Struktur Bodi', 'Mesin'], true) || $preset['is_structural_or_heavy'];
                             @endphp
-                            <div class="p-5 transition item-row"
+                            <div class="p-4 sm:p-5 transition item-row"
                                  data-index="{{ $itemIndex }}"
                                  data-category="{{ $categoryKey }}"
                                  data-default-cost="{{ $preset['default_warning_cost'] }}"
@@ -125,7 +125,7 @@
 
                                 <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
                                     <div class="max-w-xl">
-                                        <div class="flex items-center gap-2">
+                                        <div class="flex flex-wrap items-center gap-2">
                                             <span class="font-bold text-slate-900 text-sm">{{ $preset['name'] }}</span>
                                             @if ($categoryKey === 'Struktur Bodi' || $categoryKey === 'Mesin')
                                                 <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-brand-50 text-brand-700 border border-brand-200">
@@ -141,7 +141,7 @@
                                         <label class="cursor-pointer">
                                             <input type="radio" name="items[{{ $itemIndex }}][condition]" value="Good"
                                                    class="peer sr-only condition-radio" @checked($oldCondition === 'Good')>
-                                            <span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-600 peer-checked:bg-emerald-600 peer-checked:text-white peer-checked:border-emerald-600 transition">
+                                            <span class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-600 peer-checked:bg-emerald-600 peer-checked:text-white peer-checked:border-emerald-600 transition">
                                                 <span class="w-2 h-2 rounded-full bg-emerald-400 peer-checked:bg-white"></span>
                                                 Baik (Good)
                                             </span>
@@ -150,7 +150,7 @@
                                         <label class="cursor-pointer">
                                             <input type="radio" name="items[{{ $itemIndex }}][condition]" value="Warning"
                                                    class="peer sr-only condition-radio" @checked($oldCondition === 'Warning')>
-                                            <span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-600 peer-checked:bg-amber-500 peer-checked:text-white peer-checked:border-amber-500 transition">
+                                            <span class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-600 peer-checked:bg-amber-500 peer-checked:text-white peer-checked:border-amber-500 transition">
                                                 <span class="w-2 h-2 rounded-full bg-amber-400 peer-checked:bg-white"></span>
                                                 Perlu Perhatian (Warning)
                                             </span>
@@ -159,7 +159,7 @@
                                         <label class="cursor-pointer">
                                             <input type="radio" name="items[{{ $itemIndex }}][condition]" value="Critical"
                                                    class="peer sr-only condition-radio" @checked($oldCondition === 'Critical')>
-                                            <span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-600 peer-checked:bg-brand-600 peer-checked:text-white peer-checked:border-brand-600 transition">
+                                            <span class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-600 peer-checked:bg-brand-600 peer-checked:text-white peer-checked:border-brand-600 transition">
                                                 <span class="w-2 h-2 rounded-full bg-brand-500 peer-checked:bg-white"></span>
                                                 Rusak Parah (Critical)
                                             </span>
@@ -211,7 +211,7 @@
             @endforeach
 
             <!-- General Inspector Conclusion Notes -->
-            <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-2xs">
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-2xs">
                 <label for="general_notes" class="block text-sm font-extrabold uppercase tracking-wider text-slate-900 mb-2">
                     Catatan Kesimpulan Umum Inspector (Ditampilkan di Halaman Depan Laporan)
                 </label>
@@ -219,11 +219,11 @@
                           placeholder="Contoh: Kondisi mobil secara umum baik, tidak ditemukan indikasi tabrakan besar maupun terendam banjir. Beberapa komponen aus wajar perlu diservis..."
                           class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:border-brand-600 outline-none">{{ old('general_notes', 'Kondisi mobil telah diperiksa menyeluruh pada 6 area utama. Lihat rincian komponen di bawah untuk daftar perbaikan yang direkomendasikan.') }}</textarea>
 
-                <div class="mt-5 flex flex-wrap items-center justify-end gap-3">
-                    <a href="{{ route('inspections.index') }}" class="px-5 py-3 rounded-xl border border-slate-300 text-slate-700 text-sm font-bold hover:bg-slate-50">
+                <div class="mt-5 flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-2.5 sm:gap-3">
+                    <a href="{{ route('inspections.index') }}" class="w-full sm:w-auto text-center px-5 py-3 rounded-xl border border-slate-300 text-slate-700 text-sm font-bold hover:bg-slate-50">
                         Batal
                     </a>
-                    <button type="submit" class="px-6 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-extrabold shadow-md shadow-brand-600/20 transition cursor-pointer">
+                    <button type="submit" class="w-full sm:w-auto text-center px-6 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-extrabold shadow-md shadow-brand-600/20 transition cursor-pointer">
                         Simpan & Jalankan Kalkulasi Skor Risiko &rarr;
                     </button>
                 </div>

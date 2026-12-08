@@ -85,7 +85,7 @@ class CarCheckFeatureTest extends TestCase
      */
     public function test_user_can_create_update_and_delete_car_profile(): void
     {
-        $user = User::factory()->create();
+        $user = User::factory()->dealer()->create();
         $this->actingAs($user);
 
         $storeResponse = $this->post(route('cars.store'), [
@@ -130,7 +130,7 @@ class CarCheckFeatureTest extends TestCase
      */
     public function test_car_store_rejects_invalid_input_data(): void
     {
-        $user = User::factory()->create();
+        $user = User::factory()->dealer()->create();
         $this->actingAs($user);
 
         $response = $this->from(route('cars.create'))->post(route('cars.store'), [
@@ -499,7 +499,7 @@ class CarCheckFeatureTest extends TestCase
         $this->actingAs($inspector)
             ->get(route('inspections.create', ['inspection_request' => $assignment->id]))
             ->assertOk()
-            ->assertSee('Formulir Checklist 6 Area Komponen');
+            ->assertSee('Formulir Inspeksi Multi-Komponen (6 Area)');
     }
 
     /**
@@ -617,5 +617,126 @@ class CarCheckFeatureTest extends TestCase
         $this->get(route('cars.show', $carWithPhoto))
             ->assertOk()
             ->assertSee('storage/cars/contoh-foto.jpg');
+    }
+
+    /**
+     * Skenario 23: Halaman publik untuk Guest murni bersifat hanya-lihat (view-only) tanpa tombol aksi.
+     */
+    public function test_guest_pages_are_strictly_view_only_without_action_buttons(): void
+    {
+        $this->seed();
+        $car = Car::firstOrFail();
+
+        $this->get(route('home'))
+            ->assertOk()
+            ->assertSee('Mode Pengunjung (Hanya Lihat)')
+            ->assertSee('Masuk ke Akun')
+            ->assertSee('Daftar Akun Baru')
+            ->assertDontSee('Mulai Inspeksi')
+            ->assertDontSee('Tambah Mobil Baru')
+            ->assertDontSee('Ajukan Inspeksi');
+
+        $this->get(route('cars.index'))
+            ->assertOk()
+            ->assertDontSee('Mulai Inspeksi')
+            ->assertDontSee('Tambah Mobil Baru')
+            ->assertDontSee('Ajukan Inspeksi');
+
+        $this->get(route('inspections.index'))
+            ->assertOk()
+            ->assertDontSee('Mulai Inspeksi')
+            ->assertDontSee('Tugas Inspeksi');
+
+        $this->get(route('cars.show', $car))
+            ->assertOk()
+            ->assertDontSee('Mulai Inspeksi')
+            ->assertDontSee('Ajukan Inspeksi');
+    }
+
+    /**
+     * Skenario 24: Pengguna yang sudah login diarahkan ke dashboard jika membuka /login atau /register.
+     */
+    public function test_authenticated_user_visiting_login_or_register_is_redirected_to_dashboard(): void
+    {
+        foreach ([
+            User::factory()->buyer()->create(),
+            User::factory()->dealer()->create(),
+            User::factory()->inspector()->create(),
+        ] as $user) {
+            $this->actingAs($user)->get(route('login'))->assertRedirect(route('dashboard'));
+            $this->actingAs($user)->get(route('register'))->assertRedirect(route('dashboard'));
+        }
+    }
+
+    /**
+     * Skenario 25: Peran non-dealer (Calon Pembeli & Inspektur) dilarang menambah atau menyimpan mobil baru.
+     */
+    public function test_non_dealer_roles_cannot_create_or_store_car(): void
+    {
+        foreach ([
+            User::factory()->buyer()->create(),
+            User::factory()->inspector()->create(),
+        ] as $user) {
+            $this->actingAs($user)
+                ->get(route('cars.create'))
+                ->assertRedirect(route('dashboard'))
+                ->assertSessionHas('error');
+
+            $this->actingAs($user)
+                ->post(route('cars.store'), [
+                    'brand' => 'Toyota',
+                    'model' => 'Avanza',
+                    'year' => 2022,
+                    'license_plate' => 'B 9999 NON',
+                    'transmission' => 'Manual',
+                    'mileage' => 15000,
+                    'listing_price' => 180000000,
+                ])->assertRedirect(route('dashboard'))
+                ->assertSessionHas('error');
+        }
+
+        $this->assertDatabaseMissing('cars', ['license_plate' => 'B 9999 NON']);
+    }
+
+    /**
+     * Skenario 26: Hero Dashboard menampilkan tombol aksi yang sesuai dengan masing-masing role.
+     */
+    public function test_dashboard_hero_displays_role_specific_actions(): void
+    {
+        $dealer = User::factory()->dealer()->create();
+        $buyer = User::factory()->buyer()->create();
+        $inspector = User::factory()->inspector()->create();
+
+        $this->actingAs($dealer)
+            ->get(route('dashboard'))
+            ->assertOk()
+            ->assertSee('Tambah Mobil Baru')
+            ->assertSee('Ajukan Permintaan Inspeksi')
+            ->assertDontSee('Tugas Inspeksi Saya');
+
+        $this->actingAs($buyer)
+            ->get(route('dashboard'))
+            ->assertOk()
+            ->assertSee('Ajukan Permintaan Inspeksi')
+            ->assertDontSee('Tambah Mobil Baru')
+            ->assertDontSee('Tugas Inspeksi Saya');
+
+        $this->actingAs($inspector)
+            ->get(route('dashboard'))
+            ->assertOk()
+            ->assertSee('Tugas Inspeksi Saya')
+            ->assertDontSee('Tambah Mobil Baru');
+    }
+
+    /**
+     * Skenario 27: Laporan slug mobil tanpa inspeksi mengarahkan kembali ke detail mobil, bukan form inspeksi.
+     */
+    public function test_car_slug_report_without_inspection_redirects_to_car_detail(): void
+    {
+        $car = Car::factory()->create(['slug' => 'honda-brio-tanpa-inspeksi']);
+
+        $this->get(route('cars.report', $car->slug))
+            ->assertRedirect(route('cars.show', $car))
+            ->assertSessionHas('info');
     }
 }

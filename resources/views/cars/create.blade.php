@@ -1,15 +1,15 @@
 <x-layout title="Tambah Profil Kendaraan Baru">
     <div class="max-w-4xl mx-auto">
-        <div class="mb-6 flex items-center justify-between">
+        <div class="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
             <div>
                 <span class="text-xs font-bold uppercase tracking-wider text-brand-600">Langkah 2 Alur Sistem CarCheck</span>
                 <h1 class="text-2xl font-extrabold text-slate-900">Pendaftaran Profil Kendaraan Baru</h1>
                 <p class="text-xs text-slate-500 mt-0.5">Masukkan parameter identitas kendaraan, spesifikasi teknis, dan harga penawaran awal</p>
             </div>
-            <a href="{{ route('cars.index') }}" class="text-xs font-bold text-slate-600 hover:text-slate-900">&larr; Kembali ke Daftar Mobil</a>
+            <a href="{{ route('cars.index') }}" class="text-xs font-bold text-slate-600 hover:text-slate-900 shrink-0">&larr; Kembali ke Daftar Mobil</a>
         </div>
 
-        <form action="{{ route('cars.store') }}" method="POST" enctype="multipart/form-data" class="bg-white rounded-2xl border border-slate-200 shadow-2xs p-6 sm:p-8 space-y-6">
+        <form action="{{ route('cars.store') }}" method="POST" enctype="multipart/form-data" class="bg-white rounded-2xl border border-slate-200 shadow-2xs p-4 sm:p-8 space-y-6">
             @csrf
 
             <!-- Primary Required Vehicle Fields (ERD Cars) -->
@@ -132,7 +132,7 @@
                                class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:border-brand-600 outline-none">
                     </div>
 
-                    <div class="sm:col-span-3">
+                    <div class="sm:col-span-2 lg:col-span-3">
                         <label for="photo" class="block text-xs font-bold text-slate-700 mb-1">Unggah Foto Utama Kendaraan (Opsional — JPG/PNG maks 4MB)</label>
                         <input type="file" id="photo" name="photo" accept="image/*"
                                class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-brand-50 file:text-brand-700 file:font-bold">
@@ -140,15 +140,15 @@
                 </div>
             </div>
 
-            <div class="pt-4 border-t border-slate-200 flex flex-wrap items-center justify-end gap-3">
-                <a href="{{ route('cars.index') }}" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-50">
+            <div class="pt-4 border-t border-slate-200 flex flex-col-reverse sm:flex-row sm:flex-wrap sm:items-center sm:justify-end gap-2.5 sm:gap-3">
+                <a href="{{ route('cars.index') }}" class="w-full sm:w-auto text-center px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-50">
                     Batal
                 </a>
-                <button type="submit" name="start_inspection" value="0" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold transition cursor-pointer">
+                <button type="submit" name="request_inspection" value="0" class="w-full sm:w-auto text-center px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold transition cursor-pointer">
                     Simpan Profil Kendaraan
                 </button>
-                <button type="submit" name="start_inspection" value="1" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-bold shadow-xs transition cursor-pointer">
-                    Simpan & Langsung Mulai Inspeksi &rarr;
+                <button type="submit" name="request_inspection" value="1" class="w-full sm:w-auto text-center px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-bold shadow-xs transition cursor-pointer">
+                    Simpan & Ajukan Inspeksi &rarr;
                 </button>
             </div>
         </form>

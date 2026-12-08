@@ -16,7 +16,7 @@
             </h1>
         </div>
 
-        <div class="flex flex-wrap items-center gap-2.5">
+        <div class="flex flex-wrap items-center gap-2">
             <a href="{{ route('inspections.print', $inspection) }}" target="_blank"
                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">
                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
@@ -42,15 +42,15 @@
     <!-- OFFICIAL OTOSPECTOR + CARCHECK REPORT SHEET -->
     <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden mb-8">
         <!-- Brand Header Row -->
-        <div class="px-6 sm:px-8 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-slate-100">
+        <div class="px-4 sm:px-8 py-4 sm:py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-slate-100">
             <div class="flex items-center gap-3">
-                <div class="w-12 h-12 rounded-2xl bg-brand-600 text-white flex items-center justify-center shadow-md shadow-brand-600/20">
-                    <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-brand-600 text-white flex items-center justify-center shadow-md shadow-brand-600/20 shrink-0">
+                    <svg class="w-6 h-6 sm:w-7 sm:h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
                     </svg>
                 </div>
                 <div>
-                    <div class="text-2xl font-black tracking-tight italic text-slate-900">
+                    <div class="text-xl sm:text-2xl font-black tracking-tight italic text-slate-900">
                         CAR<span class="text-brand-600">CHECK</span> <span class="not-italic text-xs font-bold uppercase tracking-widest text-slate-400 ml-1">INSPECTION</span>
                     </div>
                     <p class="text-[11px] font-semibold uppercase tracking-widest text-slate-400">
@@ -65,102 +65,102 @@
         </div>
 
         <!-- Crimson Report Banner (Exact Otospector Style) -->
-        <div class="bg-brand-800 text-white px-6 sm:px-8 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-sm font-bold">
+        <div class="bg-brand-800 text-white px-4 sm:px-8 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs sm:text-sm font-bold">
             <span>Laporan Kondisi Kendaraan No. {{ $inspection->reference_number }}</span>
             <span>Tanggal inspeksi: {{ $inspection->inspection_date->format('d / m / Y') }}</span>
         </div>
 
         <!-- Vehicle Identity Grey Table (2 Columns like Otospector Page 1) -->
-        <div class="bg-slate-100/90 px-6 sm:px-8 py-6 border-b border-slate-200">
+        <div class="bg-slate-100/90 px-4 sm:px-8 py-5 sm:py-6 border-b border-slate-200">
             <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-2 text-xs sm:text-sm">
                 <div class="space-y-2">
-                    <div class="grid grid-cols-12">
+                    <div class="grid grid-cols-12 gap-x-2">
                         <span class="col-span-5 text-slate-600 font-medium">No. Polisi</span>
-                        <span class="col-span-7 font-bold text-slate-900">: {{ $car?->license_plate ?? '-' }}</span>
+                        <span class="col-span-7 font-bold text-slate-900 break-words">: {{ $car?->license_plate ?? '-' }}</span>
                     </div>
-                    <div class="grid grid-cols-12">
+                    <div class="grid grid-cols-12 gap-x-2">
                         <span class="col-span-5 text-slate-600 font-medium">Merk</span>
-                        <span class="col-span-7 font-bold text-slate-900">: {{ $car?->brand ?? '-' }}</span>
+                        <span class="col-span-7 font-bold text-slate-900 break-words">: {{ $car?->brand ?? '-' }}</span>
                     </div>
-                    <div class="grid grid-cols-12">
+                    <div class="grid grid-cols-12 gap-x-2">
                         <span class="col-span-5 text-slate-600 font-medium">Model/Tipe</span>
-                        <span class="col-span-7 font-bold text-slate-900">: {{ $car?->model ?? '-' }}</span>
+                        <span class="col-span-7 font-bold text-slate-900 break-words">: {{ $car?->model ?? '-' }}</span>
                     </div>
-                    <div class="grid grid-cols-12">
+                    <div class="grid grid-cols-12 gap-x-2">
                         <span class="col-span-5 text-slate-600 font-medium">Transmisi</span>
-                        <span class="col-span-7 font-semibold text-slate-900">: {{ $car?->transmission ?? '-' }}</span>
+                        <span class="col-span-7 font-semibold text-slate-900 break-words">: {{ $car?->transmission ?? '-' }}</span>
                     </div>
-                    <div class="grid grid-cols-12">
+                    <div class="grid grid-cols-12 gap-x-2">
                         <span class="col-span-5 text-slate-600 font-medium">Tipe body</span>
-                        <span class="col-span-7 font-semibold text-slate-900">: {{ $car?->body_type ?? 'MPV / SUV' }}</span>
+                        <span class="col-span-7 font-semibold text-slate-900 break-words">: {{ $car?->body_type ?? 'MPV / SUV' }}</span>
                     </div>
-                    <div class="grid grid-cols-12">
+                    <div class="grid grid-cols-12 gap-x-2">
                         <span class="col-span-5 text-slate-600 font-medium">Tahun</span>
-                        <span class="col-span-7 font-semibold text-slate-900">: {{ $car?->year ?? '-' }}</span>
+                        <span class="col-span-7 font-semibold text-slate-900 break-words">: {{ $car?->year ?? '-' }}</span>
                     </div>
-                    <div class="grid grid-cols-12">
+                    <div class="grid grid-cols-12 gap-x-2">
                         <span class="col-span-5 text-slate-600 font-medium">Isi Silinder</span>
-                        <span class="col-span-7 font-semibold text-slate-900">: {{ $car?->engine_capacity ?? '-' }}</span>
+                        <span class="col-span-7 font-semibold text-slate-900 break-words">: {{ $car?->engine_capacity ?? '-' }}</span>
                     </div>
-                    <div class="grid grid-cols-12">
+                    <div class="grid grid-cols-12 gap-x-2">
                         <span class="col-span-5 text-slate-600 font-medium">No. Rangka</span>
-                        <span class="col-span-7 font-mono font-semibold text-slate-800">: {{ $car?->vin_number ?? '-' }}</span>
+                        <span class="col-span-7 font-mono font-semibold text-slate-800 break-all">: {{ $car?->vin_number ?? '-' }}</span>
                     </div>
-                    <div class="grid grid-cols-12">
+                    <div class="grid grid-cols-12 gap-x-2">
                         <span class="col-span-5 text-slate-600 font-medium">No. Mesin</span>
-                        <span class="col-span-7 font-mono font-semibold text-slate-800">: {{ $car?->engine_number ?? '-' }}</span>
+                        <span class="col-span-7 font-mono font-semibold text-slate-800 break-all">: {{ $car?->engine_number ?? '-' }}</span>
                     </div>
                 </div>
 
                 <div class="space-y-2">
-                    <div class="grid grid-cols-12">
+                    <div class="grid grid-cols-12 gap-x-2">
                         <span class="col-span-5 text-slate-600 font-medium">Warna Eksterior/Interior</span>
-                        <span class="col-span-7 font-semibold text-slate-900">: {{ $car?->color ?? 'Putih/Hitam' }}</span>
+                        <span class="col-span-7 font-semibold text-slate-900 break-words">: {{ $car?->color ?? 'Putih/Hitam' }}</span>
                     </div>
-                    <div class="grid grid-cols-12">
+                    <div class="grid grid-cols-12 gap-x-2">
                         <span class="col-span-5 text-slate-600 font-medium">Bahan bakar</span>
-                        <span class="col-span-7 font-semibold text-slate-900">: {{ $car?->fuel_type ?? 'Bensin' }}</span>
+                        <span class="col-span-7 font-semibold text-slate-900 break-words">: {{ $car?->fuel_type ?? 'Bensin' }}</span>
                     </div>
-                    <div class="grid grid-cols-12">
+                    <div class="grid grid-cols-12 gap-x-2">
                         <span class="col-span-5 text-slate-600 font-medium">Odometer</span>
-                        <span class="col-span-7 font-bold text-slate-900">: {{ number_format((int) ($car?->mileage ?? 0), 0, ',', '.') }} km</span>
+                        <span class="col-span-7 font-bold text-slate-900 break-words">: {{ number_format((int) ($car?->mileage ?? 0), 0, ',', '.') }} km</span>
                     </div>
-                    <div class="grid grid-cols-12">
+                    <div class="grid grid-cols-12 gap-x-2">
                         <span class="col-span-5 text-slate-600 font-medium">Pajak Berlaku Sampai</span>
-                        <span class="col-span-7 font-semibold text-slate-900">: {{ $car?->tax_expiry_date?->format('d/m/Y') ?? '-' }}</span>
+                        <span class="col-span-7 font-semibold text-slate-900 break-words">: {{ $car?->tax_expiry_date?->format('d/m/Y') ?? '-' }}</span>
                     </div>
-                    <div class="grid grid-cols-12">
+                    <div class="grid grid-cols-12 gap-x-2">
                         <span class="col-span-5 text-slate-600 font-medium">Kepemilikan</span>
-                        <span class="col-span-7 font-semibold text-slate-900">: {{ $car?->ownership_type ?? 'Pribadi' }}</span>
+                        <span class="col-span-7 font-semibold text-slate-900 break-words">: {{ $car?->ownership_type ?? 'Pribadi' }}</span>
                     </div>
-                    <div class="grid grid-cols-12">
+                    <div class="grid grid-cols-12 gap-x-2">
                         <span class="col-span-5 text-slate-600 font-medium">Kelengkapan Dokumen</span>
-                        <span class="col-span-7 font-semibold text-emerald-700">: {{ $car?->document_status ?? 'Lengkap' }}</span>
+                        <span class="col-span-7 font-semibold text-emerald-700 break-words">: {{ $car?->document_status ?? 'Lengkap' }}</span>
                     </div>
-                    <div class="grid grid-cols-12">
+                    <div class="grid grid-cols-12 gap-x-2">
                         <span class="col-span-5 text-slate-600 font-medium">Harga Taksiran Awal</span>
-                        <span class="col-span-7 font-extrabold text-slate-900">: Rp {{ number_format((float) ($car?->listing_price ?? 0), 0, ',', '.') }}</span>
+                        <span class="col-span-7 font-extrabold text-slate-900 break-words">: Rp {{ number_format((float) ($car?->listing_price ?? 0), 0, ',', '.') }}</span>
                     </div>
-                    <div class="grid grid-cols-12">
+                    <div class="grid grid-cols-12 gap-x-2">
                         <span class="col-span-5 text-slate-600 font-medium">Inspektur Pemeriksa</span>
-                        <span class="col-span-7 font-semibold text-slate-900">: {{ $inspection->inspector?->name ?? '-' }}</span>
+                        <span class="col-span-7 font-semibold text-slate-900 break-words">: {{ $inspection->inspector?->name ?? '-' }}</span>
                     </div>
-                    <div class="grid grid-cols-12">
+                    <div class="grid grid-cols-12 gap-x-2">
                         <span class="col-span-5 text-slate-600 font-medium">URI Dinamis Mobil</span>
-                        <span class="col-span-7 font-mono text-xs text-brand-700">: /cars/{{ $car?->slug }}/report</span>
+                        <span class="col-span-7 font-mono text-xs text-brand-700 break-all">: /cars/{{ $car?->slug }}/report</span>
                     </div>
                 </div>
             </div>
         </div>
 
         <!-- Visual Showcase + Otospector Pillar Grades + Overall Score Circle -->
-        <div class="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center border-b border-slate-200">
+        <div class="p-4 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center border-b border-slate-200">
             <!-- Left: Vehicle Card / Photo -->
-            <div class="lg:col-span-5 rounded-2xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white p-6 relative overflow-hidden min-h-64 flex flex-col justify-between shadow-md">
+            <div class="lg:col-span-5 rounded-2xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white p-4 sm:p-6 relative overflow-hidden min-h-52 sm:min-h-64 flex flex-col justify-between shadow-md">
                 @if ($car)
                     <x-car-image :car="$car" :label="false" class="absolute inset-0 w-full h-full {{ $car->photo_url ? 'opacity-65' : 'opacity-60' }}" />
                 @endif
-                <div class="relative z-10 flex items-center justify-between">
+                <div class="relative z-10 flex items-center justify-between gap-2">
                     <span class="px-3 py-1 rounded-lg bg-brand-600 text-white font-mono text-xs font-extrabold tracking-wider">
                         {{ $car?->license_plate }}
                     </span>
@@ -171,14 +171,14 @@
 
                 <div class="relative z-10">
                     <p class="text-xs uppercase tracking-widest text-slate-300 font-bold">{{ $car?->brand }} &bull; {{ $car?->year }}</p>
-                    <h2 class="text-2xl font-black tracking-tight">{{ $car?->model }}</h2>
+                    <h2 class="text-xl sm:text-2xl font-black tracking-tight">{{ $car?->model }}</h2>
                     <p class="text-xs text-slate-300 mt-1">{{ $car?->transmission }} &bull; {{ number_format((int) ($car?->mileage ?? 0), 0, ',', '.') }} km &bull; {{ $car?->color }}</p>
                 </div>
             </div>
 
             <!-- Right: Otospector Sub-Scores + Overall Score Circle -->
             <div class="lg:col-span-7 flex flex-col items-center">
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-6 w-full text-center mb-6">
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 w-full text-center mb-6">
                     <x-grade-circle :grade="$breakdown['Interior']['grade'] ?? 'B'" size="md" label="Interior" />
                     <x-grade-circle :grade="$breakdown['Struktur Bodi']['grade'] ?? 'B'" size="md" label="Eksterior & Bodi" />
                     <x-grade-circle :grade="$breakdown['Mesin']['grade'] ?? 'B'" size="md" label="Mesin & Transmisi" />
@@ -200,7 +200,7 @@
         </div>
 
         <!-- Financial & Risk Calculation Engine Panel (PRD Section 2.2.C) -->
-        <div class="p-6 sm:p-8 bg-slate-50 border-b border-slate-200">
+        <div class="p-4 sm:p-8 bg-slate-50 border-b border-slate-200">
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
                 <div class="bg-white rounded-2xl border border-slate-200 p-4">
                     <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Harga Penawaran Awal</span>
@@ -243,16 +243,16 @@
             </div>
 
             <!-- Flood-Free, Accident-Free Seals & QR Verification (Exact Otospector Footer Layout) -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
-                <div class="flex items-center justify-around col-span-2 bg-white rounded-2xl border border-slate-200 p-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 items-center">
+                <div class="md:col-span-2 grid grid-cols-2 gap-4 items-center bg-white rounded-2xl border border-slate-200 p-4">
                     <div class="flex flex-col items-center text-center">
-                        <div class="w-16 h-16 rounded-full flex items-center justify-center border-4 {{ $inspection->flood_free ? 'border-emerald-500 bg-emerald-50 text-emerald-600' : 'border-red-600 bg-red-50 text-red-600' }} mb-2">
+                        <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full flex items-center justify-center border-4 {{ $inspection->flood_free ? 'border-emerald-500 bg-emerald-50 text-emerald-600' : 'border-red-600 bg-red-50 text-red-600' }} mb-2">
                             @if ($inspection->flood_free)
-                                <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                                <svg class="w-7 h-7 sm:w-8 sm:h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                                 </svg>
                             @else
-                                <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                                <svg class="w-7 h-7 sm:w-8 sm:h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
                                 </svg>
                             @endif
@@ -263,13 +263,13 @@
                     </div>
 
                     <div class="flex flex-col items-center text-center">
-                        <div class="w-16 h-16 rounded-full flex items-center justify-center border-4 {{ $inspection->accident_free ? 'border-emerald-500 bg-emerald-50 text-emerald-600' : 'border-red-600 bg-red-50 text-red-600' }} mb-2">
+                        <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full flex items-center justify-center border-4 {{ $inspection->accident_free ? 'border-emerald-500 bg-emerald-50 text-emerald-600' : 'border-red-600 bg-red-50 text-red-600' }} mb-2">
                             @if ($inspection->accident_free)
-                                <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                                <svg class="w-7 h-7 sm:w-8 sm:h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
                                 </svg>
                             @else
-                                <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                                <svg class="w-7 h-7 sm:w-8 sm:h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
                                 </svg>
                             @endif
@@ -297,10 +297,10 @@
         </div>
 
         <!-- 6-AREA VISUAL HEALTH CHART & DETAILED CHECKLIST MATRIX (Otospector Pages 2-4 Style) -->
-        <div class="p-6 sm:p-8">
-            <div class="bg-brand-800 text-white px-5 py-2.5 rounded-xl font-extrabold text-sm uppercase tracking-wider mb-4 flex items-center justify-between">
+        <div class="p-4 sm:p-8">
+            <div class="bg-brand-800 text-white px-4 sm:px-5 py-3 rounded-xl font-extrabold text-xs sm:text-sm uppercase tracking-wider mb-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5">
                 <span>Titik Inspeksi 6 Area Fungsional & Rincian Biaya</span>
-                <div class="flex items-center gap-4 text-xs font-semibold">
+                <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs font-semibold normal-case tracking-normal">
                     <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span> OK (Good)</span>
                     <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span> Perlu Diperhatikan (Warning)</span>
                     <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-red-400"></span> Rusak Parah (Critical)</span>
@@ -336,9 +336,9 @@
             <div class="space-y-6">
                 @foreach ($breakdown as $catKey => $catData)
                     <div class="border border-slate-200 rounded-2xl overflow-hidden">
-                        <div class="bg-slate-100 px-5 py-3 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                        <div class="bg-slate-100 px-4 sm:px-5 py-3 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
                             <h3 class="font-extrabold text-slate-900 text-sm">{{ $catData['title'] }}</h3>
-                            <div class="flex items-center gap-3 text-xs">
+                            <div class="flex flex-wrap items-center gap-2 sm:gap-3 text-xs">
                                 <span class="text-emerald-700 font-bold">{{ $catData['good_count'] }} OK</span>
                                 <span class="text-amber-700 font-bold">{{ $catData['warning_count'] }} Warning</span>
                                 <span class="text-red-700 font-bold">{{ $catData['critical_count'] }} Critical</span>
@@ -348,7 +348,7 @@
                             </div>
                         </div>
 
-                        <div class="p-5">
+                        <div class="p-4 sm:p-5">
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-2.5">
                                 @foreach ($catData['items'] as $item)
                                     <div class="flex items-center justify-between py-1.5 border-b border-slate-100 text-xs sm:text-sm">
@@ -389,10 +389,10 @@
         @php
             $allProblemItems = $inspection->items->whereIn('condition', ['Warning', 'Critical'])->values();
         @endphp
-        <div class="p-6 sm:p-8 border-t border-slate-200 bg-slate-50/50">
-            <div class="bg-brand-800 text-white px-5 py-2.5 rounded-xl font-extrabold text-sm uppercase tracking-wider mb-5 flex items-center justify-between">
+        <div class="p-4 sm:p-8 border-t border-slate-200 bg-slate-50/50">
+            <div class="bg-brand-800 text-white px-4 sm:px-5 py-3 rounded-xl font-extrabold text-xs sm:text-sm uppercase tracking-wider mb-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5">
                 <span>Perlu Diperhatikan — Rincian Temuan Kerusakan & Dokumentasi Visual ({{ $allProblemItems->count() }} Temuan)</span>
-                <span class="text-xs font-normal">Total Restorasi: Rp {{ number_format((float) $inspection->total_repair_cost, 0, ',', '.') }}</span>
+                <span class="text-xs font-normal normal-case tracking-normal shrink-0">Total Restorasi: Rp {{ number_format((float) $inspection->total_repair_cost, 0, ',', '.') }}</span>
             </div>
 
             @if ($allProblemItems->isEmpty())
@@ -401,16 +401,16 @@
                     <p class="text-xs mt-1">Seluruh titik pemeriksaan pada 6 area fungsional berstatus Baik (OK).</p>
                 </div>
             @else
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
                     @foreach ($allProblemItems as $defect)
                         <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-2xs flex flex-col justify-between">
                             <div>
-                                <div class="px-4 py-3 bg-slate-100 border-b border-slate-200 flex items-center justify-between gap-2">
-                                    <div class="text-xs">
+                                <div class="px-4 py-3 bg-slate-100 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                                    <div class="text-xs min-w-0">
                                         <span class="font-bold text-slate-500">Keterangan:</span>
                                         <span class="font-extrabold text-slate-900 ml-1">{{ $defect->item_name }}</span>
                                     </div>
-                                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold {{ $defect->condition === 'Critical' ? 'bg-red-100 text-red-700' : 'bg-amber-100 text-amber-800' }}">
+                                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold shrink-0 {{ $defect->condition === 'Critical' ? 'bg-red-100 text-red-700' : 'bg-amber-100 text-amber-800' }}">
                                         {{ $defect->condition }} ({{ $defect->category }})
                                     </span>
                                 </div>
@@ -463,7 +463,7 @@
 
     @if (auth()->user()?->canManageInspection($inspection))
     <!-- Add Additional Component Finding Form (Granular CRUD InspectionItem + Photo Upload) -->
-    <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-2xs no-print">
+    <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-2xs no-print">
         <h3 class="text-base font-extrabold text-slate-900 mb-1">Tambah Temuan Komponen / Unggah Bukti Foto Tambahan</h3>
         <p class="text-xs text-slate-500 mb-4">Temuan baru akan langsung memicu kalkulasi ulang Total Biaya Perbaikan & Skor Risiko secara otomatis.</p>
 

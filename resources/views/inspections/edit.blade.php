@@ -14,7 +14,7 @@
         @csrf
         @method('PUT')
 
-        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-2xs">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-2xs">
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div class="md:col-span-2">
                     <label for="car_id" class="block text-xs font-bold text-slate-700 mb-1">Unit Kendaraan *</label>
@@ -44,7 +44,7 @@
 
         @foreach ($checklist as $categoryKey => $area)
             <div class="bg-white rounded-2xl border border-slate-200 shadow-2xs overflow-hidden">
-                <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between">
+                <div class="bg-slate-900 text-white px-4 sm:px-6 py-4 flex items-center justify-between">
                     <div>
                         <h3 class="text-base font-extrabold">{{ $area['title'] }}</h3>
                         <p class="text-xs text-slate-300">{{ $area['subtitle'] }}</p>
@@ -59,7 +59,7 @@
                             $cost = old("items.{$itemIndex}.estimated_cost", (float) ($existing?->estimated_cost ?? 0));
                             $desc = old("items.{$itemIndex}.defect_description", $existing?->defect_description ?? '');
                         @endphp
-                        <div class="p-5 edit-item-row" data-default-cost="{{ $preset['default_warning_cost'] }}">
+                        <div class="p-4 sm:p-5 edit-item-row" data-default-cost="{{ $preset['default_warning_cost'] }}">
                             <input type="hidden" name="items[{{ $itemIndex }}][category]" value="{{ $categoryKey }}">
                             <input type="hidden" name="items[{{ $itemIndex }}][item_name]" value="{{ $preset['name'] }}">
 
@@ -108,18 +108,18 @@
             </div>
         @endforeach
 
-        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-2xs">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-2xs">
             <label for="general_notes" class="block text-sm font-extrabold uppercase tracking-wider text-slate-900 mb-2">
                 Catatan Kesimpulan Umum Inspector
             </label>
             <textarea id="general_notes" name="general_notes" rows="3"
                       class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:border-brand-600 outline-none">{{ old('general_notes', $inspection->general_notes) }}</textarea>
 
-            <div class="mt-5 flex items-center justify-end gap-3">
-                <a href="{{ route('inspections.show', $inspection) }}" class="px-5 py-2.5 rounded-xl border border-slate-300 text-slate-700 text-sm font-bold">
+            <div class="mt-5 flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-2.5 sm:gap-3">
+                <a href="{{ route('inspections.show', $inspection) }}" class="w-full sm:w-auto text-center px-5 py-2.5 rounded-xl border border-slate-300 text-slate-700 text-sm font-bold">
                     Batal
                 </a>
-                <button type="submit" class="px-6 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-extrabold cursor-pointer">
+                <button type="submit" class="w-full sm:w-auto text-center px-6 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-extrabold cursor-pointer">
                     Simpan Revisi & Kalkulasi Ulang
                 </button>
             </div>
