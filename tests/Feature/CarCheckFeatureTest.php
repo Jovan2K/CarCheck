@@ -503,21 +503,29 @@ class CarCheckFeatureTest extends TestCase
     }
 
     /**
-     * Skenario 17: Peran Inspektur Independen tidak bisa dipilih sendiri saat registrasi.
+     * Skenario 17: Peran Inspektur Independen bisa dipilih saat registrasi, peran asing ditolak.
      */
-    public function test_inspector_role_cannot_be_self_registered(): void
+    public function test_inspector_role_can_be_registered_and_unknown_role_rejected(): void
     {
-        $this->from(route('register'))->post(route('register.submit'), [
-            'name' => 'Inspektur Palsu',
-            'email' => 'palsu@carcheck.id',
+        $this->post(route('register.submit'), [
+            'name' => 'Inspektur Baru',
+            'email' => 'baru@carcheck.id',
             'role' => 'Inspektur Independen',
             'password' => 'rahasia123',
             'password_confirmation' => 'rahasia123',
-        ])->assertRedirect(route('register'))
-            ->assertSessionHasErrors('role');
+        ])->assertRedirect(route('dashboard'));
 
-        $this->assertGuest();
-        $this->assertDatabaseMissing('users', ['email' => 'palsu@carcheck.id']);
+        $this->assertDatabaseHas('users', ['email' => 'baru@carcheck.id', 'role' => 'Inspektur Independen']);
+
+        auth()->logout();
+
+        $this->from(route('register'))->post(route('register.submit'), [
+            'name' => 'Admin Palsu',
+            'email' => 'admin@carcheck.id',
+            'role' => 'Administrator',
+            'password' => 'rahasia123',
+            'password_confirmation' => 'rahasia123',
+        ])->assertSessionHasErrors('role');
     }
 
     /**

@@ -42,10 +42,10 @@
                 <div>
                     <label for="role" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Peran Pengguna (Target PRD)</label>
                     <select id="role" name="role" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20 outline-none">
+                        <option value="Inspektur Independen" @selected(old('role') === 'Inspektur Independen')>Inspektur Independen (Mekanik / Inspektur)</option>
                         <option value="Calon Pembeli" @selected(old('role') === 'Calon Pembeli')>End-Buyer (Calon Pembeli Pribadi)</option>
                         <option value="Showroom / Dealer" @selected(old('role') === 'Showroom / Dealer')>Pedagang Mobil Bekas (Showroom)</option>
                     </select>
-                    <p class="text-xs text-slate-500 mt-1.5">Akun Inspektur Independen tidak bisa didaftarkan sendiri. Hubungi admin CarCheck untuk verifikasi.</p>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">

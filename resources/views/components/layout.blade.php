@@ -124,15 +124,6 @@
                             </button>
                         </form>
                     @else
-                        <a href="{{ route('inspections.create') }}"
-                           class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-brand-600 text-white hover:bg-brand-700 shadow-xs transition"
-                           title="Masuk sebagai Inspektur untuk mulai inspeksi" aria-label="Mulai Inspeksi">
-                            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
-                            </svg>
-                            <span class="hidden sm:inline">Mulai Inspeksi</span>
-                        </a>
-
                         <a href="{{ route('login') }}" class="px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 border border-slate-200 transition">
                             Masuk
                         </a>

@@ -64,7 +64,7 @@ class AuthController extends Controller
             'email' => ['required', 'string', 'email', 'max:255', Rule::unique('users', 'email')],
             'phone' => ['nullable', 'string', 'max:20'],
             'city' => ['nullable', 'string', 'max:80'],
-            'role' => ['nullable', 'string', Rule::in(['Calon Pembeli', 'Showroom / Dealer'])],
+            'role' => ['nullable', 'string', Rule::in(['Inspektur Independen', 'Calon Pembeli', 'Showroom / Dealer'])],
             'password' => ['required', 'string', 'min:6', 'confirmed'],
         ], [
             'name.required' => 'Nama lengkap wajib diisi.',
