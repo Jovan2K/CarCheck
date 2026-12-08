@@ -256,5 +256,37 @@
             </div>
         </div>
     </footer>
+
+    <!-- Global Image Lightbox Modal -->
+    <div id="image-lightbox"
+         class="fixed inset-0 z-50 hidden flex-col bg-slate-950/90 backdrop-blur-sm no-print"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="lightbox-caption">
+        <div class="flex flex-wrap items-center justify-between gap-2 px-3 sm:px-6 py-3 bg-slate-950/80 border-b border-white/10 text-white shrink-0">
+            <p id="lightbox-caption" class="text-xs sm:text-sm font-bold truncate max-w-full sm:max-w-lg text-slate-100">
+                Pratinjau Gambar
+            </p>
+            <div class="flex items-center gap-2 ml-auto shrink-0">
+                <button type="button" id="lightbox-zoom-btn"
+                        class="px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-bold text-white transition cursor-pointer">
+                    Perbesar Detail
+                </button>
+                <a id="lightbox-open-tab" href="#" target="_blank" rel="noopener"
+                   class="hidden items-center px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-bold text-white transition">
+                    Buka Tab Baru
+                </a>
+                <button type="button" id="lightbox-close"
+                        class="px-3 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-500 text-xs font-bold text-white transition cursor-pointer">
+                    &times; Tutup
+                </button>
+            </div>
+        </div>
+
+        <div id="lightbox-stage" class="flex-1 overflow-auto flex items-center justify-center p-3 sm:p-6">
+            <img id="lightbox-img" src="" alt=""
+                 class="max-w-[94vw] max-h-[82vh] w-auto h-auto object-contain rounded-xl shadow-2xl cursor-zoom-in select-none">
+        </div>
+    </div>
 </body>
 </html>

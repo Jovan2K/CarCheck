@@ -41,9 +41,13 @@
     <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-2xs mb-8">
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-center">
             <!-- Photo / Visual Placeholder -->
-            <div class="rounded-2xl bg-slate-900 text-white p-4 sm:p-6 flex flex-col justify-between min-h-48 sm:min-h-52 relative overflow-hidden">
-                <x-car-image :car="$car" :label="false" class="absolute inset-0 w-full h-full {{ $car->photo_url ? 'opacity-55' : 'opacity-70' }}" />
-                <div class="relative z-10 flex items-center justify-between">
+            <button type="button"
+                    data-lightbox-trigger
+                    data-lightbox-caption="{{ $car->fullName() }} — {{ $car->license_plate }}"
+                    aria-label="Perbesar gambar {{ $car->fullName() }}"
+                    class="group/zoom w-full text-left rounded-2xl bg-slate-900 text-white p-4 sm:p-6 flex flex-col justify-between min-h-48 sm:min-h-52 relative overflow-hidden cursor-zoom-in">
+                <x-car-image :car="$car" :label="false" class="absolute inset-0 w-full h-full transition duration-300 group-hover/zoom:scale-[1.03] {{ $car->photo_url ? 'opacity-55' : 'opacity-70' }}" />
+                <div class="relative z-10 flex items-center justify-between w-full">
                     <span class="px-3 py-1 rounded-lg bg-white text-slate-900 font-mono font-extrabold text-sm shadow">
                         {{ $car->license_plate }}
                     </span>
@@ -51,14 +55,22 @@
                         {{ $car->year }}
                     </span>
                 </div>
-                <div class="relative z-10 mt-8">
-                    <p class="text-xs uppercase tracking-widest text-slate-300 font-bold">{{ $car->brand }}</p>
-                    <p class="text-xl font-extrabold">{{ $car->model }}</p>
-                    <p class="mt-2 text-lg font-extrabold text-emerald-400">
-                        Rp {{ number_format((float) $car->listing_price, 0, ',', '.') }}
-                    </p>
+                <div class="relative z-10 mt-8 flex items-end justify-between gap-2 w-full">
+                    <div>
+                        <p class="text-xs uppercase tracking-widest text-slate-300 font-bold">{{ $car->brand }}</p>
+                        <p class="text-xl font-extrabold">{{ $car->model }}</p>
+                        <p class="mt-2 text-lg font-extrabold text-emerald-400">
+                            Rp {{ number_format((float) $car->listing_price, 0, ',', '.') }}
+                        </p>
+                    </div>
+                    <span class="pointer-events-none shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-950/75 text-white text-[10px] font-bold backdrop-blur-xs">
+                        <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15zM10.5 7.5v6m3-3h-6" />
+                        </svg>
+                        Perbesar Gambar
+                    </span>
                 </div>
-            </div>
+            </button>
 
             <!-- Technical Specs Column 1 -->
             <div class="space-y-2.5 text-xs sm:text-sm border-t lg:border-t-0 lg:border-l border-slate-200 pt-4 lg:pt-0 lg:pl-6">

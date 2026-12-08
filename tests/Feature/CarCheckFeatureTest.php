@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\Car;
 use App\Models\Inspection;
+use App\Models\InspectionItem;
 use App\Models\InspectionRequest;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -827,5 +828,42 @@ class CarCheckFeatureTest extends TestCase
     {
         $this->get('/storage/private/rahasia.jpg')->assertNotFound();
         $this->get('/storage/..%2F.env')->assertNotFound();
+    }
+
+    /**
+     * Skenario 31: Seluruh halaman dengan gambar menyediakan trigger klik perbesar & modal lightbox global.
+     */
+    public function test_pages_render_clickable_image_lightbox_triggers_and_modal(): void
+    {
+        $car = Car::factory()->create(['photo_url' => 'cars/maung-lightbox.jpg']);
+        $inspection = Inspection::factory()->create(['car_id' => $car->id]);
+
+        InspectionItem::create([
+            'inspection_id' => $inspection->id,
+            'category' => 'Mesin',
+            'item_name' => 'Radiator & Selang',
+            'condition' => 'Warning',
+            'estimated_cost' => 1200000,
+            'defect_description' => 'Rembesan cairan pendingin',
+            'photo_url' => 'inspection-items/radiator-bocor.jpg',
+        ]);
+
+        foreach ([
+            route('home'),
+            route('cars.index'),
+            route('cars.show', $car),
+        ] as $url) {
+            $this->get($url)
+                ->assertOk()
+                ->assertSee('id="image-lightbox"', false)
+                ->assertSee('data-lightbox-trigger', false)
+                ->assertSee($car->fullName().' — '.$car->license_plate);
+        }
+
+        $this->get(route('inspections.show', $inspection))
+            ->assertOk()
+            ->assertSee('id="image-lightbox"', false)
+            ->assertSee('data-lightbox-trigger', false)
+            ->assertSee('Radiator &amp; Selang — Warning (Mesin)', false);
     }
 }

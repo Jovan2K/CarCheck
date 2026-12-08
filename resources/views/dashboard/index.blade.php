@@ -365,10 +365,22 @@
             @php $latest = $car->latestInspection; @endphp
             <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs hover:shadow-md transition flex flex-col justify-between">
                 <div>
-                                    <!-- Foto / Ilustrasi Mobil -->
-                    <a href="{{ route('cars.show', $car) }}" class="block relative aspect-video -mx-5 -mt-5 mb-4 rounded-t-2xl overflow-hidden bg-slate-900">
-                        <x-car-image :car="$car" class="absolute inset-0 w-full h-full" />
-                    </a>
+                    <!-- Foto / Ilustrasi Mobil -->
+                    <div class="-mx-5 -mt-5 mb-4 rounded-t-2xl overflow-hidden bg-slate-900">
+                        <button type="button"
+                                data-lightbox-trigger
+                                data-lightbox-caption="{{ $car->fullName() }} — {{ $car->license_plate }}"
+                                aria-label="Perbesar foto {{ $car->fullName() }}"
+                                class="group/zoom block w-full text-left relative aspect-video bg-slate-900 cursor-zoom-in">
+                            <x-car-image :car="$car" class="absolute inset-0 w-full h-full transition duration-300 group-hover/zoom:scale-[1.03]" />
+                            <span class="pointer-events-none absolute bottom-2 right-2 z-10 inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-950/75 text-white text-[10px] font-bold backdrop-blur-xs">
+                                <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15zM10.5 7.5v6m3-3h-6" />
+                                </svg>
+                                Perbesar
+                            </span>
+                        </button>
+                    </div>
                     
                     <div class="flex items-start justify-between gap-2 mb-3">
                         <div>

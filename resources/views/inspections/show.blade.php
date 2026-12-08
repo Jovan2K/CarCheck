@@ -156,11 +156,17 @@
         <!-- Visual Showcase + Otospector Pillar Grades + Overall Score Circle -->
         <div class="p-4 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center border-b border-slate-200">
             <!-- Left: Vehicle Card / Photo -->
-            <div class="lg:col-span-5 rounded-2xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white p-4 sm:p-6 relative overflow-hidden min-h-52 sm:min-h-64 flex flex-col justify-between shadow-md">
+            <button type="button"
+                    @if ($car)
+                        data-lightbox-trigger
+                        data-lightbox-caption="{{ $car->fullName() }} — {{ $car->license_plate }}"
+                        aria-label="Perbesar gambar {{ $car->fullName() }}"
+                    @endif
+                    class="group/zoom lg:col-span-5 w-full text-left rounded-2xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white p-4 sm:p-6 relative overflow-hidden min-h-52 sm:min-h-64 flex flex-col justify-between shadow-md {{ $car ? 'cursor-zoom-in' : '' }}">
                 @if ($car)
-                    <x-car-image :car="$car" :label="false" class="absolute inset-0 w-full h-full {{ $car->photo_url ? 'opacity-65' : 'opacity-60' }}" />
+                    <x-car-image :car="$car" :label="false" class="absolute inset-0 w-full h-full transition duration-300 group-hover/zoom:scale-[1.03] {{ $car->photo_url ? 'opacity-65' : 'opacity-60' }}" />
                 @endif
-                <div class="relative z-10 flex items-center justify-between gap-2">
+                <div class="relative z-10 flex items-center justify-between gap-2 w-full">
                     <span class="px-3 py-1 rounded-lg bg-brand-600 text-white font-mono text-xs font-extrabold tracking-wider">
                         {{ $car?->license_plate }}
                     </span>
@@ -169,12 +175,22 @@
                     </span>
                 </div>
 
-                <div class="relative z-10">
-                    <p class="text-xs uppercase tracking-widest text-slate-300 font-bold">{{ $car?->brand }} &bull; {{ $car?->year }}</p>
-                    <h2 class="text-xl sm:text-2xl font-black tracking-tight">{{ $car?->model }}</h2>
-                    <p class="text-xs text-slate-300 mt-1">{{ $car?->transmission }} &bull; {{ number_format((int) ($car?->mileage ?? 0), 0, ',', '.') }} km &bull; {{ $car?->color }}</p>
+                <div class="relative z-10 flex items-end justify-between gap-2 w-full">
+                    <div>
+                        <p class="text-xs uppercase tracking-widest text-slate-300 font-bold">{{ $car?->brand }} &bull; {{ $car?->year }}</p>
+                        <h2 class="text-xl sm:text-2xl font-black tracking-tight">{{ $car?->model }}</h2>
+                        <p class="text-xs text-slate-300 mt-1">{{ $car?->transmission }} &bull; {{ number_format((int) ($car?->mileage ?? 0), 0, ',', '.') }} km &bull; {{ $car?->color }}</p>
+                    </div>
+                    @if ($car)
+                        <span class="pointer-events-none shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-950/75 text-white text-[10px] font-bold backdrop-blur-xs">
+                            <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15zM10.5 7.5v6m3-3h-6" />
+                            </svg>
+                            Perbesar Gambar
+                        </span>
+                    @endif
                 </div>
-            </div>
+            </button>
 
             <!-- Right: Otospector Sub-Scores + Overall Score Circle -->
             <div class="lg:col-span-7 flex flex-col items-center">
@@ -416,11 +432,21 @@
                                 </div>
 
                                 @if ($defect->photo_url)
-                                    <div class="h-48 bg-slate-900 overflow-hidden">
+                                    <button type="button"
+                                            data-lightbox-trigger
+                                            data-lightbox-caption="{{ $defect->item_name }} — {{ $defect->condition }} ({{ $defect->category }})"
+                                            aria-label="Perbesar foto {{ $defect->item_name }}"
+                                            class="group/zoom relative block w-full h-48 bg-slate-900 overflow-hidden cursor-zoom-in">
                                         <img src="{{ asset('storage/' . ltrim($defect->photo_url, '/')) }}" alt="{{ $defect->item_name }}"
                                              onerror="this.parentElement.classList.add('hidden'); this.parentElement.nextElementSibling?.classList.remove('hidden');"
-                                             class="w-full h-full object-cover">
-                                    </div>
+                                             class="w-full h-full object-cover transition duration-300 group-hover/zoom:scale-[1.03]">
+                                        <span class="pointer-events-none absolute bottom-2 right-2 z-10 inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-950/75 text-white text-[10px] font-bold backdrop-blur-xs">
+                                            <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15zM10.5 7.5v6m3-3h-6" />
+                                            </svg>
+                                            Perbesar Foto
+                                        </span>
+                                    </button>
                                 @endif
                                 <div class="{{ $defect->photo_url ? 'hidden ' : '' }}h-36 bg-gradient-to-br from-slate-800 to-slate-900 text-white p-4 flex items-center justify-between">
                                     <div>
