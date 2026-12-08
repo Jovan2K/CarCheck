@@ -69,9 +69,9 @@ class CarController extends Controller
 
         $car = Car::create($data);
 
-        if ($request->boolean('start_inspection') && Auth::check() && Auth::user()->role === 'Inspektur Independen') {
-            return redirect()->route('inspections.create', ['car_id' => $car->id])
-                ->with('success', 'Profil kendaraan '.$car->fullName().' berhasil disimpan. Silakan mulai evaluasi 6 area komponen.');
+        if ($request->boolean('request_inspection')) {
+            return redirect()->route('inspection-requests.create', ['car_id' => $car->id])
+                ->with('success', 'Profil kendaraan '.$car->fullName().' berhasil disimpan. Silakan ajukan jadwal inspeksi.');
         }
 
         return redirect()->route('cars.show', $car)
@@ -96,6 +96,7 @@ class CarController extends Controller
     public function edit(Car $car): View
     {
         $this->ensureCarOwner($car);
+
         return view('cars.edit', [
             'car' => $car,
         ]);
@@ -154,8 +155,8 @@ class CarController extends Controller
         $inspection = $car->latestInspection;
 
         if (! $inspection) {
-            return redirect()->route('inspections.create', ['car_id' => $car->id])
-                ->with('info', 'Kendaraan ini belum memiliki sesi inspeksi. Silakan mulai inspeksi pertama.');
+            return redirect()->route('cars.show', $car)
+                ->with('info', 'Kendaraan ini belum memiliki laporan inspeksi.');
         }
 
         return view('inspections.show', [
@@ -164,6 +165,7 @@ class CarController extends Controller
             'advisor' => $calculator->generateAdvisorInsights($inspection),
         ]);
     }
+
     /**
      * Tolak akses (403) jika user yang login bukan pemilik mobil.
      */

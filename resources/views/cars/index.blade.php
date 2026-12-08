@@ -2,15 +2,17 @@
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
         <div>
             <h1 class="text-2xl font-extrabold text-slate-900">Manajemen Data Kendaraan</h1>
-            <p class="text-xs text-slate-500 mt-1">Kelola identitas spesifik kendaraan yang akan atau sedang diinspeksi</p>
+            <p class="text-xs text-slate-500 mt-1">Daftar profil kendaraan terdaftar beserta status kelayakan dan riwayat inspeksinya</p>
         </div>
-        <a href="{{ route('cars.create') }}"
-           class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow-xs transition shrink-0">
-            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
-            </svg>
-            <span>Tambah Mobil Baru</span>
-        </a>
+        @if (auth()->user()?->isDealer())
+            <a href="{{ route('cars.create') }}"
+               class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow-xs transition shrink-0">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                </svg>
+                <span>Tambah Mobil Baru</span>
+            </a>
+        @endif
     </div>
 
     <!-- Search & Filter -->
@@ -130,9 +132,11 @@
         @empty
             <div class="col-span-full bg-white rounded-2xl border border-slate-200 p-12 text-center">
                 <p class="text-slate-500 mb-3">Belum ada data kendaraan yang terdaftar.</p>
-                <a href="{{ route('cars.create') }}" class="inline-flex px-4 py-2 rounded-xl bg-brand-600 text-white font-bold text-sm">
-                    + Tambah Mobil Pertama
-                </a>
+                @if (auth()->user()?->isDealer())
+                    <a href="{{ route('cars.create') }}" class="inline-flex px-4 py-2 rounded-xl bg-brand-600 text-white font-bold text-sm">
+                        + Tambah Mobil Pertama
+                    </a>
+                @endif
             </div>
         @endforelse
     </div>

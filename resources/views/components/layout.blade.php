@@ -36,7 +36,7 @@
                 @auth
                     <span class="text-emerald-400 font-medium">● Sesi Aktif: {{ auth()->user()->name }} ({{ auth()->user()->role ?? 'Pengguna' }})</span>
                 @else
-                    <span class="text-slate-400">Layanan Evaluasi & Inspeksi Kendaraan Independen</span>
+                    <span class="text-slate-300">Mode Pengunjung (Hanya Lihat) &mdash; Masuk untuk mengakses fitur sesuai peran</span>
                 @endauth
             </div>
         </div>
@@ -64,9 +64,9 @@
 
                 <!-- Desktop Navigation Links -->
                 <nav class="hidden md:flex items-center gap-1">
-                    <a href="{{ route('dashboard') }}"
+                    <a href="{{ auth()->check() ? route('dashboard') : route('home') }}"
                        class="px-4 py-2 rounded-full text-sm font-semibold transition {{ request()->routeIs('dashboard', 'home') ? 'bg-brand-950 text-white shadow-md shadow-brand-900/20' : 'text-slate-600 hover:text-brand-900 hover:bg-white/80' }}">
-                        Dashboard
+                        @auth Dashboard @else Beranda @endauth
                     </a>
                     <a href="{{ route('cars.index') }}"
                        class="px-4 py-2 rounded-full text-sm font-semibold transition {{ request()->routeIs('cars.*') ? 'bg-brand-950 text-white shadow-md shadow-brand-900/20' : 'text-slate-600 hover:text-brand-900 hover:bg-white/80' }}">
@@ -91,7 +91,7 @@
                 <!-- Action CTA & Auth Controls -->
                 <div class="flex items-center gap-2.5">
                     @auth
-                        @if (auth()->user()->role === 'Inspektur Independen')
+                        @if (auth()->user()->isInspector())
                             <a href="{{ route('inspection-requests.index') }}"
                                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-brand-600 text-white hover:bg-brand-700 shadow-xs transition">
                                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
@@ -99,7 +99,7 @@
                                 </svg>
                                 <span>Tugas Inspeksi</span>
                             </a>
-                        @elseif (auth()->user()->role === 'Showroom / Dealer')
+                        @elseif (auth()->user()->isDealer())
                             <a href="{{ route('cars.create') }}"
                                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-slate-900 text-white hover:bg-slate-800 shadow-xs transition">
                                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
@@ -108,9 +108,12 @@
                                 <span>+ Tambah Mobil</span>
                             </a>
                         @else
-                            <a href="{{ route('compare.index') }}"
-                               class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
-                                <span>🔍 Komparasi Mobil</span>
+                            <a href="{{ route('inspection-requests.create') }}"
+                               class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-brand-600 text-white hover:bg-brand-700 shadow-xs transition">
+                                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                                </svg>
+                                <span>+ Ajukan Inspeksi</span>
                             </a>
                         @endif
 
@@ -121,19 +124,10 @@
                             </button>
                         </form>
                     @else
-                        <a href="{{ route('inspections.create') }}"
-                           class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-brand-600 text-white hover:bg-brand-700 shadow-xs transition"
-                           title="Masuk sebagai Inspektur untuk mulai inspeksi">
-                            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
-                            </svg>
-                            <span>Mulai Inspeksi</span>
-                        </a>
-
-                        <a href="{{ route('login') }}" class="px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 border border-slate-200 transition">
+                        <a href="{{ route('login') }}" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 border border-slate-200 transition">
                             Masuk
                         </a>
-                        <a href="{{ route('register') }}" class="hidden sm:inline-flex px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-900 text-white hover:bg-slate-800 transition">
+                        <a href="{{ route('register') }}" class="inline-flex px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-brand-600 text-white hover:bg-brand-700 transition">
                             Daftar
                         </a>
                     @endauth
@@ -142,7 +136,7 @@
 
             <!-- Mobile Navigation Bar -->
             <div class="flex md:hidden items-center gap-1 overflow-x-auto py-2 border-t border-slate-100 text-xs font-semibold">
-                <a href="{{ route('dashboard') }}" class="px-3 py-1.5 rounded-full shrink-0 {{ request()->routeIs('dashboard', 'home') ? 'bg-brand-950 text-white' : 'text-slate-600' }}">Dashboard</a>
+                <a href="{{ auth()->check() ? route('dashboard') : route('home') }}" class="px-3 py-1.5 rounded-full shrink-0 {{ request()->routeIs('dashboard', 'home') ? 'bg-brand-950 text-white' : 'text-slate-600' }}">@auth Dashboard @else Beranda @endauth</a>
                 <a href="{{ route('cars.index') }}" class="px-3 py-1.5 rounded-md shrink-0 {{ request()->routeIs('cars.*') ? 'bg-brand-950 text-white' : 'text-slate-600' }}">Data Mobil</a>
                 <a href="{{ route('inspections.index') }}" class="px-3 py-1.5 rounded-md shrink-0 {{ request()->routeIs('inspections.*') ? 'bg-brand-950 text-white' : 'text-slate-600' }}">Laporan Inspeksi</a>
                 <a href="{{ route('compare.index') }}" class="px-3 py-1.5 rounded-md shrink-0 {{ request()->routeIs('compare.*') ? 'bg-brand-950 text-white' : 'text-slate-600' }}">Komparator</a>
@@ -224,10 +218,23 @@
                 <div>
                     <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-3">Navigasi Cepat</h4>
                     <ul class="space-y-2 text-xs">
-                        <li><a href="{{ route('dashboard') }}" class="hover:text-white transition">Dashboard Analitik & Matriks</a></li>
-                        <li><a href="{{ route('cars.create') }}" class="hover:text-white transition">Tambah Profil Kendaraan Baru</a></li>
-                        <li><a href="{{ route('inspections.create') }}" class="hover:text-white transition">Formulir Checklist 6 Area Komponen</a></li>
+                        <li><a href="{{ auth()->check() ? route('dashboard') : route('home') }}" class="hover:text-white transition">@auth Dashboard Analitik & Matriks @else Beranda & Ringkasan Publik @endauth</a></li>
+                        <li><a href="{{ route('cars.index') }}" class="hover:text-white transition">Katalog Data Kendaraan</a></li>
+                        <li><a href="{{ route('inspections.index') }}" class="hover:text-white transition">Daftar Laporan Inspeksi</a></li>
                         <li><a href="{{ route('compare.index') }}" class="hover:text-white transition">Komparator Mobil Bekas (Side-by-Side)</a></li>
+                        @auth
+                            @if (auth()->user()->isDealer())
+                                <li><a href="{{ route('cars.create') }}" class="hover:text-white transition">Tambah Profil Kendaraan Baru</a></li>
+                            @endif
+                            @if (auth()->user()->isInspector())
+                                <li><a href="{{ route('inspection-requests.index') }}" class="hover:text-white transition">Tugas Inspeksi Wilayah</a></li>
+                            @else
+                                <li><a href="{{ route('inspection-requests.create') }}" class="hover:text-white transition">Ajukan Permintaan Inspeksi</a></li>
+                            @endif
+                        @else
+                            <li><a href="{{ route('login') }}" class="hover:text-white transition">Masuk ke Akun</a></li>
+                            <li><a href="{{ route('register') }}" class="hover:text-white transition">Daftar Akun Baru</a></li>
+                        @endauth
                     </ul>
                 </div>
                 <div>

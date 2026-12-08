@@ -14,8 +14,8 @@
         <div class="bg-amber-50 border border-amber-200 rounded-2xl p-6 text-center">
             <h2 class="text-lg font-extrabold text-amber-900">Belum Ada Kendaraan Terdaftar</h2>
             <p class="text-xs text-amber-800 mt-1 mb-4">Silakan daftarkan profil mobil terlebih dahulu sebelum memulai sesi inspeksi.</p>
-            <a href="{{ route('cars.create') }}" class="inline-flex px-4 py-2.5 rounded-xl bg-brand-600 text-white text-sm font-bold">
-                + Tambah Profil Mobil Baru
+            <a href="{{ route('inspection-requests.index') }}" class="inline-flex px-4 py-2.5 rounded-xl bg-brand-600 text-white text-sm font-bold">
+                Kembali ke Tugas Inspeksi
             </a>
         </div>
     @else

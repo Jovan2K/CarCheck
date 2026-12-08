@@ -69,7 +69,7 @@ class DatabaseSeeder extends Seeder
         $nissanXtrail = Car::updateOrCreate(
             ['license_plate' => 'B 2590 XTR'],
             [
-                'user_id' => $inspector->id,
+                'user_id' => $showroom->id,
                 'brand' => 'Nissan',
                 'model' => 'X-Trail 2.5 T32 VL',
                 'slug' => 'nissan-x-trail-25-t32-2020',
@@ -138,7 +138,7 @@ class DatabaseSeeder extends Seeder
         $zenix = Car::updateOrCreate(
             ['license_plate' => 'AD 1028 ZNX'],
             [
-                'user_id' => $buyer->id,
+                'user_id' => $showroom->id,
                 'brand' => 'Toyota',
                 'model' => 'Kijang Innova Zenix 2.0 V HV Modellista',
                 'slug' => 'toyota-kijang-innova-zenix-2023',

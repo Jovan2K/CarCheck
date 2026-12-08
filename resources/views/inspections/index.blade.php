@@ -116,8 +116,8 @@
         @empty
             <div class="bg-white rounded-2xl border border-slate-200 p-12 text-center text-slate-500">
                 Belum ada laporan inspeksi yang tercatat.
-                @if (auth()->check() && auth()->user()->role === 'Inspektur Independen')
-                    <a href="{{ route('inspections.create') }}" class="text-brand-600 font-bold underline ml-1">Mulai Sesi Inspeksi Sekarang</a>
+                @if (auth()->user()?->isInspector())
+                    <a href="{{ route('inspection-requests.index') }}" class="text-brand-600 font-bold underline ml-1">Lihat Tugas Inspeksi</a>
                 @endif
             </div>
         @endforelse

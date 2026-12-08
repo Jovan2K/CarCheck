@@ -1,4 +1,4 @@
-<x-layout title="Dashboard Utama — Inspeksi & Evaluasi Mobil Bekas">
+<x-layout :title="auth()->check() ? 'Dashboard Utama — Inspeksi & Evaluasi Mobil Bekas' : 'Beranda — Inspeksi & Evaluasi Mobil Bekas'">
     <!-- Hero Banner & Quick Workflow Steps -->
     <div class="rounded-3xl bg-gradient-to-r from-brand-900 via-brand-800 to-brand-500 text-white p-6 sm:p-8 mb-8 shadow-lg relative overflow-hidden">
         <div class="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
@@ -13,22 +13,65 @@
                     Hindari asimetri informasi saat membeli mobil bekas. Catat kondisi Mesin, Transmisi, Kaki-Kaki, Struktur Bodi, Interior & Pengereman untuk menghasilkan laporan resmi berstandar inspektur independen.
                 </p>
                 <div class="mt-5 flex flex-wrap items-center gap-3">
-                    <a href="{{ route('cars.create') }}" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white text-slate-900 hover:bg-slate-100 font-bold text-sm shadow-sm transition">
-                        <svg class="w-4 h-4 text-brand-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
-                        </svg>
-                        <span>1. Tambah Mobil Baru</span>
-                    </a>
-                    <a href="{{ route('inspection-requests.index') }}" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-bold text-sm shadow-sm transition">
-                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
-                        </svg>
-                        <span>2. Permintaan & Tugas Inspeksi</span>
-                    </a>
-                    <a href="{{ route('compare.index') }}" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-700 font-semibold text-sm transition">
-                        <span>3. Bandingkan Unit (Komparator)</span>
-                    </a>
+                    @guest
+                        <a href="{{ route('login') }}" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white text-slate-900 hover:bg-slate-100 font-bold text-sm shadow-sm transition">
+                            <span>Masuk ke Akun</span>
+                        </a>
+                        <a href="{{ route('register') }}" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-bold text-sm shadow-sm transition">
+                            <span>Daftar Akun Baru</span>
+                        </a>
+                        <a href="{{ route('compare.index') }}" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-700 font-semibold text-sm transition">
+                            <span>Bandingkan Unit (Komparator)</span>
+                        </a>
+                    @elseif (auth()->user()->isDealer())
+                        <a href="{{ route('cars.create') }}" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white text-slate-900 hover:bg-slate-100 font-bold text-sm shadow-sm transition">
+                            <svg class="w-4 h-4 text-brand-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                            </svg>
+                            <span>1. Tambah Mobil Baru</span>
+                        </a>
+                        <a href="{{ route('inspection-requests.index') }}" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-bold text-sm shadow-sm transition">
+                            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+                            </svg>
+                            <span>2. Ajukan Permintaan Inspeksi</span>
+                        </a>
+                        <a href="{{ route('compare.index') }}" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-700 font-semibold text-sm transition">
+                            <span>3. Bandingkan Unit (Komparator)</span>
+                        </a>
+                    @elseif (auth()->user()->isInspector())
+                        <a href="{{ route('inspection-requests.index') }}" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white text-slate-900 hover:bg-slate-100 font-bold text-sm shadow-sm transition">
+                            <svg class="w-4 h-4 text-brand-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+                            </svg>
+                            <span>1. Tugas Inspeksi Saya</span>
+                        </a>
+                        <a href="{{ route('inspections.index') }}" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-bold text-sm shadow-sm transition">
+                            <span>2. Daftar Laporan Inspeksi</span>
+                        </a>
+                        <a href="{{ route('compare.index') }}" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-700 font-semibold text-sm transition">
+                            <span>3. Bandingkan Unit (Komparator)</span>
+                        </a>
+                    @else
+                        <a href="{{ route('inspection-requests.create') }}" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white text-slate-900 hover:bg-slate-100 font-bold text-sm shadow-sm transition">
+                            <svg class="w-4 h-4 text-brand-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                            </svg>
+                            <span>1. Ajukan Permintaan Inspeksi</span>
+                        </a>
+                        <a href="{{ route('inspection-requests.index') }}" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-bold text-sm shadow-sm transition">
+                            <span>2. Permintaan Inspeksi Saya</span>
+                        </a>
+                        <a href="{{ route('compare.index') }}" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-700 font-semibold text-sm transition">
+                            <span>3. Bandingkan Unit (Komparator)</span>
+                        </a>
+                    @endguest
                 </div>
+                @guest
+                    <p class="mt-3 text-xs text-brand-100/90 leading-relaxed">
+                        Mode Pengunjung hanya dapat melihat katalog &amp; laporan. Masuk sebagai <strong>Showroom / Dealer</strong> (kelola mobil &amp; ajukan inspeksi), <strong>Calon Pembeli</strong> (ajukan inspeksi &amp; komparasi), atau <strong>Inspektur Independen</strong> (kerjakan tugas &amp; checklist) untuk mengakses fitur lengkap.
+                    </p>
+                @endguest
             </div>
 
             <!-- Risk Algorithm Summary Box -->
@@ -209,8 +252,8 @@
                         <tr>
                             <td colspan="8" class="py-10 text-center text-slate-500">
                                 Belum ada sesi inspeksi yang sesuai filter.
-                                @if (auth()->check() && auth()->user()->role === 'Inspektur Independen')
-                                    <a href="{{ route('inspections.create') }}" class="text-brand-600 font-bold underline ml-1">Mulai Inspeksi Baru</a>
+                                @if (auth()->user()?->isInspector())
+                                    <a href="{{ route('inspection-requests.index') }}" class="text-brand-600 font-bold underline ml-1">Lihat Tugas Inspeksi</a>
                                 @endif
                             </td>
                         </tr>
@@ -230,7 +273,7 @@
     <div class="flex items-center justify-between mb-4">
         <div>
             <h2 class="text-lg font-extrabold text-slate-900">Unit Mobil Terdaftar Terbaru</h2>
-            <p class="text-xs text-slate-500">Akses cepat ke profil kendaraan, riwayat pemeriksaan, atau mulai inspeksi baru</p>
+            <p class="text-xs text-slate-500">Telusuri profil kendaraan dan riwayat hasil pemeriksaan independen</p>
         </div>
         <a href="{{ route('cars.index') }}" class="text-xs font-bold text-brand-600 hover:underline">Lihat Semua Mobil &rarr;</a>
     </div>

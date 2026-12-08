@@ -144,11 +144,11 @@
                 <a href="{{ route('cars.index') }}" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-50">
                     Batal
                 </a>
-                <button type="submit" name="start_inspection" value="0" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold transition cursor-pointer">
+                <button type="submit" name="request_inspection" value="0" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold transition cursor-pointer">
                     Simpan Profil Kendaraan
                 </button>
-                <button type="submit" name="start_inspection" value="1" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-bold shadow-xs transition cursor-pointer">
-                    Simpan & Langsung Mulai Inspeksi &rarr;
+                <button type="submit" name="request_inspection" value="1" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-bold shadow-xs transition cursor-pointer">
+                    Simpan & Ajukan Inspeksi &rarr;
                 </button>
             </div>
         </form>

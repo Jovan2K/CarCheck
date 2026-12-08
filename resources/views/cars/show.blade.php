@@ -168,8 +168,10 @@
             @empty
                 <div class="p-10 text-center text-slate-500">
                     Belum ada riwayat inspeksi untuk mobil ini.
-                    @if (auth()->check() && auth()->user()->role === 'Inspektur Independen')
-                        <a href="{{ route('inspections.create', ['car_id' => $car->id]) }}" class="text-brand-600 font-bold underline ml-1">Mulai Inspeksi Pertama</a>
+                    @if (auth()->user()?->isInspector())
+                        <a href="{{ route('inspection-requests.index') }}" class="text-brand-600 font-bold underline ml-1">Lihat Tugas Inspeksi</a>
+                    @elseif (auth()->check())
+                        <a href="{{ route('inspection-requests.create', ['car_id' => $car->id]) }}" class="text-brand-600 font-bold underline ml-1">Ajukan Inspeksi Pertama</a>
                     @endif
                 </div>
             @endforelse

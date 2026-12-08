@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\EnsureUserIsDealer;
 use App\Http\Middleware\EnsureUserIsInspector;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -23,7 +24,11 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->alias([
             'inspector' => EnsureUserIsInspector::class,
+            'dealer' => EnsureUserIsDealer::class,
         ]);
+
+        $middleware->redirectGuestsTo(fn (): string => route('login'));
+        $middleware->redirectUsersTo(fn (): string => route('dashboard'));
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

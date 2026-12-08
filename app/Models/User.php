@@ -95,11 +95,11 @@ class User extends Authenticatable
     }
 
     /**
-     * Hanya pemilik (yang mendaftarkan) mobil yang boleh mengedit / menghapus mobil tersebut.
+     * Hanya pemilik (yang mendaftarkan) mobil dengan peran Showroom / Dealer yang boleh mengedit / menghapus mobil tersebut.
      */
     public function canManageCar(Car $car): bool
     {
-        return $this->id === $car->user_id;
+        return $this->isDealer() && $this->id === $car->user_id;
     }
 
     /**
