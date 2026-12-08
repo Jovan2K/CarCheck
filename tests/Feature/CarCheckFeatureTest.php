@@ -739,4 +739,93 @@ class CarCheckFeatureTest extends TestCase
             ->assertRedirect(route('cars.show', $car))
             ->assertSessionHas('info');
     }
+
+    /**
+     * Skenario 28: Foto mobil yang diunggah tetap disajikan melalui route /storage/* meski disk ephemeral di-reset.
+     */
+    public function test_uploaded_car_photo_is_served_via_storage_route_even_after_ephemeral_disk_reset(): void
+    {
+        Storage::fake('public');
+
+        $dealer = User::factory()->dealer()->create();
+        $photo = UploadedFile::fake()->image('maung.jpg', 640, 480);
+
+        $this->actingAs($dealer)->post(route('cars.store'), [
+            'brand' => 'Pindad',
+            'model' => 'Maung 4x4',
+            'year' => 2025,
+            'license_plate' => 'B 3029 DE',
+            'transmission' => 'Manual',
+            'mileage' => 45000,
+            'listing_price' => 800000000,
+            'photo' => $photo,
+        ])->assertRedirect();
+
+        $car = Car::where('license_plate', 'B 3029 DE')->firstOrFail();
+        $this->assertNotNull($car->photo_url);
+
+        $response = $this->get('/storage/'.$car->photo_url);
+        $response->assertOk();
+        $this->assertStringStartsWith('image/', (string) $response->headers->get('Content-Type'));
+
+        // Simulasikan reset filesystem ephemeral Wasmer dengan menghapus file dari disk
+        Storage::disk('public')->delete($car->photo_url);
+        Storage::disk('public')->assertMissing($car->photo_url);
+
+        // Foto tetap dapat disajikan dari fallback database uploaded_media
+        $this->get('/storage/'.$car->photo_url)->assertOk();
+
+        // Hapus mobil turut membersihkan foto di disk & database
+        $this->actingAs($dealer)->delete(route('cars.destroy', $car))->assertRedirect(route('cars.index'));
+        $this->get('/storage/'.$car->photo_url)->assertNotFound();
+    }
+
+    /**
+     * Skenario 29: Foto temuan item inspeksi disajikan dari fallback database dan bersih saat dihapus.
+     */
+    public function test_uploaded_inspection_item_photo_serves_from_database_fallback_and_cleans_up_on_delete(): void
+    {
+        Storage::fake('public');
+
+        $inspector = User::factory()->inspector()->create();
+        $car = Car::factory()->create(['listing_price' => 200000000]);
+        $inspection = Inspection::factory()->create([
+            'car_id' => $car->id,
+            'inspector_id' => $inspector->id,
+            'overall_risk_level' => 'Low',
+            'total_repair_cost' => 0,
+        ]);
+
+        $photo = UploadedFile::fake()->image('kebocoran-oli.jpg', 400, 300);
+
+        $this->actingAs($inspector)->post(route('inspections.items.store', $inspection), [
+            'category' => 'Mesin',
+            'item_name' => 'Seal Karter Oli',
+            'condition' => 'Warning',
+            'estimated_cost' => 1500000,
+            'defect_description' => 'Terdapat rembesan oli mesin',
+            'photo' => $photo,
+        ])->assertRedirect(route('inspections.show', $inspection));
+
+        $item = $inspection->items()->firstOrFail();
+        $this->assertNotNull($item->photo_url);
+
+        Storage::disk('public')->delete($item->photo_url);
+        $this->get('/storage/'.$item->photo_url)->assertOk();
+
+        $this->actingAs($inspector)
+            ->delete(route('inspections.items.destroy', [$inspection, $item]))
+            ->assertRedirect(route('inspections.show', $inspection));
+
+        $this->get('/storage/'.$item->photo_url)->assertNotFound();
+    }
+
+    /**
+     * Skenario 30: Route /storage/* menolak path traversal dan direktori yang tidak diizinkan.
+     */
+    public function test_storage_route_blocks_path_traversal_and_disallowed_paths(): void
+    {
+        $this->get('/storage/private/rahasia.jpg')->assertNotFound();
+        $this->get('/storage/..%2F.env')->assertNotFound();
+    }
 }

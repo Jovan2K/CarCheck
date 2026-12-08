@@ -417,24 +417,25 @@
 
                                 @if ($defect->photo_url)
                                     <div class="h-48 bg-slate-900 overflow-hidden">
-                                        <img src="{{ asset('storage/' . $defect->photo_url) }}" alt="{{ $defect->item_name }}" class="w-full h-full object-cover">
-                                    </div>
-                                @else
-                                    <div class="h-36 bg-gradient-to-br from-slate-800 to-slate-900 text-white p-4 flex items-center justify-between">
-                                        <div>
-                                            <span class="text-[10px] uppercase tracking-widest text-brand-400 font-bold">Temuan Area {{ $defect->category }}</span>
-                                            <p class="text-sm font-bold text-slate-100 mt-1">{{ $defect->item_name }}</p>
-                                            <p class="text-xs text-amber-300 font-extrabold mt-2">
-                                                Taksiran Perbaikan: Rp {{ number_format((float) $defect->estimated_cost, 0, ',', '.') }}
-                                            </p>
-                                        </div>
-                                        <div class="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center text-amber-400 shrink-0">
-                                            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-                                            </svg>
-                                        </div>
+                                        <img src="{{ asset('storage/' . ltrim($defect->photo_url, '/')) }}" alt="{{ $defect->item_name }}"
+                                             onerror="this.parentElement.classList.add('hidden'); this.parentElement.nextElementSibling?.classList.remove('hidden');"
+                                             class="w-full h-full object-cover">
                                     </div>
                                 @endif
+                                <div class="{{ $defect->photo_url ? 'hidden ' : '' }}h-36 bg-gradient-to-br from-slate-800 to-slate-900 text-white p-4 flex items-center justify-between">
+                                    <div>
+                                        <span class="text-[10px] uppercase tracking-widest text-brand-400 font-bold">Temuan Area {{ $defect->category }}</span>
+                                        <p class="text-sm font-bold text-slate-100 mt-1">{{ $defect->item_name }}</p>
+                                        <p class="text-xs text-amber-300 font-extrabold mt-2">
+                                            Taksiran Perbaikan: Rp {{ number_format((float) $defect->estimated_cost, 0, ',', '.') }}
+                                        </p>
+                                    </div>
+                                    <div class="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center text-amber-400 shrink-0">
+                                        <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                                        </svg>
+                                    </div>
+                                </div>
 
                                 <div class="p-4 text-xs sm:text-sm">
                                     <p class="text-slate-800">

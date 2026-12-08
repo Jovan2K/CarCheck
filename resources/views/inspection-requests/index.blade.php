@@ -38,12 +38,12 @@
             @forelse ($available as $item)
                 <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 mb-3 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
                     <div class="min-w-0">
-                        <p class="font-extrabold text-slate-900">{{ $item->car->fullName() }}
-                            <span class="font-mono text-xs text-slate-500">[{{ $item->car->license_plate }}]</span>
+                        <p class="font-extrabold text-slate-900">{{ $item->car?->fullName() ?? 'Unit tidak ditemukan' }}
+                            <span class="font-mono text-xs text-slate-500">[{{ $item->car?->license_plate ?? '-' }}]</span>
                         </p>
                         <p class="text-xs text-slate-600 mt-1">{{ $item->address }}, {{ $item->city }}</p>
                         <p class="text-xs text-slate-500 mt-0.5">
-                            Jadwal {{ $item->scheduled_date->translatedFormat('d M Y') }} &middot; Customer: {{ $item->requester->name }}
+                            Jadwal {{ $item->scheduled_date?->translatedFormat('d M Y') ?? '-' }} &middot; Customer: {{ $item->requester?->name ?? '-' }}
                         </p>
                         @if ($item->notes)
                             <p class="text-xs text-slate-500 mt-1 italic">&ldquo;{{ $item->notes }}&rdquo;</p>
@@ -68,12 +68,12 @@
                 <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 mb-3 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
                     <div class="min-w-0">
                         <div class="flex flex-wrap items-center gap-2">
-                            <p class="font-extrabold text-slate-900">{{ $item->car->fullName() }}</p>
+                            <p class="font-extrabold text-slate-900">{{ $item->car?->fullName() ?? 'Unit tidak ditemukan' }}</p>
                             <x-request-status-badge :request="$item" />
                         </div>
                         <p class="text-xs text-slate-600 mt-1">{{ $item->address }}, {{ $item->city }}</p>
                         <p class="text-xs text-slate-500 mt-0.5">
-                            Jadwal {{ $item->scheduled_date->translatedFormat('d M Y') }} &middot; Customer: {{ $item->requester->name }}
+                            Jadwal {{ $item->scheduled_date?->translatedFormat('d M Y') ?? '-' }} &middot; Customer: {{ $item->requester?->name ?? '-' }}
                         </p>
                     </div>
                     <div class="flex flex-wrap items-center gap-2 shrink-0">
@@ -102,12 +102,12 @@
             <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 mb-3 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
                 <div class="min-w-0">
                     <div class="flex flex-wrap items-center gap-2">
-                        <p class="font-extrabold text-slate-900">{{ $item->car->fullName() }}</p>
+                        <p class="font-extrabold text-slate-900">{{ $item->car?->fullName() ?? 'Unit tidak ditemukan' }}</p>
                         <x-request-status-badge :request="$item" />
                     </div>
                     <p class="text-xs text-slate-600 mt-1">{{ $item->address }}, {{ $item->city }}</p>
                     <p class="text-xs text-slate-500 mt-0.5">
-                        Jadwal {{ $item->scheduled_date->translatedFormat('d M Y') }}
+                        Jadwal {{ $item->scheduled_date?->translatedFormat('d M Y') ?? '-' }}
                         @if ($item->inspector) &middot; Inspektur: {{ $item->inspector->name }} @endif
                     </p>
                 </div>

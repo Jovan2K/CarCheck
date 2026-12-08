@@ -6,8 +6,8 @@ use App\Http\Requests\StoreInspectionItemRequest;
 use App\Models\Inspection;
 use App\Models\InspectionItem;
 use App\Services\InspectionRiskCalculator;
+use App\Services\PublicMediaStorage;
 use Illuminate\Http\RedirectResponse;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Auth;
 
 class InspectionItemController extends Controller
@@ -15,7 +15,7 @@ class InspectionItemController extends Controller
     /**
      * Add an additional component evaluation item to an inspection and recalculate risk.
      */
-    public function store(StoreInspectionItemRequest $request, Inspection $inspection, InspectionRiskCalculator $calculator): RedirectResponse
+    public function store(StoreInspectionItemRequest $request, Inspection $inspection, InspectionRiskCalculator $calculator, PublicMediaStorage $mediaStorage): RedirectResponse
     {
         $this->ensureInspectionOwner($inspection);
         $validated = $request->validated();
@@ -23,7 +23,7 @@ class InspectionItemController extends Controller
         $photoUrl = null;
 
         if ($request->hasFile('photo')) {
-            $photoUrl = $request->file('photo')->store('inspection-items', 'public');
+            $photoUrl = $mediaStorage->store($request->file('photo'), 'inspection-items');
         }
 
         InspectionItem::create([
@@ -45,7 +45,7 @@ class InspectionItemController extends Controller
     /**
      * Update a specific component item and recalculate risk.
      */
-    public function update(StoreInspectionItemRequest $request, Inspection $inspection, InspectionItem $item, InspectionRiskCalculator $calculator): RedirectResponse
+    public function update(StoreInspectionItemRequest $request, Inspection $inspection, InspectionItem $item, InspectionRiskCalculator $calculator, PublicMediaStorage $mediaStorage): RedirectResponse
     {
         $this->ensureInspectionOwner($inspection);
         abort_unless($item->inspection_id === $inspection->id, 404);
@@ -56,9 +56,9 @@ class InspectionItemController extends Controller
 
         if ($request->hasFile('photo')) {
             if ($photoUrl) {
-                Storage::disk('public')->delete($photoUrl);
+                $mediaStorage->delete($photoUrl);
             }
-            $photoUrl = $request->file('photo')->store('inspection-items', 'public');
+            $photoUrl = $mediaStorage->store($request->file('photo'), 'inspection-items');
         }
 
         $item->update([
@@ -79,14 +79,14 @@ class InspectionItemController extends Controller
     /**
      * Delete a specific component item and recalculate risk.
      */
-    public function destroy(Inspection $inspection, InspectionItem $item, InspectionRiskCalculator $calculator): RedirectResponse
+    public function destroy(Inspection $inspection, InspectionItem $item, InspectionRiskCalculator $calculator, PublicMediaStorage $mediaStorage): RedirectResponse
     {
         $this->ensureInspectionOwner($inspection);
         abort_unless($item->inspection_id === $inspection->id, 404);
 
         $name = $item->item_name;
         if ($item->photo_url) {
-            Storage::disk('public')->delete($item->photo_url);
+            $mediaStorage->delete($item->photo_url);
         }
 
         $item->delete();
@@ -107,5 +107,4 @@ class InspectionItemController extends Controller
             'Anda hanya dapat mengubah temuan pada inspeksi yang Anda buat sendiri.'
         );
     }
-
 }

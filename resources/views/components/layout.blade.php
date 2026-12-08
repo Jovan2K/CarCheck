@@ -105,7 +105,7 @@
                                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
                                 </svg>
-                                <span>+ Tambah Mobil</span>
+                                <span>Tambah Mobil</span>
                             </a>
                         @else
                             <a href="{{ route('inspection-requests.create') }}"
@@ -113,7 +113,7 @@
                                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
                                 </svg>
-                                <span>+ Ajukan Inspeksi</span>
+                                <span>Ajukan Inspeksi</span>
                             </a>
                         @endif
 

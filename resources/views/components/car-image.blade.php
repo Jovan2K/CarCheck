@@ -65,10 +65,11 @@
 @endphp
 
 @if ($car->photo_url)
-    <img src="{{ asset('storage/'.$car->photo_url) }}" alt="Foto {{ $car->fullName() }}" loading="lazy"
+    <img src="{{ asset('storage/'.ltrim($car->photo_url, '/')) }}" alt="Foto {{ $car->fullName() }}" loading="lazy"
+         onerror="this.classList.add('hidden'); this.nextElementSibling?.classList.remove('hidden');"
          {{ $attributes->merge(['class' => 'object-cover']) }}>
-@else
-    <div {{ $attributes->merge(['class' => 'overflow-hidden']) }}>
+@endif
+<div {{ $attributes->merge(['class' => 'overflow-hidden'.($car->photo_url ? ' hidden' : '')]) }}>
         <svg viewBox="0 0 400 225" preserveAspectRatio="xMidYMid slice" class="w-full h-full block" role="img"
              aria-label="Ilustrasi {{ $shapeLabel }} {{ $car->fullName() }}">
             <defs>
@@ -137,5 +138,4 @@
                 </g>
             @endif
         </svg>
-    </div>
-@endif
+</div>

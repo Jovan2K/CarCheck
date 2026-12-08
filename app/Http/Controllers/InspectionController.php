@@ -8,10 +8,12 @@ use App\Models\Inspection;
 use App\Models\InspectionItem;
 use App\Models\InspectionRequest;
 use App\Services\InspectionRiskCalculator;
+use App\Services\PublicMediaStorage;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\View\View;
 
 class InspectionController extends Controller
@@ -81,7 +83,7 @@ class InspectionController extends Controller
     /**
      * Store the multi-component inspection and execute the Risk Calculation Engine (Langkah 4 & 5).
      */
-    public function store(StoreInspectionRequest $request, InspectionRiskCalculator $calculator): RedirectResponse
+    public function store(StoreInspectionRequest $request, InspectionRiskCalculator $calculator, PublicMediaStorage $mediaStorage): RedirectResponse
     {
         $validated = $request->validated();
         $inspectorId = (int) Auth::id();
@@ -94,7 +96,7 @@ class InspectionController extends Controller
             'Anda hanya dapat membuat inspeksi dari tugas yang ditugaskan kepada Anda dan sudah dibuka dengan kode akses customer.'
         );
 
-        $inspection = DB::transaction(function () use ($request, $validated, $inspectorId, $calculator, $assignment): Inspection {
+        $inspection = DB::transaction(function () use ($request, $validated, $inspectorId, $calculator, $assignment, $mediaStorage): Inspection {
             $inspection = Inspection::create([
                 // Mobil selalu mengikuti penugasan, bukan input form.
                 'car_id' => $assignment->car_id,
@@ -113,7 +115,7 @@ class InspectionController extends Controller
                 $photoUrl = null;
 
                 if ($request->hasFile("items.{$idx}.photo")) {
-                    $photoUrl = $request->file("items.{$idx}.photo")->store('inspection-items', 'public');
+                    $photoUrl = $mediaStorage->store($request->file("items.{$idx}.photo"), 'inspection-items');
                 }
 
                 InspectionItem::create([
@@ -174,14 +176,14 @@ class InspectionController extends Controller
     /**
      * Update inspection findings and re-execute the Risk Calculation Engine.
      */
-    public function update(UpdateInspectionRequest $request, Inspection $inspection, InspectionRiskCalculator $calculator): RedirectResponse
+    public function update(UpdateInspectionRequest $request, Inspection $inspection, InspectionRiskCalculator $calculator, PublicMediaStorage $mediaStorage): RedirectResponse
     {
         $this->ensureInspectionOwner($inspection);
         $validated = $request->validated();
 
         $existingPhotos = $inspection->items->pluck('photo_url', 'item_name')->all();
 
-        DB::transaction(function () use ($request, $validated, $inspection, $existingPhotos, $calculator): void {
+        DB::transaction(function () use ($request, $validated, $inspection, $existingPhotos, $calculator, $mediaStorage): void {
             $inspection->update([
                 'inspection_date' => $validated['inspection_date'],
                 'general_notes' => $validated['general_notes'] ?? null,
@@ -196,7 +198,10 @@ class InspectionController extends Controller
                 $photoUrl = $existingPhotos[$itemName] ?? null;
 
                 if ($request->hasFile("items.{$idx}.photo")) {
-                    $photoUrl = $request->file("items.{$idx}.photo")->store('inspection-items', 'public');
+                    if ($photoUrl) {
+                        $mediaStorage->delete($photoUrl);
+                    }
+                    $photoUrl = $mediaStorage->store($request->file("items.{$idx}.photo"), 'inspection-items');
                 }
 
                 InspectionItem::create([
@@ -220,10 +225,15 @@ class InspectionController extends Controller
     /**
      * Delete an inspection session and its cascading items.
      */
-    public function destroy(Inspection $inspection): RedirectResponse
+    public function destroy(Inspection $inspection, PublicMediaStorage $mediaStorage): RedirectResponse
     {
         $this->ensureInspectionOwner($inspection);
         $ref = $inspection->reference_number;
+        foreach ($inspection->items as $item) {
+            if ($item->photo_url) {
+                $mediaStorage->delete($item->photo_url);
+            }
+        }
         $inspection->delete();
 
         return redirect()->route('inspections.index')
@@ -250,6 +260,10 @@ class InspectionController extends Controller
      */
     private function resolveReadyAssignment(?int $requestId): ?InspectionRequest
     {
+        if (! Schema::hasTable('inspection_requests')) {
+            return null;
+        }
+
         $query = InspectionRequest::query()
             ->where('inspector_id', Auth::id())
             ->where('status', InspectionRequest::STATUS_IN_PROGRESS)

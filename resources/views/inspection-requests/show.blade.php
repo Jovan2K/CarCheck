@@ -3,16 +3,16 @@
         <a href="{{ route('inspection-requests.index') }}" class="text-xs font-bold text-slate-600 hover:text-slate-900">&larr; Kembali</a>
 
         <div class="flex flex-wrap items-center gap-3 mt-2 mb-6">
-            <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900">{{ $inspectionRequest->car->fullName() }}</h1>
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900">{{ $inspectionRequest->car?->fullName() ?? 'Unit tidak ditemukan' }}</h1>
             <x-request-status-badge :request="$inspectionRequest" class="text-xs" />
         </div>
 
         <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-2xs mb-6">
             <dl class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 text-sm">
-                <div><dt class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Plat Nomor</dt><dd class="font-mono font-bold text-slate-900">{{ $inspectionRequest->car->license_plate }}</dd></div>
-                <div><dt class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Jadwal</dt><dd class="font-bold text-slate-900">{{ $inspectionRequest->scheduled_date->translatedFormat('d F Y') }}</dd></div>
+                <div><dt class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Plat Nomor</dt><dd class="font-mono font-bold text-slate-900">{{ $inspectionRequest->car?->license_plate ?? '-' }}</dd></div>
+                <div><dt class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Jadwal</dt><dd class="font-bold text-slate-900">{{ $inspectionRequest->scheduled_date?->translatedFormat('d F Y') ?? '-' }}</dd></div>
                 <div class="sm:col-span-2"><dt class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Lokasi</dt><dd class="font-bold text-slate-900">{{ $inspectionRequest->address }}, {{ $inspectionRequest->city }}</dd></div>
-                <div><dt class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Customer</dt><dd class="font-bold text-slate-900">{{ $inspectionRequest->requester->name }}</dd></div>
+                <div><dt class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Customer</dt><dd class="font-bold text-slate-900">{{ $inspectionRequest->requester?->name ?? '-' }}</dd></div>
                 <div><dt class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Inspektur</dt><dd class="font-bold text-slate-900">{{ $inspectionRequest->inspector?->name ?? 'Belum ada yang mengambil' }}</dd></div>
                 @if ($inspectionRequest->notes)
                     <div class="sm:col-span-2"><dt class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Catatan</dt><dd class="text-slate-700">{{ $inspectionRequest->notes }}</dd></div>

@@ -11,10 +11,12 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('users', function (Blueprint $table) {
-            // Kota/wilayah kerja inspektur (atau kota domisili untuk pengguna lain).
-            $table->string('city', 80)->nullable()->after('phone')->index();
-        });
+        if (! Schema::hasColumn('users', 'city')) {
+            Schema::table('users', function (Blueprint $table) {
+                // Kota/wilayah kerja inspektur (atau kota domisili untuk pengguna lain).
+                $table->string('city', 80)->nullable()->after('phone')->index();
+            });
+        }
     }
 
     /**
@@ -22,9 +24,11 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('users', function (Blueprint $table) {
-            $table->dropIndex(['city']);
-            $table->dropColumn('city');
-        });
+        if (Schema::hasColumn('users', 'city')) {
+            Schema::table('users', function (Blueprint $table) {
+                $table->dropIndex(['city']);
+                $table->dropColumn('city');
+            });
+        }
     }
 };

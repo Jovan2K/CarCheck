@@ -7,6 +7,7 @@ use App\Models\Inspection;
 use App\Models\InspectionRequest;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Schema;
 use Tests\TestCase;
 
 /**
@@ -558,5 +559,16 @@ class InspectionRequestTest extends TestCase
         $this->actingAs($deni)->post(route('inspection-requests.accept', $bandungRequest));
         $this->actingAs($deni)->post(route('inspection-requests.verify', $bandungRequest), ['access_code' => '482916'])
             ->assertRedirect(route('inspections.create', ['inspection_request' => $bandungRequest->id]));
+    }
+
+    public function test_index_redirects_gracefully_when_inspection_requests_table_is_missing(): void
+    {
+        $inspector = $this->inspectorIn('Bandung');
+        Schema::dropIfExists('inspection_requests');
+
+        $this->actingAs($inspector)
+            ->get(route('inspection-requests.index'))
+            ->assertRedirect(route('dashboard'))
+            ->assertSessionHas('error');
     }
 }

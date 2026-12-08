@@ -7,6 +7,7 @@ use App\Models\InspectionRequest;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\View\View;
 
 class InspectionRequestController extends Controller
@@ -14,8 +15,12 @@ class InspectionRequestController extends Controller
     /**
      * Daftar permintaan: customer/showroom melihat miliknya, inspektur melihat tugas di kotanya.
      */
-    public function index(): View
+    public function index(): View|RedirectResponse
     {
+        if (! $this->isInspectionRequestSchemaReady()) {
+            return $this->redirectMissingSchema();
+        }
+
         $user = Auth::user();
 
         if ($user->isInspector()) {
@@ -55,8 +60,12 @@ class InspectionRequestController extends Controller
     /**
      * Form pengajuan permintaan inspeksi (khusus customer / showroom).
      */
-    public function create(Request $request): View
+    public function create(Request $request): View|RedirectResponse
     {
+        if (! $this->isInspectionRequestSchemaReady()) {
+            return $this->redirectMissingSchema();
+        }
+
         $this->ensureRequester();
 
         $cars = Car::orderBy('brand')->orderBy('model')->get();
@@ -75,6 +84,10 @@ class InspectionRequestController extends Controller
      */
     public function store(Request $request): RedirectResponse
     {
+        if (! $this->isInspectionRequestSchemaReady()) {
+            return $this->redirectMissingSchema();
+        }
+
         $this->ensureRequester();
 
         $validated = $request->validate([
@@ -281,5 +294,22 @@ class InspectionRequestController extends Controller
                 && InspectionRequest::normalizeCity($user->city) === InspectionRequest::normalizeCity($inspectionRequest->city));
 
         abort_unless($canView, 403, 'Anda tidak memiliki akses ke permintaan inspeksi ini.');
+    }
+
+    /**
+     * Pastikan migrasi kolom users.city dan tabel inspection_requests sudah dijalankan.
+     */
+    private function isInspectionRequestSchemaReady(): bool
+    {
+        return Schema::hasTable('inspection_requests') && Schema::hasColumn('users', 'city');
+    }
+
+    /**
+     * Redirect aman dengan pesan jelas jika database belum dimigrasi untuk fitur tugas inspeksi.
+     */
+    private function redirectMissingSchema(): RedirectResponse
+    {
+        return redirect()->route('dashboard')
+            ->with('error', 'Database belum dimigrasi untuk fitur Tugas Inspeksi (tabel inspection_requests belum tersedia). Jalankan migrasi terlebih dahulu melalui php artisan migrate --force atau URL /app-migrate?token=TOKEN&seed=1.');
     }
 }

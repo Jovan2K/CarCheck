@@ -7,6 +7,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\InspectionController;
 use App\Http\Controllers\InspectionItemController;
 use App\Http\Controllers\InspectionRequestController;
+use App\Http\Controllers\MediaController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Route;
@@ -70,6 +71,11 @@ Route::get('/inspections/{inspection}', [InspectionController::class, 'show'])->
 
 // Komparator Unit Side-by-Side (PRD Section 2.3)
 Route::get('/compare', [CompareController::class, 'index'])->name('compare.index');
+
+// Sajikan media unggahan publik secara persisten (disk + fallback database tanpa perlu storage:link)
+Route::get('/storage/{path}', [MediaController::class, 'show'])
+    ->where('path', '.*')
+    ->name('storage.serve');
 
 // Optional cloud deployment helper to run migrations & seeds via browser if needed
 // Helper migrasi untuk hosting tanpa terminal.

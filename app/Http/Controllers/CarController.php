@@ -6,10 +6,10 @@ use App\Http\Requests\StoreCarRequest;
 use App\Http\Requests\UpdateCarRequest;
 use App\Models\Car;
 use App\Services\InspectionRiskCalculator;
+use App\Services\PublicMediaStorage;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
 
 class CarController extends Controller
@@ -58,13 +58,13 @@ class CarController extends Controller
     /**
      * Store a newly registered vehicle in the database.
      */
-    public function store(StoreCarRequest $request): RedirectResponse
+    public function store(StoreCarRequest $request, PublicMediaStorage $mediaStorage): RedirectResponse
     {
         $data = $request->safe()->except(['photo']);
         $data['user_id'] = Auth::id();
 
         if ($request->hasFile('photo')) {
-            $data['photo_url'] = $request->file('photo')->store('cars', 'public');
+            $data['photo_url'] = $mediaStorage->store($request->file('photo'), 'cars');
         }
 
         $car = Car::create($data);
@@ -105,16 +105,16 @@ class CarController extends Controller
     /**
      * Update the vehicle profile.
      */
-    public function update(UpdateCarRequest $request, Car $car): RedirectResponse
+    public function update(UpdateCarRequest $request, Car $car, PublicMediaStorage $mediaStorage): RedirectResponse
     {
         $this->ensureCarOwner($car);
         $data = $request->safe()->except(['photo']);
 
         if ($request->hasFile('photo')) {
             if ($car->photo_url) {
-                Storage::disk('public')->delete($car->photo_url);
+                $mediaStorage->delete($car->photo_url);
             }
-            $data['photo_url'] = $request->file('photo')->store('cars', 'public');
+            $data['photo_url'] = $mediaStorage->store($request->file('photo'), 'cars');
         }
 
         $car->update($data);
@@ -132,12 +132,12 @@ class CarController extends Controller
     /**
      * Delete a vehicle profile and its cascading inspections.
      */
-    public function destroy(Car $car): RedirectResponse
+    public function destroy(Car $car, PublicMediaStorage $mediaStorage): RedirectResponse
     {
         $this->ensureCarOwner($car);
         $title = $car->fullName();
         if ($car->photo_url) {
-            Storage::disk('public')->delete($car->photo_url);
+            $mediaStorage->delete($car->photo_url);
         }
 
         $car->delete();
