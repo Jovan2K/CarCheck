@@ -5,9 +5,9 @@
     <div class="mb-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 no-print">
         <div>
             <div class="flex flex-wrap items-center gap-2 text-xs text-slate-500 mb-1">
-                <a href="{{ route('dashboard') }}" class="hover:text-red-600 font-semibold">Dashboard</a>
+                <a href="{{ route('dashboard') }}" class="hover:text-brand-600 font-semibold">Dashboard</a>
                 <span>/</span>
-                <a href="{{ route('inspections.index') }}" class="hover:text-red-600 font-semibold">Laporan Inspeksi</a>
+                <a href="{{ route('inspections.index') }}" class="hover:text-brand-600 font-semibold">Laporan Inspeksi</a>
                 <span>/</span>
                 <span class="font-mono text-slate-700 font-bold">#{{ $inspection->reference_number }}</span>
             </div>
@@ -18,7 +18,7 @@
 
         <div class="flex flex-wrap items-center gap-2.5">
             <a href="{{ route('inspections.print', $inspection) }}" target="_blank"
-               class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">
+               class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">
                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
                 </svg>
@@ -44,14 +44,14 @@
         <!-- Brand Header Row -->
         <div class="px-6 sm:px-8 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-slate-100">
             <div class="flex items-center gap-3">
-                <div class="w-12 h-12 rounded-2xl bg-red-600 text-white flex items-center justify-center shadow-md shadow-red-600/20">
+                <div class="w-12 h-12 rounded-2xl bg-brand-600 text-white flex items-center justify-center shadow-md shadow-brand-600/20">
                     <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
                     </svg>
                 </div>
                 <div>
                     <div class="text-2xl font-black tracking-tight italic text-slate-900">
-                        CAR<span class="text-red-600">CHECK</span> <span class="not-italic text-xs font-bold uppercase tracking-widest text-slate-400 ml-1">INSPECTION</span>
+                        CAR<span class="text-brand-600">CHECK</span> <span class="not-italic text-xs font-bold uppercase tracking-widest text-slate-400 ml-1">INSPECTION</span>
                     </div>
                     <p class="text-[11px] font-semibold uppercase tracking-widest text-slate-400">
                         INDONESIA'S PRECISION CAR INSPECTION & RISK EVALUATION
@@ -65,7 +65,7 @@
         </div>
 
         <!-- Crimson Report Banner (Exact Otospector Style) -->
-        <div class="bg-red-800 text-white px-6 sm:px-8 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-sm font-bold">
+        <div class="bg-brand-800 text-white px-6 sm:px-8 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-sm font-bold">
             <span>Laporan Kondisi Kendaraan No. {{ $inspection->reference_number }}</span>
             <span>Tanggal inspeksi: {{ $inspection->inspection_date->format('d / m / Y') }}</span>
         </div>
@@ -147,7 +147,7 @@
                     </div>
                     <div class="grid grid-cols-12">
                         <span class="col-span-5 text-slate-600 font-medium">URI Dinamis Mobil</span>
-                        <span class="col-span-7 font-mono text-xs text-red-700">: /cars/{{ $car?->slug }}/report</span>
+                        <span class="col-span-7 font-mono text-xs text-brand-700">: /cars/{{ $car?->slug }}/report</span>
                     </div>
                 </div>
             </div>
@@ -161,7 +161,7 @@
                     <x-car-image :car="$car" :label="false" class="absolute inset-0 w-full h-full {{ $car->photo_url ? 'opacity-65' : 'opacity-60' }}" />
                 @endif
                 <div class="relative z-10 flex items-center justify-between">
-                    <span class="px-3 py-1 rounded-lg bg-red-600 text-white font-mono text-xs font-extrabold tracking-wider">
+                    <span class="px-3 py-1 rounded-lg bg-brand-600 text-white font-mono text-xs font-extrabold tracking-wider">
                         {{ $car?->license_plate }}
                     </span>
                     <span class="px-3 py-1 rounded-lg bg-white/15 backdrop-blur-xs text-xs font-bold">
@@ -210,9 +210,9 @@
                     <span class="text-xs text-slate-500">Acuan nilai jual penjual</span>
                 </div>
 
-                <div class="bg-white rounded-2xl border border-red-200 p-4">
+                <div class="bg-white rounded-2xl border border-brand-200 p-4">
                     <span class="text-[11px] font-bold uppercase tracking-wider text-red-600">Total Akumulasi Biaya Perbaikan</span>
-                    <p class="text-xl font-extrabold text-red-600 mt-1">
+                    <p class="text-xl font-extrabold text-brand-600 mt-1">
                         Rp {{ number_format((float) $inspection->total_repair_cost, 0, ',', '.') }}
                     </p>
                     <span class="text-xs font-semibold text-slate-600">
@@ -298,7 +298,7 @@
 
         <!-- 6-AREA VISUAL HEALTH CHART & DETAILED CHECKLIST MATRIX (Otospector Pages 2-4 Style) -->
         <div class="p-6 sm:p-8">
-            <div class="bg-red-800 text-white px-5 py-2.5 rounded-xl font-extrabold text-sm uppercase tracking-wider mb-4 flex items-center justify-between">
+            <div class="bg-brand-800 text-white px-5 py-2.5 rounded-xl font-extrabold text-sm uppercase tracking-wider mb-4 flex items-center justify-between">
                 <span>Titik Inspeksi 6 Area Fungsional & Rincian Biaya</span>
                 <div class="flex items-center gap-4 text-xs font-semibold">
                     <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span> OK (Good)</span>
@@ -355,7 +355,7 @@
                                         <span class="font-medium text-slate-800 pr-2">{{ $item->item_name }}</span>
                                         <div class="flex items-center gap-3 shrink-0">
                                             @if ($item->condition !== 'Good' && $item->estimated_cost > 0)
-                                                <span class="text-xs font-bold text-red-600">
+                                                <span class="text-xs font-bold text-brand-600">
                                                     Rp {{ number_format((float) $item->estimated_cost, 0, ',', '.') }}
                                                 </span>
                                             @endif
@@ -390,7 +390,7 @@
             $allProblemItems = $inspection->items->whereIn('condition', ['Warning', 'Critical'])->values();
         @endphp
         <div class="p-6 sm:p-8 border-t border-slate-200 bg-slate-50/50">
-            <div class="bg-red-800 text-white px-5 py-2.5 rounded-xl font-extrabold text-sm uppercase tracking-wider mb-5 flex items-center justify-between">
+            <div class="bg-brand-800 text-white px-5 py-2.5 rounded-xl font-extrabold text-sm uppercase tracking-wider mb-5 flex items-center justify-between">
                 <span>Perlu Diperhatikan — Rincian Temuan Kerusakan & Dokumentasi Visual ({{ $allProblemItems->count() }} Temuan)</span>
                 <span class="text-xs font-normal">Total Restorasi: Rp {{ number_format((float) $inspection->total_repair_cost, 0, ',', '.') }}</span>
             </div>
@@ -422,7 +422,7 @@
                                 @else
                                     <div class="h-36 bg-gradient-to-br from-slate-800 to-slate-900 text-white p-4 flex items-center justify-between">
                                         <div>
-                                            <span class="text-[10px] uppercase tracking-widest text-red-400 font-bold">Temuan Area {{ $defect->category }}</span>
+                                            <span class="text-[10px] uppercase tracking-widest text-brand-400 font-bold">Temuan Area {{ $defect->category }}</span>
                                             <p class="text-sm font-bold text-slate-100 mt-1">{{ $defect->item_name }}</p>
                                             <p class="text-xs text-amber-300 font-extrabold mt-2">
                                                 Taksiran Perbaikan: Rp {{ number_format((float) $defect->estimated_cost, 0, ',', '.') }}
@@ -496,7 +496,7 @@
             <div>
                 <label class="block text-xs font-bold text-slate-700 mb-1">Estimasi Biaya (Rp) *</label>
                 <input type="number" name="estimated_cost" value="750000" min="0" step="50000" required
-                       class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm font-bold text-red-600">
+                       class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm font-bold text-brand-600">
             </div>
 
             <div>
@@ -512,7 +512,7 @@
             </div>
 
             <div>
-                <button type="submit" class="w-full py-2 px-4 rounded-xl bg-slate-900 hover:bg-red-600 text-white text-xs sm:text-sm font-bold transition cursor-pointer">
+                <button type="submit" class="w-full py-2 px-4 rounded-xl bg-slate-900 hover:bg-brand-600 text-white text-xs sm:text-sm font-bold transition cursor-pointer">
                     + Tambah & Hitung
                 </button>
             </div>

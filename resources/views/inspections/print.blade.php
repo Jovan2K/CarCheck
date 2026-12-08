@@ -25,7 +25,7 @@
         <a href="{{ route('inspections.show', $inspection) }}" class="px-4 py-2 rounded-xl bg-white border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-50">
             &larr; Kembali ke Detail Laporan
         </a>
-        <button onclick="window.print()" class="px-5 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs sm:text-sm font-extrabold shadow-md cursor-pointer">
+        <button onclick="window.print()" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-extrabold shadow-md cursor-pointer">
             Cetak / Simpan sebagai PDF Sekarang
         </button>
     </div>
@@ -33,9 +33,9 @@
     <!-- Printable A4 Report Sheet -->
     <div class="max-w-4xl mx-auto bg-white border border-slate-300 print:border-0 p-6 sm:p-8 shadow-sm print:shadow-none">
         <!-- Header Logo -->
-        <div class="flex items-center justify-between pb-4 border-b-2 border-red-800">
+        <div class="flex items-center justify-between pb-4 border-b-2 border-brand-800">
             <div>
-                <div class="text-2xl font-black italic tracking-tight">CAR<span class="text-red-700">CHECK</span></div>
+                <div class="text-2xl font-black italic tracking-tight">CAR<span class="text-brand-700">CHECK</span></div>
                 <p class="text-[10px] uppercase tracking-widest text-slate-500 font-bold">INDONESIA'S #1 PRECISION CAR INSPECTION & RISK EVALUATION</p>
             </div>
             <div class="text-right">
@@ -44,7 +44,7 @@
         </div>
 
         <!-- Crimson Title Bar -->
-        <div class="bg-red-800 text-white px-4 py-2 my-3 flex items-center justify-between text-xs sm:text-sm font-bold">
+        <div class="bg-brand-800 text-white px-4 py-2 my-3 flex items-center justify-between text-xs sm:text-sm font-bold">
             <span>Laporan Kondisi Kendaraan No. {{ $inspection->reference_number }}</span>
             <span>Tanggal inspeksi: {{ $inspection->inspection_date->format('d / m / Y') }}</span>
         </div>
@@ -98,7 +98,7 @@
                         @foreach ($catData['items'] as $item)
                             <div class="flex items-center justify-between">
                                 <span>{{ $item->item_name }}</span>
-                                <span class="font-bold {{ $item->condition === 'Good' ? 'text-emerald-700' : ($item->condition === 'Warning' ? 'text-amber-600' : 'text-red-700') }}">
+                                <span class="font-bold {{ $item->condition === 'Good' ? 'text-emerald-700' : ($item->condition === 'Warning' ? 'text-amber-600' : 'text-brand-700') }}">
                                     ● {{ $item->condition }} {{ $item->estimated_cost > 0 ? '(Rp ' . number_format((float) $item->estimated_cost, 0, ',', '.') . ')' : '' }}
                                 </span>
                             </div>

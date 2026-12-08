@@ -7,4 +7,125 @@
 @theme {
     --font-sans: 'Plus Jakarta Sans', 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
+
+    /* Palet merek: biru lembut & navy (elegan, modern) */
+    --color-brand-50: #eff5ff;
+    --color-brand-100: #dde9fd;
+    --color-brand-200: #c2d6fb;
+    --color-brand-300: #97bbf7;
+    --color-brand-400: #6a9af0;
+    --color-brand-500: #437bea;
+    --color-brand-600: #2e62d6;
+    --color-brand-700: #254eb0;
+    --color-brand-800: #1f3d86;
+    --color-brand-900: #182c5c;
+    --color-brand-950: #0f1c3d;
+
+    /* Slate dibuat sedikit kebiruan agar serasi dengan palet merek */
+    --color-slate-50: #f2f6fc;
+    --color-slate-100: #e8eef8;
+    --color-slate-200: #d9e2f1;
+    --color-slate-300: #bfcbe0;
+    --color-slate-400: #8d9bb8;
+    --color-slate-500: #66769a;
+    --color-slate-600: #4a5a7e;
+    --color-slate-700: #34446b;
+    --color-slate-800: #1f3160;
+    --color-slate-900: #15244d;
+    --color-slate-950: #0c1633;
+
+    --shadow-soft: 0 1px 2px rgb(15 28 61 / 0.04), 0 8px 28px -10px rgb(37 78 176 / 0.18);
+    --shadow-lift: 0 2px 4px rgb(15 28 61 / 0.05), 0 18px 40px -14px rgb(37 78 176 / 0.28);
 }
+
+/* ---------- Latar: gradasi biru-putih lembut ---------- */
+body {
+    background-color: #eef3fb;
+    background-image:
+        radial-gradient(900px 480px at 8% -8%, rgb(160 196 255 / 0.55), transparent 62%),
+        radial-gradient(800px 460px at 100% 2%, rgb(196 220 255 / 0.65), transparent 60%),
+        linear-gradient(180deg, #f3f7fd 0%, #eaf1fb 55%, #f4f8fe 100%);
+    background-attachment: fixed;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Kartu: putih kaca, sudut membulat, bayangan lembut ---------- */
+main .bg-white.rounded-2xl,
+main .bg-white.rounded-3xl,
+main .bg-white.rounded-xl.border {
+    background-color: rgb(255 255 255 / 0.78);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    border-color: rgb(255 255 255 / 0.9);
+    box-shadow: var(--shadow-soft);
+}
+main .bg-white.rounded-2xl,
+main .bg-white.rounded-xl.border { border-radius: 1.25rem; }
+main a.bg-white.rounded-2xl,
+main a.bg-white.rounded-xl { transition: transform .25s ease, box-shadow .25s ease; }
+main a.bg-white.rounded-2xl:hover,
+main a.bg-white.rounded-xl:hover { transform: translateY(-3px); box-shadow: var(--shadow-lift); }
+
+/* ---------- Tabel ---------- */
+main table thead { background-color: rgb(232 240 252 / 0.9); }
+main table tbody tr { transition: background-color .15s ease; }
+main table tbody tr:hover { background-color: rgb(238 244 253 / 0.85); }
+
+/* ---------- Input & tombol ---------- */
+main input:not([type='checkbox']):not([type='radio']),
+main select,
+main textarea {
+    background-color: rgb(255 255 255 / 0.9);
+    border-color: rgb(196 212 240);
+    border-radius: 0.85rem;
+    transition: border-color .15s ease, box-shadow .15s ease;
+}
+main input:focus,
+main select:focus,
+main textarea:focus {
+    border-color: var(--color-brand-500);
+    box-shadow: 0 0 0 4px rgb(67 123 234 / 0.15);
+}
+main button.bg-brand-600,
+main a.bg-brand-600,
+main a.bg-slate-900,
+main button.bg-slate-900,
+header a.bg-brand-600,
+header a.bg-slate-900 {
+    background-image: linear-gradient(135deg, var(--color-brand-800), var(--color-brand-950));
+    border-radius: 0.9rem;
+    box-shadow: 0 10px 22px -10px rgb(15 28 61 / 0.6);
+    transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+}
+main button.bg-brand-600:hover,
+main a.bg-brand-600:hover,
+main a.bg-slate-900:hover,
+main button.bg-slate-900:hover,
+header a.bg-brand-600:hover,
+header a.bg-slate-900:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.12);
+    box-shadow: 0 14px 28px -10px rgb(15 28 61 / 0.7);
+}
+
+/* ---------- Header kaca & footer navy ---------- */
+.glass-header {
+    background-color: rgb(255 255 255 / 0.72);
+    -webkit-backdrop-filter: saturate(160%) blur(18px);
+    backdrop-filter: saturate(160%) blur(18px);
+    border-bottom: 1px solid rgb(255 255 255 / 0.8);
+    box-shadow: 0 8px 30px -18px rgb(37 78 176 / 0.35);
+}
+.site-footer {
+    background-image: radial-gradient(700px 300px at 85% 0%, rgb(67 123 234 / 0.28), transparent 70%),
+        linear-gradient(180deg, var(--color-brand-900), var(--color-brand-950));
+    border-top-left-radius: 2rem;
+    border-top-right-radius: 2rem;
+}
+
+@media print {
+    body { background: #fff !important; }
+    main .bg-white { backdrop-filter: none !important; box-shadow: none !important; }
+}
+
+header a.bg-brand-600, header a.bg-slate-900 { border-radius: 9999px; }

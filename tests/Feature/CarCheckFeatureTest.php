@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\Car;
 use App\Models\Inspection;
+use App\Models\InspectionRequest;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
@@ -13,6 +14,25 @@ use Tests\TestCase;
 class CarCheckFeatureTest extends TestCase
 {
     use RefreshDatabase;
+
+    /**
+     * Buat tugas inspeksi yang sudah dibuka dengan kode akses (siap diisi inspektur).
+     */
+    private function verifiedAssignment(User $inspector, Car $car): InspectionRequest
+    {
+        return InspectionRequest::create([
+            'car_id' => $car->id,
+            'requester_id' => User::factory()->buyer()->create()->id,
+            'inspector_id' => $inspector->id,
+            'city' => 'Bandung',
+            'address' => 'Jl. Contoh No. 1',
+            'scheduled_date' => now()->toDateString(),
+            'status' => InspectionRequest::STATUS_IN_PROGRESS,
+            'access_code' => '123456',
+            'accepted_at' => now(),
+            'verified_at' => now(),
+        ]);
+    }
 
     /**
      * Skenario 1: Dashboard utama menampilkan metrik ringkasan dan daftar inspeksi.
@@ -148,6 +168,7 @@ class CarCheckFeatureTest extends TestCase
 
         // Total biaya Rp 4.000.000 (2% dari Rp 200 Juta -> < 5%)
         $response = $this->actingAs($user)->post(route('inspections.store'), [
+            'inspection_request_id' => $this->verifiedAssignment($user, $car)->id,
             'car_id' => $car->id,
             'inspection_date' => '2026-11-04',
             'general_notes' => 'Unit sehat, hanya perlu servis rutin.',
@@ -183,6 +204,7 @@ class CarCheckFeatureTest extends TestCase
 
         // Total biaya Rp 16.000.000 (8% dari Rp 200 Juta -> 5% s.d. 15%)
         $this->actingAs($user)->post(route('inspections.store'), [
+            'inspection_request_id' => $this->verifiedAssignment($user, $car)->id,
             'car_id' => $car->id,
             'inspection_date' => '2026-11-04',
             'items' => [
@@ -212,6 +234,7 @@ class CarCheckFeatureTest extends TestCase
 
         // Total biaya Rp 20.000.000 (20% dari Rp 100 Juta -> > 15%)
         $this->actingAs($user)->post(route('inspections.store'), [
+            'inspection_request_id' => $this->verifiedAssignment($user, $car)->id,
             'car_id' => $car->id,
             'inspection_date' => '2026-11-04',
             'items' => [
@@ -238,6 +261,7 @@ class CarCheckFeatureTest extends TestCase
 
         // Biaya hanya Rp 5.000.000 (1% dari harga jual), tetapi Struktur Bodi berstatus Critical
         $this->actingAs($user)->post(route('inspections.store'), [
+            'inspection_request_id' => $this->verifiedAssignment($user, $car)->id,
             'car_id' => $car->id,
             'inspection_date' => '2026-11-04',
             'items' => [
@@ -457,20 +481,27 @@ class CarCheckFeatureTest extends TestCase
     }
 
     /**
-     * Skenario 16: Pengguna dengan peran Inspektur Independen diizinkan mengakses form inspeksi.
+     * Skenario 16: Inspektur Independen hanya dapat membuka form inspeksi lewat tugas yang sudah diverifikasi kode akses.
      */
     public function test_independent_inspector_can_access_inspection_create_form(): void
     {
         $inspector = User::factory()->inspector()->create();
-        Car::factory()->create();
+        $car = Car::factory()->create();
 
+        // Tanpa tugas yang dibuka kode akses, inspektur diarahkan ke daftar tugas.
         $this->actingAs($inspector)
             ->get(route('inspections.create'))
+            ->assertRedirect(route('inspection-requests.index'));
+
+        // Dengan tugas yang sudah diverifikasi, formulir terbuka.
+        $assignment = $this->verifiedAssignment($inspector, $car);
+
+        $this->actingAs($inspector)
+            ->get(route('inspections.create', ['inspection_request' => $assignment->id]))
             ->assertOk()
             ->assertSee('Formulir Checklist 6 Area Komponen');
     }
 
-    
     /**
      * Skenario 17: Peran Inspektur Independen tidak bisa dipilih sendiri saat registrasi.
      */
@@ -587,5 +618,4 @@ class CarCheckFeatureTest extends TestCase
             ->assertOk()
             ->assertSee('storage/cars/contoh-foto.jpg');
     }
-
 }

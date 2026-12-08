@@ -6,9 +6,10 @@ use App\Http\Controllers\CompareController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\InspectionController;
 use App\Http\Controllers\InspectionItemController;
+use App\Http\Controllers\InspectionRequestController;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Route;
-use Illuminate\Http\Request;
 
 // Interactive Dashboard & Landing
 Route::get('/', [DashboardController::class, 'index'])->name('home');
@@ -32,6 +33,22 @@ Route::resource('cars', CarController::class)->only(['index', 'show']);
 // CRUD Sesi Inspeksi, Dynamic Report URI & Print/Export PDF (PRD Section 2.2.A, 2.2.B, 2.2.E & 2.3)
 Route::get('/inspections', [InspectionController::class, 'index'])->name('inspections.index');
 Route::get('/inspections/{inspection}/print', [InspectionController::class, 'print'])->name('inspections.print');
+
+// Permintaan Inspeksi: customer/showroom mengajukan, inspektur di kota yang sama mengambil tugas,
+// lalu membuka sesi inspeksi di lokasi dengan kode akses dari customer.
+Route::middleware('auth')->prefix('inspection-requests')->name('inspection-requests.')->group(function (): void {
+    Route::get('/', [InspectionRequestController::class, 'index'])->name('index');
+    Route::get('/create', [InspectionRequestController::class, 'create'])->name('create');
+    Route::post('/', [InspectionRequestController::class, 'store'])->name('store');
+    Route::get('/{inspectionRequest}', [InspectionRequestController::class, 'show'])->name('show');
+    Route::post('/{inspectionRequest}/regenerate-code', [InspectionRequestController::class, 'regenerateCode'])->name('regenerate-code');
+    Route::post('/{inspectionRequest}/cancel', [InspectionRequestController::class, 'cancel'])->name('cancel');
+
+    Route::middleware('inspector')->group(function (): void {
+        Route::post('/{inspectionRequest}/accept', [InspectionRequestController::class, 'accept'])->name('accept');
+        Route::post('/{inspectionRequest}/verify', [InspectionRequestController::class, 'verifyCode'])->name('verify');
+    });
+});
 
 // Fitur Khusus Inspektur Independen (Wajib Login & Peran Inspektur)
 Route::middleware('inspector')->group(function (): void {

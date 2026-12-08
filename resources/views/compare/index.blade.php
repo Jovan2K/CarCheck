@@ -1,7 +1,7 @@
 <x-layout title="Komparator Unit Mobil Bekas (Side-by-Side Comparison)">
     <div class="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-red-600">Fitur Pengayaan CarCheck (PRD 2.3)</span>
+            <span class="text-xs font-bold uppercase tracking-wider text-brand-600">Fitur Pengayaan CarCheck (PRD 2.3)</span>
             <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Komparator Unit Mobil Bekas (Side-by-Side)</h1>
             <p class="text-xs text-slate-500 mt-1">Bandingkan 2 hingga 3 kandidat kendaraan secara objektif berdasarkan skor risiko, kondisi 6 area, dan biaya restorasi</p>
         </div>
@@ -16,9 +16,9 @@
             </p>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-4">
                 @foreach ($allInspections as $insp)
-                    <label class="flex items-start gap-2.5 p-3 rounded-xl border cursor-pointer transition {{ in_array($insp->id, $selectedIds, true) ? 'border-red-600 bg-red-50/40' : 'border-slate-200 hover:bg-slate-50' }}">
+                    <label class="flex items-start gap-2.5 p-3 rounded-xl border cursor-pointer transition {{ in_array($insp->id, $selectedIds, true) ? 'border-brand-600 bg-brand-50/40' : 'border-slate-200 hover:bg-slate-50' }}">
                         <input type="checkbox" name="ids[]" value="{{ $insp->id }}"
-                               class="mt-1 rounded border-slate-300 text-red-600 focus:ring-red-500"
+                               class="mt-1 rounded border-slate-300 text-brand-600 focus:ring-brand-500"
                                @checked(in_array($insp->id, $selectedIds, true))>
                         <div class="text-xs">
                             <span class="font-extrabold text-slate-900 block">{{ $insp->car?->fullName() }}</span>
@@ -29,7 +29,7 @@
                 @endforeach
             </div>
             <div class="flex justify-end">
-                <button type="submit" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-red-600 text-white text-xs sm:text-sm font-bold transition cursor-pointer">
+                <button type="submit" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-brand-600 text-white text-xs sm:text-sm font-bold transition cursor-pointer">
                     Bandingkan Unit Terpilih &rarr;
                 </button>
             </div>
@@ -112,7 +112,7 @@
                         <td class="p-4 font-bold text-slate-700 bg-slate-50">Total Estimasi Perbaikan</td>
                         @foreach ($comparedInspections as $insp)
                             <td class="p-4 border-l border-slate-100">
-                                <span class="font-extrabold text-red-600 text-base block">
+                                <span class="font-extrabold text-brand-600 text-base block">
                                     Rp {{ number_format((float) $insp->total_repair_cost, 0, ',', '.') }}
                                 </span>
                                 <span class="text-xs text-slate-500">Rasio: <strong>{{ $insp->repairRatioPercentage() }}%</strong> dari harga jual</span>
@@ -191,7 +191,7 @@
                         <td class="p-4 font-bold text-slate-700 bg-slate-50">Aksi Laporan</td>
                         @foreach ($comparedInspections as $insp)
                             <td class="p-4 border-l border-slate-100">
-                                <a href="{{ route('inspections.show', $insp) }}" class="inline-block px-4 py-2 rounded-xl bg-slate-900 hover:bg-red-600 text-white text-xs font-bold transition">
+                                <a href="{{ route('inspections.show', $insp) }}" class="inline-block px-4 py-2 rounded-xl bg-slate-900 hover:bg-brand-600 text-white text-xs font-bold transition">
                                     Buka Laporan Lengkap &rarr;
                                 </a>
                             </td>

@@ -24,7 +24,8 @@ class StoreInspectionRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'car_id' => ['required', 'integer', 'exists:cars,id'],
+            'inspection_request_id' => ['required', 'integer', 'exists:inspection_requests,id'],
+            'car_id' => ['nullable', 'integer'],
             'inspection_date' => ['required', 'date'],
             'general_notes' => ['nullable', 'string', 'max:3000'],
             'items' => ['required', 'array', 'min:1'],
@@ -45,8 +46,8 @@ class StoreInspectionRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'car_id.required' => 'Silakan pilih unit mobil yang akan diinspeksi.',
-            'car_id.exists' => 'Unit mobil yang dipilih tidak terdaftar di sistem.',
+            'inspection_request_id.required' => 'Inspeksi harus dimulai dari tugas yang sudah dibuka dengan kode akses customer.',
+            'inspection_request_id.exists' => 'Tugas inspeksi tidak ditemukan.',
             'inspection_date.required' => 'Tanggal pelaksanaan inspeksi wajib diisi.',
             'items.required' => 'Checklist evaluasi komponen wajib diisi minimal untuk 6 area.',
             'items.*.condition.in' => 'Status kelayakan harus berupa Good, Warning, atau Critical.',

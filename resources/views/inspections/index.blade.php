@@ -9,9 +9,9 @@
                 Komparator Unit
             </a>
             @if (auth()->check() && auth()->user()->role === 'Inspektur Independen')
-                <a href="{{ route('inspections.create') }}"
-                   class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs sm:text-sm shadow-xs transition">
-                    + Mulai Inspeksi Baru
+                <a href="{{ route('inspection-requests.index') }}"
+                   class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs sm:text-sm shadow-xs transition">
+                    Tugas Inspeksi
                 </a>
             @endif
         </div>
@@ -21,8 +21,8 @@
     <div class="bg-white rounded-2xl border border-slate-200 p-4 mb-6 shadow-2xs">
         <form action="{{ route('inspections.index') }}" method="GET" class="flex flex-wrap items-center gap-3">
             <input type="text" name="q" value="{{ $search }}" placeholder="Cari No. Laporan, Merek, Model, atau Nomor Polisi..."
-                   class="grow rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:border-red-600 outline-none">
-            <select name="risk" class="rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:border-red-600 outline-none">
+                   class="grow rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:border-brand-600 outline-none">
+            <select name="risk" class="rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:border-brand-600 outline-none">
                 <option value="">Semua Skor Risiko</option>
                 <option value="Low" @selected($risk === 'Low')>Low Risk (&lt; 5%)</option>
                 <option value="Moderate" @selected($risk === 'Moderate')>Moderate Risk (5% - 15%)</option>
@@ -57,7 +57,7 @@
 
                             @if ($inspection->car)
                                 <h2 class="text-lg font-extrabold text-slate-900">
-                                    <a href="{{ route('inspections.show', $inspection) }}" class="hover:text-red-600 transition">
+                                    <a href="{{ route('inspections.show', $inspection) }}" class="hover:text-brand-600 transition">
                                         {{ $inspection->car->fullName() }} — <span class="font-mono text-base text-slate-600">{{ $inspection->car->license_plate }}</span>
                                     </a>
                                 </h2>
@@ -79,7 +79,7 @@
                     <div class="flex flex-col sm:flex-row lg:flex-col items-start sm:items-center lg:items-end justify-between gap-3 border-t lg:border-t-0 pt-3 lg:pt-0 border-slate-100 shrink-0">
                         <div class="lg:text-right">
                             <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Total Estimasi Perbaikan</span>
-                            <span class="text-xl font-extrabold text-red-600">
+                            <span class="text-xl font-extrabold text-brand-600">
                                 Rp {{ number_format((float) $inspection->total_repair_cost, 0, ',', '.') }}
                             </span>
                             <span class="block text-xs font-semibold text-slate-500">
@@ -89,11 +89,11 @@
 
                         <div class="flex flex-wrap items-center gap-2">
                             <a href="{{ route('inspections.show', $inspection) }}"
-                               class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-red-600 text-white text-xs font-bold transition">
+                               class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-brand-600 text-white text-xs font-bold transition">
                                 Detail Laporan
                             </a>
                             <a href="{{ route('inspections.print', $inspection) }}" target="_blank"
-                               class="px-3 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs font-bold transition">
+                               class="px-3 py-2 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-700 border border-brand-200 text-xs font-bold transition">
                                 Cetak PDF
                             </a>
                                 @if (auth()->user()?->canManageInspection($inspection))
@@ -117,7 +117,7 @@
             <div class="bg-white rounded-2xl border border-slate-200 p-12 text-center text-slate-500">
                 Belum ada laporan inspeksi yang tercatat.
                 @if (auth()->check() && auth()->user()->role === 'Inspektur Independen')
-                    <a href="{{ route('inspections.create') }}" class="text-red-600 font-bold underline ml-1">Mulai Sesi Inspeksi Sekarang</a>
+                    <a href="{{ route('inspections.create') }}" class="text-brand-600 font-bold underline ml-1">Mulai Sesi Inspeksi Sekarang</a>
                 @endif
             </div>
         @endforelse

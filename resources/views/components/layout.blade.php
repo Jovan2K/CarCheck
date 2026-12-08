@@ -21,16 +21,16 @@
         }
     </style>
 </head>
-<body class="min-h-screen bg-slate-50 text-slate-900 flex flex-col selection:bg-red-600 selection:text-white">
+<body class="min-h-screen text-slate-900 flex flex-col selection:bg-brand-600 selection:text-white">
     <!-- Top Accent Bar (Otospector / Automotive Precision Red & Slate Theme) -->
-    <div class="bg-slate-900 text-slate-300 text-xs border-b border-slate-800 no-print">
+    <div class="bg-brand-950/95 text-brand-100 text-xs no-print">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-3">
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-semibold bg-red-600/20 text-red-400 border border-red-500/30">
-                    <span class="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse"></span>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-semibold bg-white/10 text-brand-200 border border-white/15">
+                    <span class="w-1.5 h-1.5 rounded-full bg-brand-300 animate-pulse"></span>
                     CarCheck Precision v1.0
                 </span>
-                <span class="hidden md:inline text-slate-400">Sistem Inspeksi Multi-Komponen, Kalkulasi Skor Risiko & Estimasi Biaya Restorasi Mobil Bekas</span>
+                <span class="hidden md:inline text-brand-200/80">Sistem Inspeksi Multi-Komponen, Kalkulasi Skor Risiko & Estimasi Biaya Restorasi Mobil Bekas</span>
             </div>
             <div class="flex items-center gap-4">
                 @auth
@@ -43,19 +43,19 @@
     </div>
 
     <!-- Main Navigation Header -->
-    <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-xs no-print">
+    <header class="glass-header sticky top-0 z-40 no-print">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-16 gap-4">
                 <!-- Brand Logo -->
                 <a href="{{ route('dashboard') }}" class="flex items-center gap-3 group shrink-0">
-                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-red-600 to-rose-700 flex items-center justify-center text-white shadow-md shadow-red-600/20 group-hover:scale-105 transition">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-500 to-brand-900 flex items-center justify-center text-white shadow-lg shadow-brand-700/30 group-hover:scale-105 transition">
                         <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
                         </svg>
                     </div>
                     <div>
                         <div class="flex items-center gap-1.5">
-                            <span class="text-xl font-extrabold tracking-tight text-slate-900">CAR<span class="text-red-600">CHECK</span></span>
+                            <span class="text-xl font-extrabold tracking-tight text-slate-900">CAR<span class="text-brand-600">CHECK</span></span>
                             <span class="text-[10px] font-bold uppercase tracking-wider bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded">ID</span>
                         </div>
                         <p class="text-[11px] text-slate-500 -mt-0.5">Vehicle Inspection & Risk Engine</p>
@@ -65,33 +65,39 @@
                 <!-- Desktop Navigation Links -->
                 <nav class="hidden md:flex items-center gap-1">
                     <a href="{{ route('dashboard') }}"
-                       class="px-3.5 py-2 rounded-lg text-sm font-semibold transition {{ request()->routeIs('dashboard', 'home') ? 'bg-red-50 text-red-700' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
+                       class="px-4 py-2 rounded-full text-sm font-semibold transition {{ request()->routeIs('dashboard', 'home') ? 'bg-brand-950 text-white shadow-md shadow-brand-900/20' : 'text-slate-600 hover:text-brand-900 hover:bg-white/80' }}">
                         Dashboard
                     </a>
                     <a href="{{ route('cars.index') }}"
-                       class="px-3.5 py-2 rounded-lg text-sm font-semibold transition {{ request()->routeIs('cars.*') ? 'bg-red-50 text-red-700' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
+                       class="px-4 py-2 rounded-full text-sm font-semibold transition {{ request()->routeIs('cars.*') ? 'bg-brand-950 text-white shadow-md shadow-brand-900/20' : 'text-slate-600 hover:text-brand-900 hover:bg-white/80' }}">
                         Data Mobil
                     </a>
                     <a href="{{ route('inspections.index') }}"
-                       class="px-3.5 py-2 rounded-lg text-sm font-semibold transition {{ request()->routeIs('inspections.index', 'inspections.show', 'inspections.edit') ? 'bg-red-50 text-red-700' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
+                       class="px-4 py-2 rounded-full text-sm font-semibold transition {{ request()->routeIs('inspections.index', 'inspections.show', 'inspections.edit') ? 'bg-brand-950 text-white shadow-md shadow-brand-900/20' : 'text-slate-600 hover:text-brand-900 hover:bg-white/80' }}">
                         Laporan Inspeksi
                     </a>
                     <a href="{{ route('compare.index') }}"
-                       class="px-3.5 py-2 rounded-lg text-sm font-semibold transition {{ request()->routeIs('compare.*') ? 'bg-red-50 text-red-700' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
+                       class="px-4 py-2 rounded-full text-sm font-semibold transition {{ request()->routeIs('compare.*') ? 'bg-brand-950 text-white shadow-md shadow-brand-900/20' : 'text-slate-600 hover:text-brand-900 hover:bg-white/80' }}">
                         Komparator Unit
                     </a>
+                                    @auth
+                    <a href="{{ route('inspection-requests.index') }}"
+                       class="px-4 py-2 rounded-full text-sm font-semibold transition {{ request()->routeIs('inspection-requests.*') ? 'bg-brand-950 text-white shadow-md shadow-brand-900/20' : 'text-slate-600 hover:text-brand-900 hover:bg-white/80' }}">
+                        {{ auth()->user()->isInspector() ? 'Tugas Inspeksi' : 'Ajukan Inspeksi' }}
+                    </a>
+                    @endauth
                 </nav>
 
                 <!-- Action CTA & Auth Controls -->
                 <div class="flex items-center gap-2.5">
                     @auth
                         @if (auth()->user()->role === 'Inspektur Independen')
-                            <a href="{{ route('inspections.create') }}"
-                               class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-red-600 text-white hover:bg-red-700 shadow-xs transition">
+                            <a href="{{ route('inspection-requests.index') }}"
+                               class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-brand-600 text-white hover:bg-brand-700 shadow-xs transition">
                                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
                                 </svg>
-                                <span>Mulai Inspeksi</span>
+                                <span>Tugas Inspeksi</span>
                             </a>
                         @elseif (auth()->user()->role === 'Showroom / Dealer')
                             <a href="{{ route('cars.create') }}"
@@ -110,13 +116,13 @@
 
                         <form action="{{ route('logout') }}" method="POST" class="inline">
                             @csrf
-                            <button type="submit" class="px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-red-700 hover:bg-slate-100 border border-slate-200 transition cursor-pointer">
+                            <button type="submit" class="px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-brand-700 hover:bg-slate-100 border border-slate-200 transition cursor-pointer">
                                 Keluar
                             </button>
                         </form>
                     @else
                         <a href="{{ route('inspections.create') }}"
-                           class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-red-600 text-white hover:bg-red-700 shadow-xs transition"
+                           class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-brand-600 text-white hover:bg-brand-700 shadow-xs transition"
                            title="Masuk sebagai Inspektur untuk mulai inspeksi">
                             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
@@ -136,10 +142,13 @@
 
             <!-- Mobile Navigation Bar -->
             <div class="flex md:hidden items-center gap-1 overflow-x-auto py-2 border-t border-slate-100 text-xs font-semibold">
-                <a href="{{ route('dashboard') }}" class="px-3 py-1.5 rounded-md shrink-0 {{ request()->routeIs('dashboard', 'home') ? 'bg-red-50 text-red-700' : 'text-slate-600' }}">Dashboard</a>
-                <a href="{{ route('cars.index') }}" class="px-3 py-1.5 rounded-md shrink-0 {{ request()->routeIs('cars.*') ? 'bg-red-50 text-red-700' : 'text-slate-600' }}">Data Mobil</a>
-                <a href="{{ route('inspections.index') }}" class="px-3 py-1.5 rounded-md shrink-0 {{ request()->routeIs('inspections.*') ? 'bg-red-50 text-red-700' : 'text-slate-600' }}">Laporan Inspeksi</a>
-                <a href="{{ route('compare.index') }}" class="px-3 py-1.5 rounded-md shrink-0 {{ request()->routeIs('compare.*') ? 'bg-red-50 text-red-700' : 'text-slate-600' }}">Komparator</a>
+                <a href="{{ route('dashboard') }}" class="px-3 py-1.5 rounded-full shrink-0 {{ request()->routeIs('dashboard', 'home') ? 'bg-brand-950 text-white' : 'text-slate-600' }}">Dashboard</a>
+                <a href="{{ route('cars.index') }}" class="px-3 py-1.5 rounded-md shrink-0 {{ request()->routeIs('cars.*') ? 'bg-brand-950 text-white' : 'text-slate-600' }}">Data Mobil</a>
+                <a href="{{ route('inspections.index') }}" class="px-3 py-1.5 rounded-md shrink-0 {{ request()->routeIs('inspections.*') ? 'bg-brand-950 text-white' : 'text-slate-600' }}">Laporan Inspeksi</a>
+                <a href="{{ route('compare.index') }}" class="px-3 py-1.5 rounded-md shrink-0 {{ request()->routeIs('compare.*') ? 'bg-brand-950 text-white' : 'text-slate-600' }}">Komparator</a>
+                @auth
+                    <a href="{{ route('inspection-requests.index') }}" class="px-3 py-1.5 rounded-full shrink-0 {{ request()->routeIs('inspection-requests.*') ? 'bg-brand-950 text-white' : 'text-slate-600' }}">{{ auth()->user()->isInspector() ? 'Tugas' : 'Inspeksi' }}</a>
+                @endauth
             </div>
         </div>
     </header>
@@ -160,7 +169,7 @@
         @if (session('error'))
             <div class="mb-4 rounded-xl bg-red-50 border border-red-200 p-4 flex items-start justify-between gap-3 text-red-900 shadow-2xs">
                 <div class="flex items-center gap-2.5 text-sm font-medium">
-                    <svg class="w-5 h-5 text-red-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <svg class="w-5 h-5 text-brand-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
                     </svg>
                     <span>{{ session('error') }}</span>
@@ -180,7 +189,7 @@
         @if ($errors->any())
             <div class="mb-4 rounded-xl bg-red-50 border border-red-200 p-4 text-red-900">
                 <div class="flex items-center gap-2 font-bold text-sm mb-1.5">
-                    <svg class="w-5 h-5 text-red-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <svg class="w-5 h-5 text-brand-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
                     </svg>
                     <span>Terdapat kesalahan pada input formulir:</span>
@@ -200,13 +209,13 @@
     </main>
 
     <!-- Footer -->
-    <footer class="bg-slate-900 text-slate-400 border-t border-slate-800 mt-16 no-print">
+    <footer class="site-footer text-brand-200/80 mt-16 no-print">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
                 <div>
                     <div class="flex items-center gap-2.5 mb-3">
-                        <div class="w-8 h-8 rounded-lg bg-red-600 flex items-center justify-center text-white font-extrabold">C</div>
-                        <span class="text-lg font-extrabold text-white tracking-tight">CAR<span class="text-red-500">CHECK</span></span>
+                        <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-brand-400 to-brand-700 flex items-center justify-center text-white font-extrabold">C</div>
+                        <span class="text-lg font-extrabold text-white tracking-tight">CAR<span class="text-brand-300">CHECK</span></span>
                     </div>
                     <p class="text-xs leading-relaxed text-slate-400">
                         Aplikasi web inspeksi dan evaluasi mobil bekas presisi tinggi. Memfasilitasi pencatatan multi-komponen (6 area utama), penilaian risiko otomatis (Risk Index), dan kalkulasi biaya restorasi secara real-time.
@@ -231,7 +240,7 @@
                     </ul>
                 </div>
             </div>
-            <div class="border-t border-slate-800 mt-8 pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-2">
+            <div class="border-t border-white/10 mt-8 pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-brand-200/60 gap-2">
                 <p>&copy; {{ date('Y') }} CarCheck — Sistem Inspeksi dan Evaluasi Mobil Bekas. Standar Laporan Inspeksi Independen.</p>
                 <p>Dibangun dengan Laravel & Tailwind CSS</p>
             </div>
