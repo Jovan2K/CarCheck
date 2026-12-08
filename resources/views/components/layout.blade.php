@@ -30,7 +30,7 @@
                     <span class="w-1.5 h-1.5 rounded-full bg-brand-300 animate-pulse"></span>
                     CarCheck Precision v1.0
                 </span>
-                <span class="hidden md:inline text-brand-200/80 truncate">Sistem Inspeksi Multi-Komponen, Kalkulasi Skor Risiko & Estimasi Biaya Restorasi Mobil Bekas</span>
+                <span class="hidden lg:inline text-brand-200/80">Sistem Inspeksi Multi-Komponen, Kalkulasi Skor Risiko & Estimasi Biaya Restorasi Mobil Bekas</span>
             </div>
             <div class="flex items-center gap-4 min-w-0 w-full sm:w-auto">
                 @auth
@@ -55,16 +55,16 @@
                     </div>
                     <div>
                         <div class="flex items-center gap-1.5">
-                            <span class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900">CAR<span class="text-brand-600">CHECK</span></span>
-                            <span class="text-[10px] font-bold uppercase tracking-wider bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded">ID</span>
+                            <span class="text-xl font-extrabold tracking-tight text-slate-900">CAR<span class="text-brand-600">CHECK</span></span>
+                            <span class="hidden min-[360px]:inline text-[10px] font-bold uppercase tracking-wider bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded">ID</span>
                         </div>
                         <p class="hidden sm:block text-[11px] text-slate-500 -mt-0.5">Vehicle Inspection & Risk Engine</p>
                     </div>
                 </a>
 
                 <!-- Desktop Navigation Links -->
-                <nav class="hidden md:flex items-center gap-1">
-                    <a href="{{ auth()->check() ? route('dashboard') : route('home') }}"
+                <nav class="hidden lg:flex items-center gap-1">
+                    <a href="{{ route('dashboard') }}"
                        class="px-4 py-2 rounded-full text-sm font-semibold transition {{ request()->routeIs('dashboard', 'home') ? 'bg-brand-950 text-white shadow-md shadow-brand-900/20' : 'text-slate-600 hover:text-brand-900 hover:bg-white/80' }}">
                         @auth Dashboard @else Beranda @endauth
                     </a>
@@ -89,23 +89,23 @@
                 </nav>
 
                 <!-- Action CTA & Auth Controls -->
-                <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+                <div class="flex items-center gap-1.5 sm:gap-2.5">
                     @auth
                         @if (auth()->user()->isInspector())
                             <a href="{{ route('inspection-requests.index') }}"
-                               class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-brand-600 text-white hover:bg-brand-700 shadow-xs transition whitespace-nowrap">
+                               class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-brand-600 text-white hover:bg-brand-700 shadow-xs transition">
                                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
                                 </svg>
                                 <span>Tugas Inspeksi</span>
                             </a>
-                        @elseif (auth()->user()->isDealer())
-                            <a href="{{ route('cars.create') }}"
-                               class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-slate-900 text-white hover:bg-slate-800 shadow-xs transition whitespace-nowrap">
+                        @elseif (auth()->user()->role === 'Showroom / Dealer')
+                            <a href="{{ route('cars.create') }}" aria-label="Tambah Mobil"
+                               class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-slate-900 text-white hover:bg-slate-800 shadow-xs transition">
                                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
                                 </svg>
-                                <span>+ Tambah Mobil</span>
+                                <span class="hidden sm:inline">+ Tambah Mobil</span>
                             </a>
                         @else
                             <a href="{{ route('inspection-requests.create') }}"
@@ -124,7 +124,16 @@
                             </button>
                         </form>
                     @else
-                        <a href="{{ route('login') }}" class="px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 border border-slate-200 transition whitespace-nowrap">
+                        <a href="{{ route('inspections.create') }}"
+                           class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-brand-600 text-white hover:bg-brand-700 shadow-xs transition"
+                           title="Masuk sebagai Inspektur untuk mulai inspeksi" aria-label="Mulai Inspeksi">
+                            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                            </svg>
+                            <span class="hidden sm:inline">Mulai Inspeksi</span>
+                        </a>
+
+                        <a href="{{ route('login') }}" class="px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 border border-slate-200 transition">
                             Masuk
                         </a>
                         <a href="{{ route('register') }}" class="inline-flex px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-lg text-xs sm:text-sm font-semibold bg-brand-600 text-white hover:bg-brand-700 transition whitespace-nowrap">
@@ -135,11 +144,11 @@
             </div>
 
             <!-- Mobile Navigation Bar -->
-            <div class="flex md:hidden items-center gap-1.5 overflow-x-auto no-scrollbar py-2 border-t border-slate-100 text-xs font-semibold">
-                <a href="{{ auth()->check() ? route('dashboard') : route('home') }}" class="px-3 py-1.5 rounded-full shrink-0 whitespace-nowrap {{ request()->routeIs('dashboard', 'home') ? 'bg-brand-950 text-white' : 'text-slate-600' }}">@auth Dashboard @else Beranda @endauth</a>
-                <a href="{{ route('cars.index') }}" class="px-3 py-1.5 rounded-full shrink-0 whitespace-nowrap {{ request()->routeIs('cars.index', 'cars.show', 'cars.edit') ? 'bg-brand-950 text-white' : 'text-slate-600' }}">Data Mobil</a>
-                <a href="{{ route('inspections.index') }}" class="px-3 py-1.5 rounded-full shrink-0 whitespace-nowrap {{ request()->routeIs('inspections.*') ? 'bg-brand-950 text-white' : 'text-slate-600' }}">Laporan Inspeksi</a>
-                <a href="{{ route('compare.index') }}" class="px-3 py-1.5 rounded-full shrink-0 whitespace-nowrap {{ request()->routeIs('compare.*') ? 'bg-brand-950 text-white' : 'text-slate-600' }}">Komparator</a>
+            <div id="mobile-nav" class="flex lg:hidden items-center gap-1 overflow-x-auto py-2 border-t border-slate-100 text-xs font-semibold" style="-webkit-mask-image:linear-gradient(to right,#000 88%,transparent);mask-image:linear-gradient(to right,#000 88%,transparent);scrollbar-width:none">
+                <a href="{{ route('dashboard') }}" class="px-3 py-1.5 rounded-full shrink-0 {{ request()->routeIs('dashboard', 'home') ? 'bg-brand-950 text-white' : 'text-slate-600' }}">Dashboard</a>
+                <a href="{{ route('cars.index') }}" class="px-3 py-1.5 rounded-md shrink-0 {{ request()->routeIs('cars.*') ? 'bg-brand-950 text-white' : 'text-slate-600' }}">Data Mobil</a>
+                <a href="{{ route('inspections.index') }}" class="px-3 py-1.5 rounded-md shrink-0 {{ request()->routeIs('inspections.*') ? 'bg-brand-950 text-white' : 'text-slate-600' }}">Laporan Inspeksi</a>
+                <a href="{{ route('compare.index') }}" class="px-3 py-1.5 rounded-md shrink-0 {{ request()->routeIs('compare.*') ? 'bg-brand-950 text-white' : 'text-slate-600' }}">Komparator</a>
                 @auth
                     @if (auth()->user()->isDealer())
                         <a href="{{ route('cars.create') }}" class="px-3 py-1.5 rounded-full shrink-0 whitespace-nowrap {{ request()->routeIs('cars.create') ? 'bg-brand-950 text-white' : 'bg-slate-900 text-white' }}">+ Mobil</a>
@@ -256,5 +265,18 @@
             </div>
         </div>
     </footer>
+<script>
+    (function () {
+        var nav = document.getElementById('mobile-nav');
+        if (!nav) return;
+        var active = nav.querySelector('.bg-brand-950');
+        if (active) { nav.scrollLeft = Math.max(0, active.offsetLeft - 16); }
+        nav.addEventListener('scroll', function () {
+            var end = nav.scrollLeft + nav.clientWidth >= nav.scrollWidth - 2;
+            var m = end ? 'none' : 'linear-gradient(to right,#000 88%,transparent)';
+            nav.style.webkitMaskImage = m; nav.style.maskImage = m;
+        }, { passive: true });
+    })();
+</script>
 </body>
 </html>
