@@ -19,11 +19,11 @@
                         </svg>
                         <span>1. Tambah Mobil Baru</span>
                     </a>
-                    <a href="{{ route('inspections.create') }}" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-bold text-sm shadow-sm transition">
+                    <a href="{{ route('inspection-requests.index') }}" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-bold text-sm shadow-sm transition">
                         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
                         </svg>
-                        <span>2. Mulai Sesi Inspeksi (6 Area)</span>
+                        <span>2. Permintaan & Tugas Inspeksi</span>
                     </a>
                     <a href="{{ route('compare.index') }}" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-700 font-semibold text-sm transition">
                         <span>3. Bandingkan Unit (Komparator)</span>
@@ -293,8 +293,12 @@
                             </a>
                         @endif
                         @if (auth()->check() && auth()->user()->role === 'Inspektur Independen')
-                            <a href="{{ route('inspections.create', ['car_id' => $car->id]) }}" class="px-3 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold transition">
-                                + Inspeksi
+                            <a href="{{ route('inspection-requests.index') }}" class="px-3 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold transition">
+                                Tugas Inspeksi
+                            </a>
+                        @elseif (auth()->check())
+                            <a href="{{ route('inspection-requests.create', ['car_id' => $car->id]) }}" class="px-3 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold transition">
+                                + Ajukan Inspeksi
                             </a>
                         @endif
                     </div>

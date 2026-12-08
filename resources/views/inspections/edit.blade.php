@@ -18,7 +18,7 @@
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div class="md:col-span-2">
                     <label for="car_id" class="block text-xs font-bold text-slate-700 mb-1">Unit Kendaraan *</label>
-                    <select id="car_id" name="car_id" required
+                    <select id="car_id" name="car_id" required style="pointer-events:none" tabindex="-1" aria-readonly="true"
                             class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold text-slate-900 focus:border-brand-600 outline-none">
                         @foreach ($cars as $car)
                             <option value="{{ $car->id }}" @selected(old('car_id', $inspection->car_id) == $car->id)>

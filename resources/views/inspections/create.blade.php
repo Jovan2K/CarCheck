@@ -21,6 +21,7 @@
     @else
         <form action="{{ route('inspections.store') }}" method="POST" enctype="multipart/form-data" id="inspection-form" class="space-y-6">
             @csrf
+            <input type="hidden" name="inspection_request_id" value="{{ $assignment->id }}">
 
             <!-- Step 3: Session Header & Vehicle Selector -->
             <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-2xs">
@@ -35,8 +36,8 @@
 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                     <div class="md:col-span-2">
-                        <label for="car_id" class="block text-xs font-bold text-slate-700 mb-1">Pilih Unit Kendaraan yang Diinspeksi *</label>
-                        <select id="car_id" name="car_id" required
+                        <label for="car_id" class="block text-xs font-bold text-slate-700 mb-1">Unit Kendaraan (sesuai penugasan) *</label>
+                        <select id="car_id" name="car_id" required style="pointer-events:none" tabindex="-1" aria-readonly="true"
                                 class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold text-slate-900 focus:border-brand-600 outline-none">
                             @foreach ($cars as $car)
                                 <option value="{{ $car->id }}"
@@ -47,7 +48,8 @@
                             @endforeach
                         </select>
                         <p class="text-[11px] text-slate-500 mt-1">
-                            Mobil belum ada di daftar? <a href="{{ route('cars.create') }}" class="text-brand-600 font-bold underline">+ Daftarkan Mobil Baru</a>
+                            Lokasi: {{ $assignment->address }}, {{ $assignment->city }} &middot; Customer: {{ $assignment->requester?->name }}.
+                            Mobil dikunci sesuai tugas dan tidak dapat diganti.
                         </p>
                     </div>
 

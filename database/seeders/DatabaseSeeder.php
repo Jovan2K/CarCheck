@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Models\Car;
 use App\Models\Inspection;
 use App\Models\InspectionItem;
+use App\Models\InspectionRequest;
 use App\Models\User;
 use App\Services\InspectionRiskCalculator;
 use Illuminate\Database\Seeder;
@@ -25,6 +26,7 @@ class DatabaseSeeder extends Seeder
             [
                 'name' => 'Budi Santoso',
                 'phone' => '081234567890',
+                'city' => 'Jakarta',
                 'role' => 'Inspektur Independen',
                 'password' => Hash::make('password'),
             ]
@@ -35,6 +37,7 @@ class DatabaseSeeder extends Seeder
             [
                 'name' => 'Deni Kurniawan',
                 'phone' => '081234567891',
+                'city' => 'Bandung',
                 'role' => 'Inspektur Independen',
                 'password' => Hash::make('password'),
             ]
@@ -45,6 +48,7 @@ class DatabaseSeeder extends Seeder
             [
                 'name' => 'Siti Rahmawati',
                 'phone' => '081234567892',
+                'city' => 'Bandung',
                 'role' => 'Calon Pembeli',
                 'password' => Hash::make('password'),
             ]
@@ -55,6 +59,7 @@ class DatabaseSeeder extends Seeder
             [
                 'name' => 'Mitra Mobil Showroom',
                 'phone' => '081234567893',
+                'city' => 'Jakarta',
                 'role' => 'Showroom / Dealer',
                 'password' => Hash::make('password'),
             ]
@@ -315,6 +320,32 @@ class DatabaseSeeder extends Seeder
             ],
         ]);
         $calculator->recalculate($inspPajero);
+
+        // 5. Contoh Permintaan Inspeksi berbasis lokasi (kode akses tetap agar mudah dicoba).
+        //    Pajero di Bandung -> terlihat oleh Deni (Bandung). Civic di Jakarta -> terlihat oleh Budi (Jakarta).
+        InspectionRequest::updateOrCreate(
+            ['car_id' => $pajero->id, 'requester_id' => $buyer->id, 'city' => 'Bandung'],
+            [
+                'address' => 'Jl. Braga No. 12, Sumur Bandung',
+                'scheduled_date' => now()->addDay()->toDateString(),
+                'notes' => 'Mobil ada di showroom rekanan, mohon datang sebelum jam 4 sore.',
+                'status' => InspectionRequest::STATUS_PENDING,
+                'access_code' => '482916',
+                'failed_attempts' => 0,
+            ]
+        );
+
+        InspectionRequest::updateOrCreate(
+            ['car_id' => $civic->id, 'requester_id' => $showroom->id, 'city' => 'Jakarta'],
+            [
+                'address' => 'Jl. TB Simatupang No. 8, Cilandak',
+                'scheduled_date' => now()->addDays(2)->toDateString(),
+                'notes' => null,
+                'status' => InspectionRequest::STATUS_PENDING,
+                'access_code' => '135790',
+                'failed_attempts' => 0,
+            ]
+        );
     }
 
     /**

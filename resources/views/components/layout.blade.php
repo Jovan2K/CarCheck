@@ -80,18 +80,24 @@
                        class="px-4 py-2 rounded-full text-sm font-semibold transition {{ request()->routeIs('compare.*') ? 'bg-brand-950 text-white shadow-md shadow-brand-900/20' : 'text-slate-600 hover:text-brand-900 hover:bg-white/80' }}">
                         Komparator Unit
                     </a>
+                                    @auth
+                    <a href="{{ route('inspection-requests.index') }}"
+                       class="px-4 py-2 rounded-full text-sm font-semibold transition {{ request()->routeIs('inspection-requests.*') ? 'bg-brand-950 text-white shadow-md shadow-brand-900/20' : 'text-slate-600 hover:text-brand-900 hover:bg-white/80' }}">
+                        {{ auth()->user()->isInspector() ? 'Tugas Inspeksi' : 'Ajukan Inspeksi' }}
+                    </a>
+                    @endauth
                 </nav>
 
                 <!-- Action CTA & Auth Controls -->
                 <div class="flex items-center gap-2.5">
                     @auth
                         @if (auth()->user()->role === 'Inspektur Independen')
-                            <a href="{{ route('inspections.create') }}"
+                            <a href="{{ route('inspection-requests.index') }}"
                                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-brand-600 text-white hover:bg-brand-700 shadow-xs transition">
                                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
                                 </svg>
-                                <span>Mulai Inspeksi</span>
+                                <span>Tugas Inspeksi</span>
                             </a>
                         @elseif (auth()->user()->role === 'Showroom / Dealer')
                             <a href="{{ route('cars.create') }}"
@@ -140,6 +146,9 @@
                 <a href="{{ route('cars.index') }}" class="px-3 py-1.5 rounded-md shrink-0 {{ request()->routeIs('cars.*') ? 'bg-brand-950 text-white' : 'text-slate-600' }}">Data Mobil</a>
                 <a href="{{ route('inspections.index') }}" class="px-3 py-1.5 rounded-md shrink-0 {{ request()->routeIs('inspections.*') ? 'bg-brand-950 text-white' : 'text-slate-600' }}">Laporan Inspeksi</a>
                 <a href="{{ route('compare.index') }}" class="px-3 py-1.5 rounded-md shrink-0 {{ request()->routeIs('compare.*') ? 'bg-brand-950 text-white' : 'text-slate-600' }}">Komparator</a>
+                @auth
+                    <a href="{{ route('inspection-requests.index') }}" class="px-3 py-1.5 rounded-full shrink-0 {{ request()->routeIs('inspection-requests.*') ? 'bg-brand-950 text-white' : 'text-slate-600' }}">{{ auth()->user()->isInspector() ? 'Tugas' : 'Inspeksi' }}</a>
+                @endauth
             </div>
         </div>
     </header>

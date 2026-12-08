@@ -11,9 +11,14 @@
 
         <div class="flex flex-wrap items-center gap-2.5">
             @if (auth()->user()?->isInspector())
-                <a href="{{ route('inspections.create', ['car_id' => $car->id]) }}"
+                <a href="{{ route('inspection-requests.index') }}"
                    class="px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-bold shadow-xs transition">
-                    + Mulai Sesi Inspeksi Baru
+                    Tugas Inspeksi Saya
+                </a>
+            @elseif (auth()->check())
+                <a href="{{ route('inspection-requests.create', ['car_id' => $car->id]) }}"
+                   class="px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-bold shadow-xs transition">
+                    + Ajukan Inspeksi
                 </a>
             @endif
             @if (auth()->user()?->canManageCar($car))
@@ -24,7 +29,7 @@
                 <form action="{{ route('cars.destroy', $car) }}" method="POST" onsubmit="return confirm('Hapus kendaraan ini beserta seluruh riwayat inspeksinya?');">
                     @csrf
                     @method('DELETE')
-                    <button type="submit" class="px-3.5 py-2.5 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-700 border border-brand-200 text-xs sm:text-sm font-bold transition cursor-pointer">
+                    <button type="submit" class="px-3.5 py-2.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs sm:text-sm font-bold transition cursor-pointer">
                         Hapus
                     </button>
                 </form>

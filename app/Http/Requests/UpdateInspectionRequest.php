@@ -13,4 +13,14 @@ class UpdateInspectionRequest extends StoreInspectionRequest
     {
         return (bool) $this->user()?->canManageInspection($this->route('inspection'));
     }
+
+    /**
+     * Revisi tidak memakai kode akses: mobil & penugasan sudah ditetapkan saat inspeksi dibuat.
+     *
+     * @return array<string, mixed>
+     */
+    public function rules(): array
+    {
+        return collect(parent::rules())->except('inspection_request_id')->all();
+    }
 }

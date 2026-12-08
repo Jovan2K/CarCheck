@@ -28,6 +28,18 @@
                 </div>
 
                 <div>
+                    <label for="city" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Kota Domisili</label>
+                    <input type="text" id="city" name="city" value="{{ old('city') }}" placeholder="Contoh: Bandung" list="city-options"
+                           class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20 outline-none">
+                    <datalist id="city-options">
+                        @foreach (\App\Models\InspectionRequest::CITY_SUGGESTIONS as $cityOption)
+                            <option value="{{ $cityOption }}"></option>
+                        @endforeach
+                    </datalist>
+                    <p class="text-[11px] text-slate-500 mt-1">Dipakai sebagai lokasi awal saat mengajukan inspeksi.</p>
+                </div>
+
+                <div>
                     <label for="role" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Peran Pengguna (Target PRD)</label>
                     <select id="role" name="role" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20 outline-none">
                         <option value="Calon Pembeli" @selected(old('role') === 'Calon Pembeli')>End-Buyer (Calon Pembeli Pribadi)</option>

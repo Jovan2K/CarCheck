@@ -4,9 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreInspectionRequest;
 use App\Http\Requests\UpdateInspectionRequest;
-use App\Models\Car;
 use App\Models\Inspection;
 use App\Models\InspectionItem;
+use App\Models\InspectionRequest;
 use App\Services\InspectionRiskCalculator;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -54,18 +54,26 @@ class InspectionController extends Controller
 
     /**
      * Show the 6-Area Multi-Component Inspection Checklist Form (Langkah 3 & 4).
+     * Hanya bisa dibuka lewat tugas yang sudah diverifikasi dengan kode akses customer.
      */
-    public function create(Request $request): View
+    public function create(Request $request): View|RedirectResponse
     {
-        $cars = Car::orderBy('brand')->orderBy('model')->get();
-        $selectedCarId = $request->integer('car_id') ?: $cars->first()?->id;
-        $selectedCar = $cars->firstWhere('id', $selectedCarId);
+        $assignment = $this->resolveReadyAssignment($request->integer('inspection_request') ?: null);
+
+        if (! $assignment) {
+            return redirect()->route('inspection-requests.index')
+                ->with('info', 'Inspeksi hanya dapat dimulai dari tugas yang ditugaskan kepada Anda. Ambil tugas di kota Anda, lalu masukkan kode akses dari customer.');
+        }
+
+        $assignment->load('car');
+        $cars = collect([$assignment->car]);
         $checklist = InspectionRiskCalculator::defaultChecklist();
 
         return view('inspections.create', [
             'cars' => $cars,
-            'selectedCar' => $selectedCar,
-            'selectedCarId' => $selectedCarId,
+            'selectedCar' => $assignment->car,
+            'selectedCarId' => $assignment->car_id,
+            'assignment' => $assignment,
             'checklist' => $checklist,
         ]);
     }
@@ -78,9 +86,18 @@ class InspectionController extends Controller
         $validated = $request->validated();
         $inspectorId = (int) Auth::id();
 
-        $inspection = DB::transaction(function () use ($request, $validated, $inspectorId, $calculator): Inspection {
+        $assignment = $this->resolveReadyAssignment((int) $validated['inspection_request_id']);
+
+        abort_unless(
+            $assignment,
+            403,
+            'Anda hanya dapat membuat inspeksi dari tugas yang ditugaskan kepada Anda dan sudah dibuka dengan kode akses customer.'
+        );
+
+        $inspection = DB::transaction(function () use ($request, $validated, $inspectorId, $calculator, $assignment): Inspection {
             $inspection = Inspection::create([
-                'car_id' => $validated['car_id'],
+                // Mobil selalu mengikuti penugasan, bukan input form.
+                'car_id' => $assignment->car_id,
                 'inspector_id' => $inspectorId,
                 'inspection_date' => $validated['inspection_date'],
                 'status' => 'In Progress',
@@ -110,6 +127,11 @@ class InspectionController extends Controller
                 ]);
             }
 
+            $assignment->update([
+                'status' => InspectionRequest::STATUS_COMPLETED,
+                'inspection_id' => $inspection->id,
+            ]);
+
             return $calculator->recalculate($inspection);
         });
 
@@ -138,7 +160,8 @@ class InspectionController extends Controller
     {
         $this->ensureInspectionOwner($inspection);
         $inspection->load(['car', 'items']);
-        $cars = Car::orderBy('brand')->orderBy('model')->get();
+        // Mobil tidak bisa diganti: revisi hanya untuk mobil yang ditugaskan.
+        $cars = collect([$inspection->car]);
         $checklist = InspectionRiskCalculator::defaultChecklist();
 
         return view('inspections.edit', [
@@ -160,7 +183,6 @@ class InspectionController extends Controller
 
         DB::transaction(function () use ($request, $validated, $inspection, $existingPhotos, $calculator): void {
             $inspection->update([
-                'car_id' => $validated['car_id'],
                 'inspection_date' => $validated['inspection_date'],
                 'general_notes' => $validated['general_notes'] ?? null,
             ]);
@@ -223,6 +245,25 @@ class InspectionController extends Controller
     }
 
     /**
+     * Cari tugas milik inspektur yang login yang kode aksesnya sudah terverifikasi
+     * dan belum dipakai membuat inspeksi. Jika id tidak diberikan, pakai tugas aktif terbaru.
+     */
+    private function resolveReadyAssignment(?int $requestId): ?InspectionRequest
+    {
+        $query = InspectionRequest::query()
+            ->where('inspector_id', Auth::id())
+            ->where('status', InspectionRequest::STATUS_IN_PROGRESS)
+            ->whereNotNull('verified_at')
+            ->whereNull('inspection_id');
+
+        if ($requestId !== null) {
+            $query->whereKey($requestId);
+        }
+
+        return $query->latest('verified_at')->first();
+    }
+
+    /**
      * Tolak akses (403) jika inspektur yang login bukan pembuat inspeksi ini.
      */
     private function ensureInspectionOwner(Inspection $inspection): void
@@ -233,5 +274,4 @@ class InspectionController extends Controller
             'Anda hanya dapat merevisi atau menghapus inspeksi yang Anda buat sendiri.'
         );
     }
-
 }

@@ -9,9 +9,9 @@
                 Komparator Unit
             </a>
             @if (auth()->check() && auth()->user()->role === 'Inspektur Independen')
-                <a href="{{ route('inspections.create') }}"
+                <a href="{{ route('inspection-requests.index') }}"
                    class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs sm:text-sm shadow-xs transition">
-                    + Mulai Inspeksi Baru
+                    Tugas Inspeksi
                 </a>
             @endif
         </div>
@@ -104,7 +104,7 @@
                                 <form action="{{ route('inspections.destroy', $inspection) }}" method="POST" onsubmit="return confirm('Hapus sesi laporan inspeksi ini?');">
                                     @csrf
                                     @method('DELETE')
-                                    <button type="submit" class="px-3 py-2 rounded-xl border border-slate-200 hover:border-brand-300 hover:text-brand-600 text-slate-500 text-xs font-bold transition cursor-pointer">
+                                    <button type="submit" class="px-3 py-2 rounded-xl border border-slate-200 hover:border-red-300 hover:text-red-600 text-slate-500 text-xs font-bold transition cursor-pointer">
                                         Hapus
                                     </button>
                                 </form>

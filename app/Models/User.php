@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
-#[Fillable(['name', 'email', 'phone', 'role', 'password'])]
+#[Fillable(['name', 'email', 'phone', 'city', 'role', 'password'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
@@ -51,6 +51,26 @@ class User extends Authenticatable
     }
 
     /**
+     * Permintaan inspeksi yang diajukan user ini (sebagai customer / showroom).
+     *
+     * @return HasMany<InspectionRequest, $this>
+     */
+    public function inspectionRequests(): HasMany
+    {
+        return $this->hasMany(InspectionRequest::class, 'requester_id');
+    }
+
+    /**
+     * Tugas inspeksi yang ditugaskan kepada user ini (sebagai inspektur).
+     *
+     * @return HasMany<InspectionRequest, $this>
+     */
+    public function assignedInspectionRequests(): HasMany
+    {
+        return $this->hasMany(InspectionRequest::class, 'inspector_id');
+    }
+
+    /**
      * Check if user is an Independent Inspector.
      */
     public function isInspector(): bool
@@ -74,7 +94,7 @@ class User extends Authenticatable
         return $this->role === 'Showroom / Dealer';
     }
 
-        /**
+    /**
      * Hanya pemilik (yang mendaftarkan) mobil yang boleh mengedit / menghapus mobil tersebut.
      */
     public function canManageCar(Car $car): bool
