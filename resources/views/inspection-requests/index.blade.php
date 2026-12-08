@@ -36,7 +36,7 @@
             </h2>
 
             @forelse ($available as $item)
-                <div class="bg-white rounded-2xl border border-slate-200 p-5 mb-3 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 mb-3 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
                     <div class="min-w-0">
                         <p class="font-extrabold text-slate-900">{{ $item->car->fullName() }}
                             <span class="font-mono text-xs text-slate-500">[{{ $item->car->license_plate }}]</span>
@@ -65,7 +65,7 @@
             <h2 class="text-sm font-extrabold uppercase tracking-wider text-slate-900 mb-3">Tugas Saya</h2>
 
             @forelse ($assigned as $item)
-                <div class="bg-white rounded-2xl border border-slate-200 p-5 mb-3 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 mb-3 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
                     <div class="min-w-0">
                         <div class="flex flex-wrap items-center gap-2">
                             <p class="font-extrabold text-slate-900">{{ $item->car->fullName() }}</p>
@@ -76,7 +76,7 @@
                             Jadwal {{ $item->scheduled_date->translatedFormat('d M Y') }} &middot; Customer: {{ $item->requester->name }}
                         </p>
                     </div>
-                    <div class="flex items-center gap-2 shrink-0">
+                    <div class="flex flex-wrap items-center gap-2 shrink-0">
                         @if ($item->isReadyForInspection())
                             <a href="{{ route('inspections.create', ['inspection_request' => $item->id]) }}"
                                class="px-4 py-2 rounded-xl bg-brand-600 text-white text-sm font-bold">Lanjutkan Inspeksi</a>
@@ -99,7 +99,7 @@
         </section>
     @else
         @forelse ($requests as $item)
-            <div class="bg-white rounded-2xl border border-slate-200 p-5 mb-3 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 mb-3 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
                 <div class="min-w-0">
                     <div class="flex flex-wrap items-center gap-2">
                         <p class="font-extrabold text-slate-900">{{ $item->car->fullName() }}</p>
@@ -111,7 +111,7 @@
                         @if ($item->inspector) &middot; Inspektur: {{ $item->inspector->name }} @endif
                     </p>
                 </div>
-                <div class="flex items-center gap-2 shrink-0">
+                <div class="flex flex-wrap items-center gap-2 shrink-0">
                     @if ($item->inspection)
                         <a href="{{ route('inspections.show', $item->inspection) }}" class="px-4 py-2 rounded-xl bg-brand-600 text-white text-sm font-bold">Lihat Laporan</a>
                     @endif

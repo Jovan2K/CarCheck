@@ -38,10 +38,10 @@
     </div>
 
     <!-- Vehicle Identity Matrix -->
-    <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-2xs mb-8">
+    <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-2xs mb-8">
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-center">
             <!-- Photo / Visual Placeholder -->
-            <div class="rounded-2xl bg-slate-900 text-white p-6 flex flex-col justify-between min-h-52 relative overflow-hidden">
+            <div class="rounded-2xl bg-slate-900 text-white p-4 sm:p-6 flex flex-col justify-between min-h-48 sm:min-h-52 relative overflow-hidden">
                 <x-car-image :car="$car" :label="false" class="absolute inset-0 w-full h-full {{ $car->photo_url ? 'opacity-55' : 'opacity-70' }}" />
                 <div class="relative z-10 flex items-center justify-between">
                     <span class="px-3 py-1 rounded-lg bg-white text-slate-900 font-mono font-extrabold text-sm shadow">
@@ -61,50 +61,50 @@
             </div>
 
             <!-- Technical Specs Column 1 -->
-            <div class="space-y-2.5 text-sm border-t lg:border-t-0 lg:border-l border-slate-200 pt-4 lg:pt-0 lg:pl-6">
-                <div class="flex justify-between py-1 border-b border-slate-100">
-                    <span class="text-slate-500">Transmisi</span>
-                    <span class="font-bold text-slate-900">{{ $car->transmission }}</span>
+            <div class="space-y-2.5 text-xs sm:text-sm border-t lg:border-t-0 lg:border-l border-slate-200 pt-4 lg:pt-0 lg:pl-6">
+                <div class="flex justify-between gap-3 py-1 border-b border-slate-100">
+                    <span class="text-slate-500 shrink-0">Transmisi</span>
+                    <span class="font-bold text-slate-900 text-right break-words">{{ $car->transmission }}</span>
                 </div>
-                <div class="flex justify-between py-1 border-b border-slate-100">
-                    <span class="text-slate-500">Jarak Tempuh (Odometer)</span>
-                    <span class="font-bold text-slate-900">{{ number_format($car->mileage, 0, ',', '.') }} km</span>
+                <div class="flex justify-between gap-3 py-1 border-b border-slate-100">
+                    <span class="text-slate-500 shrink-0">Jarak Tempuh (Odometer)</span>
+                    <span class="font-bold text-slate-900 text-right break-words">{{ number_format($car->mileage, 0, ',', '.') }} km</span>
                 </div>
-                <div class="flex justify-between py-1 border-b border-slate-100">
-                    <span class="text-slate-500">Tipe Body / Isi Silinder</span>
-                    <span class="font-semibold text-slate-800">{{ $car->body_type ?? '-' }} / {{ $car->engine_capacity ?? '-' }}</span>
+                <div class="flex justify-between gap-3 py-1 border-b border-slate-100">
+                    <span class="text-slate-500 shrink-0">Tipe Body / Isi Silinder</span>
+                    <span class="font-semibold text-slate-800 text-right break-words">{{ $car->body_type ?? '-' }} / {{ $car->engine_capacity ?? '-' }}</span>
                 </div>
-                <div class="flex justify-between py-1 border-b border-slate-100">
-                    <span class="text-slate-500">Warna & Bahan Bakar</span>
-                    <span class="font-semibold text-slate-800">{{ $car->color ?? '-' }} ({{ $car->fuel_type ?? 'Bensin' }})</span>
+                <div class="flex justify-between gap-3 py-1 border-b border-slate-100">
+                    <span class="text-slate-500 shrink-0">Warna & Bahan Bakar</span>
+                    <span class="font-semibold text-slate-800 text-right break-words">{{ $car->color ?? '-' }} ({{ $car->fuel_type ?? 'Bensin' }})</span>
                 </div>
-                <div class="flex justify-between py-1">
-                    <span class="text-slate-500">Didaftarkan Oleh</span>
-                    <span class="font-semibold text-slate-800">{{ $car->user?->name ?? '-' }}</span>
+                <div class="flex justify-between gap-3 py-1">
+                    <span class="text-slate-500 shrink-0">Didaftarkan Oleh</span>
+                    <span class="font-semibold text-slate-800 text-right break-words">{{ $car->user?->name ?? '-' }}</span>
                 </div>
             </div>
 
             <!-- Technical Specs Column 2 -->
-            <div class="space-y-2.5 text-sm border-t lg:border-t-0 lg:border-l border-slate-200 pt-4 lg:pt-0 lg:pl-6">
-                <div class="flex justify-between py-1 border-b border-slate-100">
-                    <span class="text-slate-500">No. Rangka (VIN)</span>
-                    <span class="font-mono font-bold text-slate-800 text-xs">{{ $car->vin_number ?? '-' }}</span>
+            <div class="space-y-2.5 text-xs sm:text-sm border-t lg:border-t-0 lg:border-l border-slate-200 pt-4 lg:pt-0 lg:pl-6">
+                <div class="flex justify-between gap-3 py-1 border-b border-slate-100">
+                    <span class="text-slate-500 shrink-0">No. Rangka (VIN)</span>
+                    <span class="font-mono font-bold text-slate-800 text-xs text-right break-all">{{ $car->vin_number ?? '-' }}</span>
                 </div>
-                <div class="flex justify-between py-1 border-b border-slate-100">
-                    <span class="text-slate-500">No. Mesin</span>
-                    <span class="font-mono font-bold text-slate-800 text-xs">{{ $car->engine_number ?? '-' }}</span>
+                <div class="flex justify-between gap-3 py-1 border-b border-slate-100">
+                    <span class="text-slate-500 shrink-0">No. Mesin</span>
+                    <span class="font-mono font-bold text-slate-800 text-xs text-right break-all">{{ $car->engine_number ?? '-' }}</span>
                 </div>
-                <div class="flex justify-between py-1 border-b border-slate-100">
-                    <span class="text-slate-500">Kepemilikan</span>
-                    <span class="font-semibold text-slate-800">{{ $car->ownership_type ?? 'Pribadi' }}</span>
+                <div class="flex justify-between gap-3 py-1 border-b border-slate-100">
+                    <span class="text-slate-500 shrink-0">Kepemilikan</span>
+                    <span class="font-semibold text-slate-800 text-right break-words">{{ $car->ownership_type ?? 'Pribadi' }}</span>
                 </div>
-                <div class="flex justify-between py-1 border-b border-slate-100">
-                    <span class="text-slate-500">Masa Berlaku Pajak</span>
-                    <span class="font-semibold text-slate-800">{{ $car->tax_expiry_date?->format('d M Y') ?? '-' }}</span>
+                <div class="flex justify-between gap-3 py-1 border-b border-slate-100">
+                    <span class="text-slate-500 shrink-0">Masa Berlaku Pajak</span>
+                    <span class="font-semibold text-slate-800 text-right break-words">{{ $car->tax_expiry_date?->format('d M Y') ?? '-' }}</span>
                 </div>
-                <div class="flex justify-between py-1">
-                    <span class="text-slate-500">Kelengkapan Dokumen</span>
-                    <span class="font-semibold text-emerald-700 text-xs">{{ $car->document_status ?? 'Lengkap' }}</span>
+                <div class="flex justify-between gap-3 py-1">
+                    <span class="text-slate-500 shrink-0">Kelengkapan Dokumen</span>
+                    <span class="font-semibold text-emerald-700 text-xs text-right break-words">{{ $car->document_status ?? 'Lengkap' }}</span>
                 </div>
             </div>
         </div>
@@ -112,7 +112,7 @@
 
     <!-- Inspection Sessions History for this Vehicle (Cardinality 1:N) -->
     <div class="bg-white rounded-2xl border border-slate-200 shadow-2xs overflow-hidden">
-        <div class="p-5 sm:p-6 border-b border-slate-200 flex items-center justify-between">
+        <div class="p-4 sm:p-6 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
             <div>
                 <h2 class="text-lg font-extrabold text-slate-900">Riwayat Sesi Inspeksi Kendaraan Ini ({{ $car->inspections->count() }})</h2>
                 <p class="text-xs text-slate-500">Relasi 1:N — Satu mobil dapat memiliki satu atau lebih riwayat inspeksi berkala</p>

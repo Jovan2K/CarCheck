@@ -7,7 +7,7 @@
             <x-request-status-badge :request="$inspectionRequest" class="text-xs" />
         </div>
 
-        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-2xs mb-6">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-2xs mb-6">
             <dl class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 text-sm">
                 <div><dt class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Plat Nomor</dt><dd class="font-mono font-bold text-slate-900">{{ $inspectionRequest->car->license_plate }}</dd></div>
                 <div><dt class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Jadwal</dt><dd class="font-bold text-slate-900">{{ $inspectionRequest->scheduled_date->translatedFormat('d F Y') }}</dd></div>
@@ -22,9 +22,9 @@
 
         {{-- Customer: kode akses --}}
         @if ($isRequester && $inspectionRequest->canBeCancelled())
-            <div class="rounded-2xl bg-gradient-to-br from-brand-900 to-brand-700 text-white p-6 shadow-lg mb-6">
+            <div class="rounded-2xl bg-gradient-to-br from-brand-900 to-brand-700 text-white p-4 sm:p-6 shadow-lg mb-6">
                 <p class="text-[11px] font-bold uppercase tracking-widest text-brand-200">Kode Akses Inspeksi</p>
-                <p class="text-4xl sm:text-5xl font-mono font-extrabold tracking-[0.35em] mt-2">{{ $inspectionRequest->access_code }}</p>
+                <p class="text-3xl sm:text-5xl font-mono font-extrabold tracking-[0.22em] sm:tracking-[0.35em] mt-2">{{ $inspectionRequest->access_code }}</p>
                 <p class="text-xs text-brand-100 mt-3">
                     Berikan kode ini kepada inspektur <strong>hanya setelah ia tiba di lokasi</strong>. Tanpa kode ini, inspektur tidak dapat membuka formulir inspeksi.
                 </p>
@@ -48,7 +48,7 @@
 
         {{-- Inspektur: masukkan kode akses --}}
         @if ($isAssignedInspector && $inspectionRequest->isAccepted())
-            <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-2xs mb-6">
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-2xs mb-6">
                 <h2 class="text-sm font-extrabold uppercase tracking-wider text-slate-900">Buka Sesi Inspeksi</h2>
                 <p class="text-xs text-slate-500 mt-1 mb-4">
                     Setelah tiba di lokasi, minta kode akses 6 digit dari customer. Kode yang benar membuktikan Anda bertemu customer dan membuka formulir inspeksi.
@@ -57,7 +57,7 @@
                     @csrf
                     <input type="text" name="access_code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="off" required placeholder="000000"
                            @disabled($inspectionRequest->isCodeLocked())
-                           class="flex-1 rounded-xl border border-slate-300 px-4 py-3 text-center font-mono text-2xl tracking-[0.4em] outline-none">
+                           class="w-full flex-1 rounded-xl border border-slate-300 px-4 py-3 text-center font-mono text-xl sm:text-2xl tracking-[0.28em] sm:tracking-[0.4em] outline-none">
                     <button type="submit" @disabled($inspectionRequest->isCodeLocked())
                             class="px-6 py-3 rounded-xl bg-brand-600 text-white font-bold text-sm cursor-pointer">Verifikasi Kode</button>
                 </form>

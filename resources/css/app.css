@@ -39,6 +39,11 @@
 }
 
 /* ---------- Latar: gradasi biru-putih lembut ---------- */
+html,
+body {
+    overflow-x: clip;
+}
+
 body {
     background-color: #eef3fb;
     background-image:
@@ -47,6 +52,15 @@ body {
         linear-gradient(180deg, #f3f7fd 0%, #eaf1fb 55%, #f4f8fe 100%);
     background-attachment: fixed;
     -webkit-font-smoothing: antialiased;
+}
+
+.no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
 }
 
 /* ---------- Kartu: putih kaca, sudut membulat, bayangan lembut ---------- */
@@ -121,6 +135,17 @@ header a.bg-slate-900:hover {
         linear-gradient(180deg, var(--color-brand-900), var(--color-brand-950));
     border-top-left-radius: 2rem;
     border-top-right-radius: 2rem;
+}
+
+@media (max-width: 767px) {
+    body {
+        background-attachment: scroll;
+    }
+
+    .site-footer {
+        border-top-left-radius: 1.25rem;
+        border-top-right-radius: 1.25rem;
+    }
 }
 
 @media print {

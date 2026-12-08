@@ -17,24 +17,26 @@
 
     <!-- Search & Filter -->
     <div class="bg-white rounded-2xl border border-slate-200 p-4 mb-6 shadow-2xs">
-        <form action="{{ route('cars.index') }}" method="GET" class="flex flex-wrap items-center gap-3">
+        <form action="{{ route('cars.index') }}" method="GET" class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3">
             <input type="text" name="q" value="{{ $search }}" placeholder="Cari Merek, Model, Nomor Polisi, atau No. Rangka..."
-                   class="grow rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:border-brand-600 outline-none">
-            <select name="transmission" class="rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:border-brand-600 outline-none">
+                   class="w-full sm:flex-1 rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:border-brand-600 outline-none">
+            <select name="transmission" class="w-full sm:w-auto rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:border-brand-600 outline-none">
                 <option value="">Semua Transmisi</option>
                 <option value="Automatic" @selected($transmission === 'Automatic')>Automatic (AT)</option>
                 <option value="CVT" @selected($transmission === 'CVT')>CVT</option>
                 <option value="Manual" @selected($transmission === 'Manual')>Manual (MT)</option>
                 <option value="DCT" @selected($transmission === 'DCT')>DCT</option>
             </select>
-            <button type="submit" class="px-5 py-2 rounded-xl bg-slate-900 text-white text-sm font-bold hover:bg-slate-800 transition cursor-pointer">
-                Cari
-            </button>
-            @if ($search !== '' || $transmission)
-                <a href="{{ route('cars.index') }}" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-sm font-semibold hover:bg-slate-200">
-                    Reset
-                </a>
-            @endif
+            <div class="flex items-center gap-2">
+                <button type="submit" class="flex-1 sm:flex-none px-5 py-2 rounded-xl bg-slate-900 text-white text-sm font-bold hover:bg-slate-800 transition cursor-pointer">
+                    Cari
+                </button>
+                @if ($search !== '' || $transmission)
+                    <a href="{{ route('cars.index') }}" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-sm font-semibold hover:bg-slate-200 text-center">
+                        Reset
+                    </a>
+                @endif
+            </div>
         </form>
     </div>
 
@@ -105,7 +107,7 @@
                     </div>
                 </div>
 
-                <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-100 flex items-center justify-between gap-2">
+                <div class="px-4 sm:px-5 py-3.5 bg-slate-50 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
                     <div class="flex items-center gap-2">
                         <a href="{{ route('cars.show', $car) }}" class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-bold text-slate-700 hover:bg-slate-100 transition">
                             Detail

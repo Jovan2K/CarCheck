@@ -24,19 +24,19 @@
 <body class="min-h-screen text-slate-900 flex flex-col selection:bg-brand-600 selection:text-white">
     <!-- Top Accent Bar (Otospector / Automotive Precision Red & Slate Theme) -->
     <div class="bg-brand-950/95 text-brand-100 text-xs no-print">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-3">
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-semibold bg-white/10 text-brand-200 border border-white/15">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2 flex items-center justify-between gap-2">
+            <div class="hidden sm:flex items-center gap-3 min-w-0">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-semibold bg-white/10 text-brand-200 border border-white/15 shrink-0">
                     <span class="w-1.5 h-1.5 rounded-full bg-brand-300 animate-pulse"></span>
                     CarCheck Precision v1.0
                 </span>
-                <span class="hidden md:inline text-brand-200/80">Sistem Inspeksi Multi-Komponen, Kalkulasi Skor Risiko & Estimasi Biaya Restorasi Mobil Bekas</span>
+                <span class="hidden md:inline text-brand-200/80 truncate">Sistem Inspeksi Multi-Komponen, Kalkulasi Skor Risiko & Estimasi Biaya Restorasi Mobil Bekas</span>
             </div>
-            <div class="flex items-center gap-4">
+            <div class="flex items-center gap-4 min-w-0 w-full sm:w-auto">
                 @auth
-                    <span class="text-emerald-400 font-medium">● Sesi Aktif: {{ auth()->user()->name }} ({{ auth()->user()->role ?? 'Pengguna' }})</span>
+                    <span class="text-emerald-400 font-medium text-[11px] sm:text-xs truncate block">● Sesi Aktif: {{ auth()->user()->name }} ({{ auth()->user()->role ?? 'Pengguna' }})</span>
                 @else
-                    <span class="text-slate-300">Mode Pengunjung (Hanya Lihat) &mdash; Masuk untuk mengakses fitur sesuai peran</span>
+                    <span class="text-slate-300 text-[11px] sm:text-xs truncate block">Mode Pengunjung (Hanya Lihat) &mdash; Masuk untuk mengakses fitur sesuai peran</span>
                 @endauth
             </div>
         </div>
@@ -44,21 +44,21 @@
 
     <!-- Main Navigation Header -->
     <header class="glass-header sticky top-0 z-40 no-print">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-16 gap-4">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-14 sm:h-16 gap-2 sm:gap-4">
                 <!-- Brand Logo -->
-                <a href="{{ route('dashboard') }}" class="flex items-center gap-3 group shrink-0">
-                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-500 to-brand-900 flex items-center justify-center text-white shadow-lg shadow-brand-700/30 group-hover:scale-105 transition">
-                        <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <a href="{{ route('dashboard') }}" class="flex items-center gap-2 sm:gap-3 group shrink-0">
+                    <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-brand-500 to-brand-900 flex items-center justify-center text-white shadow-lg shadow-brand-700/30 group-hover:scale-105 transition">
+                        <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
                         </svg>
                     </div>
                     <div>
                         <div class="flex items-center gap-1.5">
-                            <span class="text-xl font-extrabold tracking-tight text-slate-900">CAR<span class="text-brand-600">CHECK</span></span>
+                            <span class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900">CAR<span class="text-brand-600">CHECK</span></span>
                             <span class="text-[10px] font-bold uppercase tracking-wider bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded">ID</span>
                         </div>
-                        <p class="text-[11px] text-slate-500 -mt-0.5">Vehicle Inspection & Risk Engine</p>
+                        <p class="hidden sm:block text-[11px] text-slate-500 -mt-0.5">Vehicle Inspection & Risk Engine</p>
                     </div>
                 </a>
 
@@ -89,11 +89,11 @@
                 </nav>
 
                 <!-- Action CTA & Auth Controls -->
-                <div class="flex items-center gap-2.5">
+                <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
                     @auth
                         @if (auth()->user()->isInspector())
                             <a href="{{ route('inspection-requests.index') }}"
-                               class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-brand-600 text-white hover:bg-brand-700 shadow-xs transition">
+                               class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-brand-600 text-white hover:bg-brand-700 shadow-xs transition whitespace-nowrap">
                                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
                                 </svg>
@@ -101,7 +101,7 @@
                             </a>
                         @elseif (auth()->user()->isDealer())
                             <a href="{{ route('cars.create') }}"
-                               class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-slate-900 text-white hover:bg-slate-800 shadow-xs transition">
+                               class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-slate-900 text-white hover:bg-slate-800 shadow-xs transition whitespace-nowrap">
                                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
                                 </svg>
@@ -109,7 +109,7 @@
                             </a>
                         @else
                             <a href="{{ route('inspection-requests.create') }}"
-                               class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-brand-600 text-white hover:bg-brand-700 shadow-xs transition">
+                               class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-brand-600 text-white hover:bg-brand-700 shadow-xs transition whitespace-nowrap">
                                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
                                 </svg>
@@ -119,15 +119,15 @@
 
                         <form action="{{ route('logout') }}" method="POST" class="inline">
                             @csrf
-                            <button type="submit" class="px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-brand-700 hover:bg-slate-100 border border-slate-200 transition cursor-pointer">
+                            <button type="submit" class="px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-brand-700 hover:bg-slate-100 border border-slate-200 transition cursor-pointer whitespace-nowrap">
                                 Keluar
                             </button>
                         </form>
                     @else
-                        <a href="{{ route('login') }}" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 border border-slate-200 transition">
+                        <a href="{{ route('login') }}" class="px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 border border-slate-200 transition whitespace-nowrap">
                             Masuk
                         </a>
-                        <a href="{{ route('register') }}" class="inline-flex px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-brand-600 text-white hover:bg-brand-700 transition">
+                        <a href="{{ route('register') }}" class="inline-flex px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-lg text-xs sm:text-sm font-semibold bg-brand-600 text-white hover:bg-brand-700 transition whitespace-nowrap">
                             Daftar
                         </a>
                     @endauth
@@ -135,20 +135,23 @@
             </div>
 
             <!-- Mobile Navigation Bar -->
-            <div class="flex md:hidden items-center gap-1 overflow-x-auto py-2 border-t border-slate-100 text-xs font-semibold">
-                <a href="{{ auth()->check() ? route('dashboard') : route('home') }}" class="px-3 py-1.5 rounded-full shrink-0 {{ request()->routeIs('dashboard', 'home') ? 'bg-brand-950 text-white' : 'text-slate-600' }}">@auth Dashboard @else Beranda @endauth</a>
-                <a href="{{ route('cars.index') }}" class="px-3 py-1.5 rounded-md shrink-0 {{ request()->routeIs('cars.*') ? 'bg-brand-950 text-white' : 'text-slate-600' }}">Data Mobil</a>
-                <a href="{{ route('inspections.index') }}" class="px-3 py-1.5 rounded-md shrink-0 {{ request()->routeIs('inspections.*') ? 'bg-brand-950 text-white' : 'text-slate-600' }}">Laporan Inspeksi</a>
-                <a href="{{ route('compare.index') }}" class="px-3 py-1.5 rounded-md shrink-0 {{ request()->routeIs('compare.*') ? 'bg-brand-950 text-white' : 'text-slate-600' }}">Komparator</a>
+            <div class="flex md:hidden items-center gap-1.5 overflow-x-auto no-scrollbar py-2 border-t border-slate-100 text-xs font-semibold">
+                <a href="{{ auth()->check() ? route('dashboard') : route('home') }}" class="px-3 py-1.5 rounded-full shrink-0 whitespace-nowrap {{ request()->routeIs('dashboard', 'home') ? 'bg-brand-950 text-white' : 'text-slate-600' }}">@auth Dashboard @else Beranda @endauth</a>
+                <a href="{{ route('cars.index') }}" class="px-3 py-1.5 rounded-full shrink-0 whitespace-nowrap {{ request()->routeIs('cars.index', 'cars.show', 'cars.edit') ? 'bg-brand-950 text-white' : 'text-slate-600' }}">Data Mobil</a>
+                <a href="{{ route('inspections.index') }}" class="px-3 py-1.5 rounded-full shrink-0 whitespace-nowrap {{ request()->routeIs('inspections.*') ? 'bg-brand-950 text-white' : 'text-slate-600' }}">Laporan Inspeksi</a>
+                <a href="{{ route('compare.index') }}" class="px-3 py-1.5 rounded-full shrink-0 whitespace-nowrap {{ request()->routeIs('compare.*') ? 'bg-brand-950 text-white' : 'text-slate-600' }}">Komparator</a>
                 @auth
-                    <a href="{{ route('inspection-requests.index') }}" class="px-3 py-1.5 rounded-full shrink-0 {{ request()->routeIs('inspection-requests.*') ? 'bg-brand-950 text-white' : 'text-slate-600' }}">{{ auth()->user()->isInspector() ? 'Tugas' : 'Inspeksi' }}</a>
+                    @if (auth()->user()->isDealer())
+                        <a href="{{ route('cars.create') }}" class="px-3 py-1.5 rounded-full shrink-0 whitespace-nowrap {{ request()->routeIs('cars.create') ? 'bg-brand-950 text-white' : 'bg-slate-900 text-white' }}">+ Mobil</a>
+                    @endif
+                    <a href="{{ route('inspection-requests.index') }}" class="px-3 py-1.5 rounded-full shrink-0 whitespace-nowrap {{ request()->routeIs('inspection-requests.*') ? 'bg-brand-950 text-white' : 'text-slate-600' }}">{{ auth()->user()->isInspector() ? 'Tugas' : 'Inspeksi' }}</a>
                 @endauth
             </div>
         </div>
     </header>
 
     <!-- Flash Notifications -->
-    <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 mt-4 no-print">
+    <div class="max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 mt-3 sm:mt-4 no-print">
         @if (session('success'))
             <div class="mb-4 rounded-xl bg-emerald-50 border border-emerald-200 p-4 flex items-start justify-between gap-3 text-emerald-900 shadow-2xs">
                 <div class="flex items-center gap-2.5 text-sm font-medium">
@@ -198,7 +201,7 @@
     </div>
 
     <!-- Main Content Slot -->
-    <main class="grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <main class="grow max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6">
         {{ $slot }}
     </main>
 
@@ -247,7 +250,7 @@
                     </ul>
                 </div>
             </div>
-            <div class="border-t border-white/10 mt-8 pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-brand-200/60 gap-2">
+            <div class="border-t border-white/10 mt-8 pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-brand-200/60 gap-2 text-center sm:text-left">
                 <p>&copy; {{ date('Y') }} CarCheck — Sistem Inspeksi dan Evaluasi Mobil Bekas. Standar Laporan Inspeksi Independen.</p>
                 <p>Dibangun dengan Laravel & Tailwind CSS</p>
             </div>

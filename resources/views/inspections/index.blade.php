@@ -4,7 +4,7 @@
             <h1 class="text-2xl font-extrabold text-slate-900">Manajemen Sesi & Laporan Inspeksi</h1>
             <p class="text-xs text-slate-500 mt-1">Rekam data pemeriksaan multi-komponen, skor risiko, dan estimasi biaya restorasi</p>
         </div>
-        <div class="flex items-center gap-2.5">
+        <div class="flex flex-wrap items-center gap-2.5">
             <a href="{{ route('compare.index') }}" class="px-4 py-2.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 font-bold text-xs sm:text-sm transition">
                 Komparator Unit
             </a>
@@ -19,34 +19,36 @@
 
     <!-- Filter Bar -->
     <div class="bg-white rounded-2xl border border-slate-200 p-4 mb-6 shadow-2xs">
-        <form action="{{ route('inspections.index') }}" method="GET" class="flex flex-wrap items-center gap-3">
+        <form action="{{ route('inspections.index') }}" method="GET" class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3">
             <input type="text" name="q" value="{{ $search }}" placeholder="Cari No. Laporan, Merek, Model, atau Nomor Polisi..."
-                   class="grow rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:border-brand-600 outline-none">
-            <select name="risk" class="rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:border-brand-600 outline-none">
+                   class="w-full sm:flex-1 rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:border-brand-600 outline-none">
+            <select name="risk" class="w-full sm:w-auto rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:border-brand-600 outline-none">
                 <option value="">Semua Skor Risiko</option>
                 <option value="Low" @selected($risk === 'Low')>Low Risk (&lt; 5%)</option>
                 <option value="Moderate" @selected($risk === 'Moderate')>Moderate Risk (5% - 15%)</option>
                 <option value="High" @selected($risk === 'High')>High Risk (&gt; 15% / Sasis)</option>
             </select>
-            <button type="submit" class="px-5 py-2 rounded-xl bg-slate-900 text-white text-sm font-bold hover:bg-slate-800 transition cursor-pointer">
-                Terapkan Filter
-            </button>
-            @if ($search !== '' || $risk)
-                <a href="{{ route('inspections.index') }}" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-sm font-semibold hover:bg-slate-200">
-                    Reset
-                </a>
-            @endif
+            <div class="flex items-center gap-2">
+                <button type="submit" class="flex-1 sm:flex-none px-5 py-2 rounded-xl bg-slate-900 text-white text-sm font-bold hover:bg-slate-800 transition cursor-pointer">
+                    Terapkan Filter
+                </button>
+                @if ($search !== '' || $risk)
+                    <a href="{{ route('inspections.index') }}" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-sm font-semibold hover:bg-slate-200 text-center">
+                        Reset
+                    </a>
+                @endif
+            </div>
         </form>
     </div>
 
     <!-- Inspections List -->
     <div class="space-y-4">
         @forelse ($inspections as $inspection)
-            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs hover:shadow-md transition">
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-2xs hover:shadow-md transition">
                 <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-                    <div class="flex items-start gap-4">
+                    <div class="flex items-start gap-3 sm:gap-4 min-w-0">
                         <x-grade-circle :grade="$inspection->overall_grade" size="md" label="Skor" />
-                        <div>
+                        <div class="min-w-0">
                             <div class="flex flex-wrap items-center gap-2 mb-1">
                                 <span class="px-2.5 py-0.5 rounded bg-slate-900 text-white font-mono text-xs font-bold">
                                     #{{ $inspection->reference_number }}

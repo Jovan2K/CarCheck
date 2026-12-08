@@ -10,9 +10,9 @@
     };
 @endphp
 
-<div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-2xs {{ $borderAccent }}">
+<div class="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-5 shadow-2xs {{ $borderAccent }}">
     <p class="text-xs font-bold uppercase tracking-wider text-slate-500">{{ $title }}</p>
-    <p class="mt-2 text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">{{ $value }}</p>
+    <p class="mt-2 text-xl sm:text-3xl font-extrabold text-slate-900 tracking-tight break-words">{{ $value }}</p>
     @if ($subtitle)
         <p class="mt-1 text-xs text-slate-500">{{ $subtitle }}</p>
     @endif
