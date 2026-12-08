@@ -69,6 +69,7 @@ class DatabaseSeeder extends Seeder
         $nissanXtrail = Car::updateOrCreate(
             ['license_plate' => 'B 2590 XTR'],
             [
+                'photo_url' => 'cars/nissan.jpg',
                 'user_id' => $inspector->id,
                 'brand' => 'Nissan',
                 'model' => 'X-Trail 2.5 T32 VL',
@@ -138,6 +139,7 @@ class DatabaseSeeder extends Seeder
         $zenix = Car::updateOrCreate(
             ['license_plate' => 'AD 1028 ZNX'],
             [
+                'photo_url' => 'cars/zenix.jpg',
                 'user_id' => $buyer->id,
                 'brand' => 'Toyota',
                 'model' => 'Kijang Innova Zenix 2.0 V HV Modellista',
@@ -182,6 +184,7 @@ class DatabaseSeeder extends Seeder
         $civic = Car::updateOrCreate(
             ['license_plate' => 'B 1998 CVC'],
             [
+                'photo_url' => 'cars/civic.jpg',
                 'user_id' => $showroom->id,
                 'brand' => 'Honda',
                 'model' => 'Civic RS 1.5 VTEC Turbo',
@@ -256,6 +259,7 @@ class DatabaseSeeder extends Seeder
         $pajero = Car::updateOrCreate(
             ['license_plate' => 'B 8821 PJR'],
             [
+                'photo_url' => 'cars/pajero.jpg',
                 'user_id' => $showroom->id,
                 'brand' => 'Mitsubishi',
                 'model' => 'Pajero Sport 2.4 Dakar Ultimate',
