@@ -1,4 +1,4 @@
-@props(['car', 'label' => true])
+@props(['car', 'label' => true, 'eager' => false])
 
 {{--
     Gambar mobil: tampilkan foto asli jika sudah diunggah,
@@ -65,7 +65,7 @@
 @endphp
 
 @if ($car->photo_url)
-    <img src="{{ asset('storage/'.ltrim($car->photo_url, '/')) }}" alt="Foto {{ $car->fullName() }}" loading="lazy"
+    <img src="{{ asset('storage/'.ltrim($car->photo_url, '/')) }}" alt="Foto {{ $car->fullName() }}" loading="{{ $eager ? 'eager' : 'lazy' }}"
          onerror="this.classList.add('hidden'); this.nextElementSibling?.classList.remove('hidden');"
          {{ $attributes->merge(['class' => 'object-cover']) }}>
 @endif

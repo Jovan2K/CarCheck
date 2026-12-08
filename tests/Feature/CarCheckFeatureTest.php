@@ -866,4 +866,33 @@ class CarCheckFeatureTest extends TestCase
             ->assertSee('data-lightbox-trigger', false)
             ->assertSee('Radiator &amp; Selang — Warning (Mesin)', false);
     }
+
+    /**
+     * Skenario 32: Cetak PDF laporan inspeksi menyertakan foto utama kendaraan dan lampiran foto temuan item.
+     */
+    public function test_printable_pdf_report_includes_uploaded_car_and_defect_photo_attachments(): void
+    {
+        $car = Car::factory()->create(['photo_url' => 'cars/maung-pdf.jpg']);
+        $inspection = Inspection::factory()->create(['car_id' => $car->id]);
+
+        InspectionItem::create([
+            'inspection_id' => $inspection->id,
+            'category' => 'Pengereman',
+            'item_name' => 'Piringan Cakram Depan',
+            'condition' => 'Warning',
+            'estimated_cost' => 950000,
+            'defect_description' => 'Permukaan cakram bergelombang perlu bubut',
+            'photo_url' => 'inspection-items/cakram-pdf.jpg',
+        ]);
+
+        $this->get(route('inspections.print', $inspection))
+            ->assertOk()
+            ->assertSee('Laporan Kondisi Kendaraan No. '.$inspection->reference_number)
+            ->assertSee('Lampiran Dokumentasi Foto Pemeriksaan (2 Foto)')
+            ->assertSee('storage/cars/maung-pdf.jpg', false)
+            ->assertSee('storage/inspection-items/cakram-pdf.jpg', false)
+            ->assertSee('Piringan Cakram Depan')
+            ->assertSee('Permukaan cakram bergelombang perlu bubut')
+            ->assertSee('loading="eager"', false);
+    }
 }
