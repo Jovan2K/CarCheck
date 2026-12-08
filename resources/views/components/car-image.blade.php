@@ -64,19 +64,8 @@
     $shapeLabel = ['sedan' => 'Sedan', 'suv' => 'SUV', 'mpv' => 'MPV', 'hatchback' => 'Hatchback'][$shape];
 @endphp
 
-@php
-    // Foto bawaan mobil demo: public/images/cars/<nomor-polisi>.jpg (tidak perlu diatur di database)
-    $bundledPhoto = 'images/cars/'.\Illuminate\Support\Str::slug((string) $car->license_plate).'.jpg';
-    $photoSrc = null;
-    if ($car->photo_url) {
-        $photoSrc = str_starts_with($car->photo_url, 'images/') ? asset($car->photo_url) : asset('storage/'.$car->photo_url);
-    } elseif (file_exists(public_path($bundledPhoto))) {
-        $photoSrc = asset($bundledPhoto);
-    }
-@endphp
-
-@if ($photoSrc)
-    <img src="{{ $photoSrc }}" alt="Foto {{ $car->fullName() }}" loading="lazy"
+@if ($car->photo_url)
+    <img src="{{ asset('storage/'.$car->photo_url) }}" alt="Foto {{ $car->fullName() }}" loading="lazy"
          {{ $attributes->merge(['class' => 'object-cover']) }}>
 @else
     <div {{ $attributes->merge(['class' => 'overflow-hidden']) }}>
