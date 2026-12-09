@@ -13,9 +13,11 @@ Semua akun menggunakan kata sandi default: **`password`**
 > 2. **Showroom / Dealer**: Dapat menambah, mengubah, dan menghapus profil kendaraan milik sendiri serta mengajukan permintaan inspeksi — tidak dapat mengisi checklist inspeksi teknis.
 > 3. **Calon Pembeli (*End-Buyer*)**: Dapat mengajukan permintaan inspeksi (memperoleh kode akses 6 digit), melihat laporan evaluasi detail (A–E), mengunduh/mencetak PDF resmi, dan membandingkan unit (*side-by-side*) — tidak dapat menambah mobil atau mengisi checklist inspeksi teknis.
 > 4. **Inspektur Independen**: Dapat menerima tugas inspeksi di kota kerjanya, memverifikasi kode akses customer, mengisi checklist 6 area (`/inspections/create`), serta merevisi/menghapus laporan miliknya sendiri — tidak dapat menambah mobil atau mengajukan permintaan inspeksi.
+> 5. **Admin**: Mengakses **Panel Admin** (`/admin/users`) untuk mendaftarkan akun **Inspektur Independen** baru, menetapkan kota wilayah kerja, mengubah peran pengguna, dan mengelola daftar akun terdaftar.
 
 | Peran (*Role*) | Nama Pengguna | Alamat Email | Kata Sandi | Deskripsi & Akses Utama |
 | :--- | :--- | :--- | :--- | :--- |
+| **Admin** | Admin CarCheck | `admin@carcheck.id` | `password` | Mengelola pengguna melalui Panel Admin (`/admin/users`), mendaftarkan akun Inspektur Independen baru, dan mengatur kota wilayah kerja. |
 | **Inspektur Independen** | Budi Santoso | `inspector@carcheck.id` | `password` | Membuat sesi inspeksi baru, mengisi checklist 32 titik temuan 6 area, input catatan teknis, dan verifikasi kelayakan kendaraan. |
 | **Inspektur Independen** | Deni Kurniawan | `mechanic@carcheck.id` | `password` | Inspektur kedua untuk peninjauan teknis, evaluasi kondisi mesin & kaki-kaki, serta cetak laporan PDF resmi. |
 | **Calon Pembeli** | Siti Rahmawati | `buyer@carcheck.id` | `password` | Konsumen/pembeli mobil bekas; melihat ringkasan skor risiko (A–E), estimasi biaya perbaikan, negosiasi harga, dan komparasi unit side-by-side. |

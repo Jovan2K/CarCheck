@@ -65,6 +65,17 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
+        User::updateOrCreate(
+            ['email' => 'admin@carcheck.id'],
+            [
+                'name' => 'Admin CarCheck',
+                'phone' => '081234567899',
+                'city' => 'Jakarta',
+                'role' => 'Admin',
+                'password' => Hash::make('password'),
+            ]
+        );
+
         // 2. Unit 1: Nissan X-Trail 2.5 T32 (2020) — Exact match with Contoh Laporan Otospector PDF
         $nissanXtrail = Car::updateOrCreate(
             ['license_plate' => 'B 2590 XTR'],

@@ -61,17 +61,32 @@
                         Komparator Unit
                     </a>
                                     @auth
-                    <a href="{{ route('inspection-requests.index') }}"
-                       class="px-4 py-2 rounded-full text-sm font-semibold transition {{ request()->routeIs('inspection-requests.*') ? 'bg-brand-950 text-white shadow-md shadow-brand-900/20' : 'text-slate-600 hover:text-brand-900 hover:bg-white/80' }}">
-                        {{ auth()->user()->isInspector() ? 'Tugas Inspeksi' : 'Ajukan Inspeksi' }}
-                    </a>
+                    @if (auth()->user()->isAdmin())
+                        <a href="{{ route('admin.users.index') }}"
+                           class="px-4 py-2 rounded-full text-sm font-semibold transition {{ request()->routeIs('admin.*') ? 'bg-brand-950 text-white shadow-md shadow-brand-900/20' : 'text-slate-600 hover:text-brand-900 hover:bg-white/80' }}">
+                            Panel Admin
+                        </a>
+                    @else
+                        <a href="{{ route('inspection-requests.index') }}"
+                           class="px-4 py-2 rounded-full text-sm font-semibold transition {{ request()->routeIs('inspection-requests.*') ? 'bg-brand-950 text-white shadow-md shadow-brand-900/20' : 'text-slate-600 hover:text-brand-900 hover:bg-white/80' }}">
+                            {{ auth()->user()->isInspector() ? 'Tugas Inspeksi' : 'Ajukan Inspeksi' }}
+                        </a>
+                    @endif
                     @endauth
                 </nav>
 
                 <!-- Action CTA & Auth Controls -->
                 <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
                     @auth
-                        @if (auth()->user()->isInspector())
+                        @if (auth()->user()->isAdmin())
+                            <a href="{{ route('admin.users.index') }}#tambah-akun"
+                               class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-brand-600 text-white hover:bg-brand-700 shadow-xs transition whitespace-nowrap">
+                                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                                </svg>
+                                <span>Tambah Inspektur</span>
+                            </a>
+                        @elseif (auth()->user()->isInspector())
                             <a href="{{ route('inspection-requests.index') }}"
                                class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-brand-600 text-white hover:bg-brand-700 shadow-xs transition whitespace-nowrap">
                                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
@@ -121,10 +136,14 @@
                 <a href="{{ route('inspections.index') }}" class="px-3 py-1.5 rounded-full shrink-0 whitespace-nowrap {{ request()->routeIs('inspections.*') ? 'bg-brand-950 text-white' : 'text-slate-600' }}">Laporan Inspeksi</a>
                 <a href="{{ route('compare.index') }}" class="px-3 py-1.5 rounded-full shrink-0 whitespace-nowrap {{ request()->routeIs('compare.*') ? 'bg-brand-950 text-white' : 'text-slate-600' }}">Komparator</a>
                 @auth
-                    @if (auth()->user()->isDealer())
-                        <a href="{{ route('cars.create') }}" class="px-3 py-1.5 rounded-full shrink-0 whitespace-nowrap {{ request()->routeIs('cars.create') ? 'bg-brand-950 text-white' : 'bg-slate-900 text-white' }}">+ Mobil</a>
+                    @if (auth()->user()->isAdmin())
+                        <a href="{{ route('admin.users.index') }}" class="px-3 py-1.5 rounded-full shrink-0 whitespace-nowrap {{ request()->routeIs('admin.*') ? 'bg-brand-950 text-white' : 'bg-brand-600 text-white' }}">Panel Admin</a>
+                    @else
+                        @if (auth()->user()->isDealer())
+                            <a href="{{ route('cars.create') }}" class="px-3 py-1.5 rounded-full shrink-0 whitespace-nowrap {{ request()->routeIs('cars.create') ? 'bg-brand-950 text-white' : 'bg-slate-900 text-white' }}">+ Mobil</a>
+                        @endif
+                        <a href="{{ route('inspection-requests.index') }}" class="px-3 py-1.5 rounded-full shrink-0 whitespace-nowrap {{ request()->routeIs('inspection-requests.*') ? 'bg-brand-950 text-white' : 'text-slate-600' }}">{{ auth()->user()->isInspector() ? 'Tugas' : 'Inspeksi' }}</a>
                     @endif
-                    <a href="{{ route('inspection-requests.index') }}" class="px-3 py-1.5 rounded-full shrink-0 whitespace-nowrap {{ request()->routeIs('inspection-requests.*') ? 'bg-brand-950 text-white' : 'text-slate-600' }}">{{ auth()->user()->isInspector() ? 'Tugas' : 'Inspeksi' }}</a>
                 @endauth
             </div>
         </div>
@@ -209,7 +228,9 @@
                             @if (auth()->user()->isDealer())
                                 <li><a href="{{ route('cars.create') }}" class="hover:text-white transition">Tambah Profil Kendaraan Baru</a></li>
                             @endif
-                            @if (auth()->user()->isInspector())
+                            @if (auth()->user()->isAdmin())
+                                <li><a href="{{ route('admin.users.index') }}" class="hover:text-white transition">Panel Admin &amp; Kelola Inspektur</a></li>
+                            @elseif (auth()->user()->isInspector())
                                 <li><a href="{{ route('inspection-requests.index') }}" class="hover:text-white transition">Tugas Inspeksi Wilayah</a></li>
                             @else
                                 <li><a href="{{ route('inspection-requests.create') }}" class="hover:text-white transition">Ajukan Permintaan Inspeksi</a></li>

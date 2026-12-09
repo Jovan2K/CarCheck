@@ -95,6 +95,14 @@ class User extends Authenticatable
     }
 
     /**
+     * Check if user is an Administrator.
+     */
+    public function isAdmin(): bool
+    {
+        return $this->role === 'Admin';
+    }
+
+    /**
      * Hanya pemilik (yang mendaftarkan) mobil dengan peran Showroom / Dealer yang boleh mengedit / menghapus mobil tersebut.
      */
     public function canManageCar(Car $car): bool

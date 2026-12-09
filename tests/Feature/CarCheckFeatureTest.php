@@ -896,4 +896,94 @@ class CarCheckFeatureTest extends TestCase
             ->assertSee('Permukaan cakram bergelombang perlu bubut')
             ->assertSee('loading="eager"', false);
     }
+
+    /**
+     * Skenario 33: Hanya peran Admin yang dapat mengakses menu Panel Admin dan rute manajemen pengguna.
+     */
+    public function test_only_admin_can_access_admin_panel_and_manage_users(): void
+    {
+        $this->get(route('admin.users.index'))->assertRedirect(route('login'));
+
+        foreach (['Calon Pembeli', 'Showroom / Dealer', 'Inspektur Independen'] as $role) {
+            $nonAdmin = User::factory()->create(['role' => $role]);
+
+            $this->actingAs($nonAdmin)
+                ->get(route('admin.users.index'))
+                ->assertRedirect(route('dashboard'))
+                ->assertSessionHas('error');
+
+            $this->actingAs($nonAdmin)
+                ->post(route('admin.users.store'), [
+                    'name' => 'Ilegal Inspektur',
+                    'email' => 'ilegal-'.md5($role).'@carcheck.id',
+                    'city' => 'Jakarta',
+                    'role' => 'Inspektur Independen',
+                    'password' => 'secret123',
+                ])
+                ->assertRedirect(route('dashboard'))
+                ->assertSessionHas('error');
+        }
+
+        $admin = User::factory()->create(['role' => 'Admin']);
+
+        $this->actingAs($admin)
+            ->get(route('admin.users.index'))
+            ->assertOk()
+            ->assertSee('Kelola Pengguna &amp; Akun Inspektur', false)
+            ->assertSee('Tambah Inspektur');
+    }
+
+    /**
+     * Skenario 34: Admin dapat mendaftarkan akun Inspektur Independen baru, mempromosikan pengguna, dan dilindungi dari hapus diri sendiri.
+     */
+    public function test_admin_can_create_inspector_and_update_user_roles_safely(): void
+    {
+        $this->seed();
+        $admin = User::where('email', 'admin@carcheck.id')->firstOrFail();
+        $this->assertTrue($admin->isAdmin());
+
+        $this->actingAs($admin)
+            ->post(route('admin.users.store'), [
+                'name' => 'Raka Pratama',
+                'email' => 'raka.inspektur@carcheck.id',
+                'phone' => '081299988877',
+                'city' => 'Surabaya',
+                'role' => 'Inspektur Independen',
+                'password' => 'password123',
+            ])
+            ->assertRedirect(route('admin.users.index'))
+            ->assertSessionHas('success');
+
+        $newInspector = User::where('email', 'raka.inspektur@carcheck.id')->firstOrFail();
+        $this->assertTrue($newInspector->isInspector());
+        $this->assertSame('Surabaya', $newInspector->city);
+
+        $buyer = User::factory()->create(['role' => 'Calon Pembeli', 'city' => 'Bandung']);
+        $this->actingAs($admin)
+            ->patch(route('admin.users.update-role', $buyer), [
+                'role' => 'Inspektur Independen',
+                'city' => 'Semarang',
+            ])
+            ->assertRedirect(route('admin.users.index'))
+            ->assertSessionHas('success');
+
+        $buyer->refresh();
+        $this->assertTrue($buyer->isInspector());
+        $this->assertSame('Semarang', $buyer->city);
+
+        $this->actingAs($admin)
+            ->patch(route('admin.users.update-role', $admin), [
+                'role' => 'Calon Pembeli',
+                'city' => 'Jakarta',
+            ])
+            ->assertRedirect(route('admin.users.index'))
+            ->assertSessionHas('error');
+
+        $this->actingAs($admin)
+            ->delete(route('admin.users.destroy', $admin))
+            ->assertRedirect(route('admin.users.index'))
+            ->assertSessionHas('error');
+
+        $this->assertDatabaseHas('users', ['id' => $admin->id, 'role' => 'Admin']);
+    }
 }
