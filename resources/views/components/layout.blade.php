@@ -22,26 +22,6 @@
     </style>
 </head>
 <body class="min-h-screen text-slate-900 flex flex-col selection:bg-brand-600 selection:text-white">
-    <!-- Top Accent Bar (Otospector / Automotive Precision Red & Slate Theme) -->
-    <div class="bg-brand-950/95 text-brand-100 text-xs no-print">
-        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2 flex items-center justify-between gap-2">
-            <div class="hidden sm:flex items-center gap-3 min-w-0">
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-semibold bg-white/10 text-brand-200 border border-white/15 shrink-0">
-                    <span class="w-1.5 h-1.5 rounded-full bg-brand-300 animate-pulse"></span>
-                    CarCheck Precision v1.0
-                </span>
-                <span class="hidden md:inline text-brand-200/80 truncate">Sistem Inspeksi Multi-Komponen, Kalkulasi Skor Risiko & Estimasi Biaya Restorasi Mobil Bekas</span>
-            </div>
-            <div class="flex items-center gap-4 min-w-0 w-full sm:w-auto">
-                @auth
-                    <span class="text-emerald-400 font-medium text-[11px] sm:text-xs truncate block">● Sesi Aktif: {{ auth()->user()->name }} ({{ auth()->user()->role ?? 'Pengguna' }})</span>
-                @else
-                    <span class="text-slate-300 text-[11px] sm:text-xs truncate block">Mode Pengunjung (Hanya Lihat) &mdash; Masuk untuk mengakses fitur sesuai peran</span>
-                @endauth
-            </div>
-        </div>
-    </div>
-
     <!-- Main Navigation Header -->
     <header class="glass-header sticky top-0 z-40 no-print">
         <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
@@ -250,9 +230,8 @@
                     </ul>
                 </div>
             </div>
-            <div class="border-t border-white/10 mt-8 pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-brand-200/60 gap-2 text-center sm:text-left">
+            <div class="border-t border-white/10 mt-8 pt-6 flex items-center justify-center text-xs text-brand-200/60 text-center">
                 <p>&copy; {{ date('Y') }} CarCheck — Sistem Inspeksi dan Evaluasi Mobil Bekas. Standar Laporan Inspeksi Independen.</p>
-                <p>Dibangun dengan Laravel & Tailwind CSS</p>
             </div>
         </div>
     </footer>

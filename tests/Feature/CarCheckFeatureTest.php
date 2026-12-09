@@ -630,9 +630,10 @@ class CarCheckFeatureTest extends TestCase
 
         $this->get(route('home'))
             ->assertOk()
-            ->assertSee('Mode Pengunjung (Hanya Lihat)')
             ->assertSee('Masuk ke Akun')
             ->assertSee('Daftar Akun Baru')
+            ->assertDontSee('CarCheck Precision v1.0')
+            ->assertDontSee('Dibangun dengan Laravel & Tailwind CSS')
             ->assertDontSee('Mulai Inspeksi')
             ->assertDontSee('Tambah Mobil Baru')
             ->assertDontSee('Ajukan Inspeksi');
